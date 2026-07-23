@@ -1,0 +1,38 @@
+[
+  {
+    "id": "usr-001",
+    "email": "admin@eduflow.com",
+    "password": "123456",
+    "role": "admin",
+    "firstName": "Marie",
+    "lastName": "Andriana",
+    "name": "Marie Andriana",
+    "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "phone": "+261 34 11 222 33",
+    "teacherId": null
+  },
+  {
+    "id": "usr-002",
+    "email": "teacher@eduflow.com",
+    "password": "123456",
+    "role": "teacher",
+    "firstName": "Jean",
+    "lastName": "Rakoto",
+    "name": "Jean Rakoto",
+    "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "phone": "+261 34 22 333 44",
+    "teacherId": "tch-001"
+  },
+  {
+    "id": "usr-003",
+    "email": "superadmin@eduflow.com",
+    "password": "123456",
+    "role": "super_admin",
+    "firstName": "Admin",
+    "lastName": "EduFlow",
+    "name": "Admin EduFlow",
+    "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "phone": "+261 34 00 111 22",
+    "teacherId": null
+  }
+]

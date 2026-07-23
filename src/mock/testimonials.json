@@ -1,0 +1,23 @@
+[
+  {
+    "id": "tst-001",
+    "name": "Voahirana R.",
+    "role": "Parent d'élève",
+    "content": "EduFlow a transformé le suivi scolaire de mon fils. Les enseignants sont à l'écoute et la plateforme est très claire.",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "tst-002",
+    "name": "Tojo M.",
+    "role": "Ancien élève — Terminale S",
+    "content": "Grâce à EduFlow Academy, j'ai obtenu mon bac avec mention et une bourse pour poursuivre mes études.",
+    "avatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "tst-003",
+    "name": "Sophie Dupont",
+    "role": "Enseignante de Français",
+    "content": "L'outil de gestion des notes et le suivi des classes me font gagner un temps précieux chaque semaine.",
+    "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
+  }
+]

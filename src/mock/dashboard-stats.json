@@ -1,0 +1,126 @@
+{
+  "enrollments": [
+    {
+      "month": "Août",
+      "count": 45
+    },
+    {
+      "month": "Sept",
+      "count": 120
+    },
+    {
+      "month": "Oct",
+      "count": 38
+    },
+    {
+      "month": "Nov",
+      "count": 25
+    },
+    {
+      "month": "Déc",
+      "count": 18
+    },
+    {
+      "month": "Jan",
+      "count": 32
+    },
+    {
+      "month": "Fév",
+      "count": 28
+    },
+    {
+      "month": "Mar",
+      "count": 41
+    },
+    {
+      "month": "Avr",
+      "count": 22
+    },
+    {
+      "month": "Mai",
+      "count": 15
+    },
+    {
+      "month": "Juin",
+      "count": 10
+    },
+    {
+      "month": "Juil",
+      "count": 8
+    }
+  ],
+  "byLevel": [
+    {
+      "level": "6ème",
+      "count": 7
+    },
+    {
+      "level": "5ème",
+      "count": 7
+    },
+    {
+      "level": "4ème",
+      "count": 8
+    },
+    {
+      "level": "3ème",
+      "count": 7
+    },
+    {
+      "level": "2nde",
+      "count": 7
+    },
+    {
+      "level": "1ère",
+      "count": 7
+    },
+    {
+      "level": "Terminale",
+      "count": 7
+    }
+  ],
+  "gender": [
+    {
+      "name": "Garçons",
+      "value": 25,
+      "fill": "#4f46e5"
+    },
+    {
+      "name": "Filles",
+      "value": 25,
+      "fill": "#a78bfa"
+    }
+  ],
+  "recentActivity": [
+    {
+      "id": 1,
+      "type": "student",
+      "text": "Nouvel élève inscrit : Mialy Razafy (3ème)",
+      "time": "Il y a 15 min"
+    },
+    {
+      "id": 2,
+      "type": "grade",
+      "text": "Nouvelle note ajoutée : Physique — Examen",
+      "time": "Il y a 45 min"
+    },
+    {
+      "id": 3,
+      "type": "teacher",
+      "text": "Nouvel enseignant : Claire Moreau",
+      "time": "Il y a 2 h"
+    },
+    {
+      "id": 4,
+      "type": "student",
+      "text": "Mise à jour profil : Tojo Ramanantsoa",
+      "time": "Il y a 4 h"
+    },
+    {
+      "id": 5,
+      "type": "grade",
+      "text": "Devoir de Français saisi pour la 1ère",
+      "time": "Hier"
+    }
+  ]
+}

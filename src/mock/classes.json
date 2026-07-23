@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cls-001",
+    "name": "6ème",
+    "level": "Collège",
+    "room": "Bâtiment A - Salle 12",
+    "teacherId": "tch-001",
+    "capacity": 35,
+    "studentCount": 8
+  },
+  {
+    "id": "cls-002",
+    "name": "5ème",
+    "level": "Collège",
+    "room": "Bâtiment A - Salle 14",
+    "teacherId": "tch-002",
+    "capacity": 35,
+    "studentCount": 7
+  },
+  {
+    "id": "cls-003",
+    "name": "4ème",
+    "level": "Collège",
+    "room": "Bâtiment B - Salle 21",
+    "teacherId": "tch-003",
+    "capacity": 35,
+    "studentCount": 7
+  },
+  {
+    "id": "cls-004",
+    "name": "3ème",
+    "level": "Collège",
+    "room": "Bâtiment B - Salle 22",
+    "teacherId": "tch-004",
+    "capacity": 35,
+    "studentCount": 7
+  },
+  {
+    "id": "cls-005",
+    "name": "2nde",
+    "level": "Lycée",
+    "room": "Bâtiment C - Salle 31",
+    "teacherId": "tch-005",
+    "capacity": 35,
+    "studentCount": 7
+  },
+  {
+    "id": "cls-006",
+    "name": "1ère",
+    "level": "Lycée",
+    "room": "Bâtiment C - Salle 32",
+    "teacherId": "tch-006",
+    "capacity": 35,
+    "studentCount": 7
+  },
+  {
+    "id": "cls-007",
+    "name": "Terminale",
+    "level": "Lycée",
+    "room": "Bâtiment C - Salle 33",
+    "teacherId": "tch-007",
+    "capacity": 35,
+    "studentCount": 7
+  }
+]

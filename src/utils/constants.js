@@ -1,0 +1,51 @@
+export const ROLES = {
+  SUPER_ADMIN: 'super_admin',
+  ADMIN: 'admin',
+  TEACHER: 'teacher',
+  PARENT: 'parent',
+  STUDENT: 'student',
+}
+
+export const ROLE_LABELS = {
+  [ROLES.SUPER_ADMIN]: 'Super Admin',
+  [ROLES.ADMIN]: 'Administrateur',
+  [ROLES.TEACHER]: 'Enseignant',
+  [ROLES.PARENT]: 'Parent',
+  [ROLES.STUDENT]: 'Élève',
+}
+
+export const ADMIN_ROLES = [ROLES.SUPER_ADMIN, ROLES.ADMIN]
+
+export const GRADE_TYPES = {
+  DEVOIR: 'devoir',
+  INTERROGATION: 'interrogation',
+  EXAMEN: 'examen',
+}
+
+export const GRADE_TYPE_LABELS = {
+  [GRADE_TYPES.DEVOIR]: 'Devoir',
+  [GRADE_TYPES.INTERROGATION]: 'Interrogation',
+  [GRADE_TYPES.EXAMEN]: 'Examen',
+}
+
+export const STUDENT_STATUSES = {
+  ACTIF: 'actif',
+  INACTIF: 'inactif',
+  DIPLOME: 'diplômé',
+}
+
+export const STUDENT_STATUS_LABELS = {
+  [STUDENT_STATUSES.ACTIF]: 'Actif',
+  [STUDENT_STATUSES.INACTIF]: 'Inactif',
+  [STUDENT_STATUSES.DIPLOME]: 'Diplômé',
+}
+
+export const PAGE_SIZE = 10
+
+export const DASHBOARD_PATHS = {
+  [ROLES.SUPER_ADMIN]: '/admin/dashboard',
+  [ROLES.ADMIN]: '/admin/dashboard',
+  [ROLES.TEACHER]: '/teacher/dashboard',
+  [ROLES.PARENT]: '/',
+  [ROLES.STUDENT]: '/',
+}

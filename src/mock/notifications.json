@@ -1,0 +1,34 @@
+[
+  {
+    "id": "notif-001",
+    "title": "Nouvel élève inscrit",
+    "message": "Rakoto Hery a été inscrit en 2nde.",
+    "time": "Il y a 10 min",
+    "read": false,
+    "type": "student"
+  },
+  {
+    "id": "notif-002",
+    "title": "Nouvelle note ajoutée",
+    "message": "Examen de Mathématiques — Terminale.",
+    "time": "Il y a 1 h",
+    "read": false,
+    "type": "grade"
+  },
+  {
+    "id": "notif-003",
+    "title": "Nouvel enseignant",
+    "message": "Sophie Martin a rejoint l'équipe.",
+    "time": "Il y a 3 h",
+    "read": true,
+    "type": "teacher"
+  },
+  {
+    "id": "notif-004",
+    "title": "Réunion pédagogique",
+    "message": "Réunion prévue demain à 14h.",
+    "time": "Hier",
+    "read": true,
+    "type": "info"
+  }
+]

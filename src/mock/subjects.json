@@ -1,0 +1,58 @@
+[
+  {
+    "id": "subj-001",
+    "name": "Mathématiques",
+    "code": "MATH",
+    "coefficient": 4,
+    "description": "Algèbre, géométrie et analyse"
+  },
+  {
+    "id": "subj-002",
+    "name": "Physique",
+    "code": "PHYS",
+    "coefficient": 3,
+    "description": "Mécanique, électricité et optique"
+  },
+  {
+    "id": "subj-003",
+    "name": "Français",
+    "code": "FRAN",
+    "coefficient": 4,
+    "description": "Littérature, grammaire et expression écrite"
+  },
+  {
+    "id": "subj-004",
+    "name": "Anglais",
+    "code": "ANGL",
+    "coefficient": 3,
+    "description": "Communication et compréhension orale/écrite"
+  },
+  {
+    "id": "subj-005",
+    "name": "SVT",
+    "code": "SVT",
+    "coefficient": 3,
+    "description": "Sciences de la vie et de la Terre"
+  },
+  {
+    "id": "subj-006",
+    "name": "Histoire",
+    "code": "HIST",
+    "coefficient": 2,
+    "description": "Histoire de Madagascar et du monde"
+  },
+  {
+    "id": "subj-007",
+    "name": "Géographie",
+    "code": "GEO",
+    "coefficient": 2,
+    "description": "Géographie physique et humaine"
+  },
+  {
+    "id": "subj-008",
+    "name": "Informatique",
+    "code": "INFO",
+    "coefficient": 2,
+    "description": "Algorithmique et bureautique"
+  }
+]

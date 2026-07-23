@@ -1,0 +1,293 @@
+[
+  {
+    "id": "tch-001",
+    "firstName": "Jean",
+    "lastName": "Rakoto",
+    "gender": "F",
+    "email": "teacher@eduflow.com",
+    "phone": "+261 34 85 300 63",
+    "subjectIds": [
+      "subj-001",
+      "subj-002"
+    ],
+    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2010-01-15"
+  },
+  {
+    "id": "tch-002",
+    "firstName": "Tojo",
+    "lastName": "Rajaonarison",
+    "gender": "M",
+    "email": "tojo.rajaonarison@eduflow.com",
+    "phone": "+261 34 86 230 42",
+    "subjectIds": [
+      "subj-002",
+      "subj-005"
+    ],
+    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2011-02-15"
+  },
+  {
+    "id": "tch-003",
+    "firstName": "Kevin",
+    "lastName": "Ratsimba",
+    "gender": "M",
+    "email": "kevin.ratsimba@eduflow.com",
+    "phone": "+261 34 97 893 90",
+    "subjectIds": [
+      "subj-003"
+    ],
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2012-03-15"
+  },
+  {
+    "id": "tch-004",
+    "firstName": "Rova",
+    "lastName": "Martin",
+    "gender": "F",
+    "email": "rova.martin@eduflow.com",
+    "phone": "+261 34 98 801 82",
+    "subjectIds": [
+      "subj-004",
+      "subj-007"
+    ],
+    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2013-04-15"
+  },
+  {
+    "id": "tch-005",
+    "firstName": "Lucas",
+    "lastName": "Rakotomalala",
+    "gender": "M",
+    "email": "lucas.rakotomalala@eduflow.com",
+    "phone": "+261 34 71 712 45",
+    "subjectIds": [
+      "subj-005"
+    ],
+    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2014-05-15"
+  },
+  {
+    "id": "tch-006",
+    "firstName": "Rija",
+    "lastName": "Moreau",
+    "gender": "M",
+    "email": "rija.moreau@eduflow.com",
+    "phone": "+261 34 45 925 48",
+    "subjectIds": [
+      "subj-006",
+      "subj-001"
+    ],
+    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2015-06-15"
+  },
+  {
+    "id": "tch-007",
+    "firstName": "Julie",
+    "lastName": "Dupont",
+    "gender": "F",
+    "email": "julie.dupont@eduflow.com",
+    "phone": "+261 34 75 159 18",
+    "subjectIds": [
+      "subj-007"
+    ],
+    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2016-07-15"
+  },
+  {
+    "id": "tch-008",
+    "firstName": "Thomas",
+    "lastName": "Andriamampianina",
+    "gender": "M",
+    "email": "thomas.andriamampianina@eduflow.com",
+    "phone": "+261 34 51 799 14",
+    "subjectIds": [
+      "subj-008",
+      "subj-003"
+    ],
+    "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2017-08-15"
+  },
+  {
+    "id": "tch-009",
+    "firstName": "Jean",
+    "lastName": "Rakotomalala",
+    "gender": "M",
+    "email": "jean.rakotomalala@eduflow.com",
+    "phone": "+261 34 17 769 78",
+    "subjectIds": [
+      "subj-001"
+    ],
+    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2018-09-15"
+  },
+  {
+    "id": "tch-010",
+    "firstName": "Aina",
+    "lastName": "Bernard",
+    "gender": "F",
+    "email": "aina.bernard@eduflow.com",
+    "phone": "+261 34 78 472 52",
+    "subjectIds": [
+      "subj-002",
+      "subj-005"
+    ],
+    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2010-01-15"
+  },
+  {
+    "id": "tch-011",
+    "firstName": "Faly",
+    "lastName": "Andriamampianina",
+    "gender": "M",
+    "email": "faly.andriamampianina@eduflow.com",
+    "phone": "+261 34 35 458 36",
+    "subjectIds": [
+      "subj-003"
+    ],
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2011-02-15"
+  },
+  {
+    "id": "tch-012",
+    "firstName": "Jean",
+    "lastName": "Martin",
+    "gender": "M",
+    "email": "jean.martin@eduflow.com",
+    "phone": "+261 34 10 080 64",
+    "subjectIds": [
+      "subj-004",
+      "subj-007"
+    ],
+    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2012-03-15"
+  },
+  {
+    "id": "tch-013",
+    "firstName": "Léa",
+    "lastName": "Rakotomalala",
+    "gender": "F",
+    "email": "la.rakotomalala@eduflow.com",
+    "phone": "+261 34 63 321 60",
+    "subjectIds": [
+      "subj-005"
+    ],
+    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2013-04-15"
+  },
+  {
+    "id": "tch-014",
+    "firstName": "Rija",
+    "lastName": "Rakotomalala",
+    "gender": "M",
+    "email": "rija.rakotomalala@eduflow.com",
+    "phone": "+261 34 61 979 10",
+    "subjectIds": [
+      "subj-006",
+      "subj-001"
+    ],
+    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2014-05-15"
+  },
+  {
+    "id": "tch-015",
+    "firstName": "David",
+    "lastName": "Andriamampianina",
+    "gender": "M",
+    "email": "david.andriamampianina@eduflow.com",
+    "phone": "+261 34 80 373 80",
+    "subjectIds": [
+      "subj-007"
+    ],
+    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2015-06-15"
+  },
+  {
+    "id": "tch-016",
+    "firstName": "Aina",
+    "lastName": "Rakotomalala",
+    "gender": "F",
+    "email": "aina.rakotomalala@eduflow.com",
+    "phone": "+261 34 28 732 53",
+    "subjectIds": [
+      "subj-008",
+      "subj-003"
+    ],
+    "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2016-07-15"
+  },
+  {
+    "id": "tch-017",
+    "firstName": "Kevin",
+    "lastName": "Rakoto",
+    "gender": "M",
+    "email": "kevin.rakoto@eduflow.com",
+    "phone": "+261 34 47 018 27",
+    "subjectIds": [
+      "subj-001"
+    ],
+    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2017-08-15"
+  },
+  {
+    "id": "tch-018",
+    "firstName": "Lucas",
+    "lastName": "Ramanantsoa",
+    "gender": "M",
+    "email": "lucas.ramanantsoa@eduflow.com",
+    "phone": "+261 34 67 809 23",
+    "subjectIds": [
+      "subj-002",
+      "subj-005"
+    ],
+    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2018-09-15"
+  },
+  {
+    "id": "tch-019",
+    "firstName": "Nomena",
+    "lastName": "Martin",
+    "gender": "F",
+    "email": "nomena.martin@eduflow.com",
+    "phone": "+261 34 41 264 80",
+    "subjectIds": [
+      "subj-003"
+    ],
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2010-01-15"
+  },
+  {
+    "id": "tch-020",
+    "firstName": "Lucas",
+    "lastName": "Rasolofo",
+    "gender": "M",
+    "email": "lucas.rasolofo@eduflow.com",
+    "phone": "+261 34 26 401 38",
+    "subjectIds": [
+      "subj-004",
+      "subj-007"
+    ],
+    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
+    "hireDate": "2011-02-15"
+  }
+]
