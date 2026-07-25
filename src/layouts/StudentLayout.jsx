@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Bell,
+  BookOpen,
   CalendarDays,
   ClipboardList,
   FileText,
@@ -33,6 +34,7 @@ const studentLinks = [
   { to: '/student/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/student/notes', label: 'Mes notes', icon: ClipboardList },
   { to: '/student/bulletins', label: 'Bulletins', icon: FileText },
+  { to: '/student/devoirs', label: 'Devoirs', icon: BookOpen },
   { to: '/student/badge', label: 'Badge', icon: IdCard },
   { to: '/student/emploi-du-temps', label: 'Emploi du temps', icon: CalendarDays },
   { to: '/student/profil', label: 'Profil', icon: User },

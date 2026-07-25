@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Bell,
+  BookOpen,
   ClipboardList,
   FileText,
   LayoutDashboard,
@@ -32,6 +33,7 @@ const parentLinks = [
   { to: '/parent/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/parent/notes', label: 'Notes', icon: ClipboardList },
   { to: '/parent/bulletins', label: 'Bulletins', icon: FileText },
+  { to: '/parent/devoirs', label: 'Devoirs', icon: BookOpen },
   { to: '/parent/absences', label: 'Absences', icon: Users },
   { to: '/parent/profil', label: 'Profil', icon: User },
 ]

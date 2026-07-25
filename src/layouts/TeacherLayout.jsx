@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Bell,
+  BookOpen,
   ClipboardList,
   GraduationCap,
   IdCard,
@@ -34,6 +35,7 @@ const teacherLinks = [
   { to: '/teacher/classes', label: 'Mes classes', icon: School },
   { to: '/teacher/eleves', label: 'Mes élèves', icon: Users },
   { to: '/teacher/notes', label: 'Notes', icon: ClipboardList },
+  { to: '/teacher/devoirs', label: 'Devoirs', icon: BookOpen },
   { to: '/teacher/badge', label: 'Badge', icon: IdCard },
   { to: '/teacher/profil', label: 'Profil', icon: User },
 ]
