@@ -60,10 +60,10 @@ function EspaceNumeriqueMenu({ onNavigate }) {
           <Link to="/login" onClick={onNavigate}>Portail Enseignant</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link to="/espace/parent" onClick={onNavigate}>Portail Parent</Link>
+          <Link to="/login" onClick={onNavigate}>Portail Parent</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link to="/espace/eleve" onClick={onNavigate}>Portail Élève</Link>
+          <Link to="/login" onClick={onNavigate}>Portail Élève</Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

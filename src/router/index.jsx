@@ -3,6 +3,8 @@ import { PublicLayout } from '@/layouts/PublicLayout'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { TeacherLayout } from '@/layouts/TeacherLayout'
+import { ParentLayout } from '@/layouts/ParentLayout'
+import { StudentLayout } from '@/layouts/StudentLayout'
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
 import { RoleGuard } from '@/features/auth/RoleGuard'
 import { ADMIN_ROLES, ROLES } from '@/utils/constants'
@@ -23,7 +25,6 @@ import CalendarPage from '@/pages/public/CalendarPage'
 import StaffPage from '@/pages/public/StaffPage'
 import FaqPage from '@/pages/public/FaqPage'
 import DownloadsPage from '@/pages/public/DownloadsPage'
-import PortalSoonPage from '@/pages/public/PortalSoonPage'
 import LoginPage from '@/pages/auth/LoginPage'
 
 import AdminDashboard from '@/pages/admin/AdminDashboard'
@@ -38,6 +39,14 @@ import TeacherDashboard from '@/pages/teacher/TeacherDashboard'
 import TeacherClassesPage from '@/pages/teacher/TeacherClassesPage'
 import TeacherStudentsPage from '@/pages/teacher/TeacherStudentsPage'
 import TeacherGradesPage from '@/pages/teacher/TeacherGradesPage'
+
+import ParentDashboard from '@/pages/parent/ParentDashboard'
+import ParentGradesPage from '@/pages/parent/ParentGradesPage'
+import ParentAbsencesPage from '@/pages/parent/ParentAbsencesPage'
+
+import StudentDashboard from '@/pages/student/StudentDashboard'
+import StudentGradesPage from '@/pages/student/StudentGradesPage'
+import StudentSchedulePage from '@/pages/student/StudentSchedulePage'
 
 export default function AppRouter() {
   return (
@@ -59,8 +68,8 @@ export default function AppRouter() {
         <Route path="personnel" element={<StaffPage />} />
         <Route path="faq" element={<FaqPage />} />
         <Route path="telechargements" element={<DownloadsPage />} />
-        <Route path="espace/parent" element={<PortalSoonPage role="Parent" />} />
-        <Route path="espace/eleve" element={<PortalSoonPage role="Élève" />} />
+        <Route path="espace/parent" element={<Navigate to="/login" replace />} />
+        <Route path="espace/eleve" element={<Navigate to="/login" replace />} />
         <Route path="formations" element={<Navigate to="/enseignements" replace />} />
       </Route>
 
@@ -103,6 +112,40 @@ export default function AppRouter() {
         <Route path="classes" element={<TeacherClassesPage />} />
         <Route path="eleves" element={<TeacherStudentsPage />} />
         <Route path="notes" element={<TeacherGradesPage />} />
+        <Route path="profil" element={<ProfilePage />} />
+      </Route>
+
+      <Route
+        path="parent"
+        element={
+          <ProtectedRoute>
+            <RoleGuard allowedRoles={[ROLES.PARENT]}>
+              <ParentLayout />
+            </RoleGuard>
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<ParentDashboard />} />
+        <Route path="notes" element={<ParentGradesPage />} />
+        <Route path="absences" element={<ParentAbsencesPage />} />
+        <Route path="profil" element={<ProfilePage />} />
+      </Route>
+
+      <Route
+        path="student"
+        element={
+          <ProtectedRoute>
+            <RoleGuard allowedRoles={[ROLES.STUDENT]}>
+              <StudentLayout />
+            </RoleGuard>
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<StudentDashboard />} />
+        <Route path="notes" element={<StudentGradesPage />} />
+        <Route path="emploi-du-temps" element={<StudentSchedulePage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
 
