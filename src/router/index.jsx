@@ -9,11 +9,21 @@ import { ADMIN_ROLES, ROLES } from '@/utils/constants'
 
 import HomePage from '@/pages/public/HomePage'
 import AboutPage from '@/pages/public/AboutPage'
-import FormationsPage from '@/pages/public/FormationsPage'
+import TeachingsPage from '@/pages/public/TeachingsPage'
+import LevelDetailPage from '@/pages/public/LevelDetailPage'
+import SeriesDetailPage from '@/pages/public/SeriesDetailPage'
+import SchoolLifePage from '@/pages/public/SchoolLifePage'
+import AdmissionsPage from '@/pages/public/AdmissionsPage'
 import NewsPage from '@/pages/public/NewsPage'
 import NewsDetailPage from '@/pages/public/NewsDetailPage'
 import GalleryPage from '@/pages/public/GalleryPage'
 import ContactPage from '@/pages/public/ContactPage'
+import ResultsPage from '@/pages/public/ResultsPage'
+import CalendarPage from '@/pages/public/CalendarPage'
+import StaffPage from '@/pages/public/StaffPage'
+import FaqPage from '@/pages/public/FaqPage'
+import DownloadsPage from '@/pages/public/DownloadsPage'
+import PortalSoonPage from '@/pages/public/PortalSoonPage'
 import LoginPage from '@/pages/auth/LoginPage'
 
 import AdminDashboard from '@/pages/admin/AdminDashboard'
@@ -35,11 +45,23 @@ export default function AppRouter() {
       <Route element={<PublicLayout />}>
         <Route index element={<HomePage />} />
         <Route path="a-propos" element={<AboutPage />} />
-        <Route path="formations" element={<FormationsPage />} />
+        <Route path="enseignements" element={<TeachingsPage />} />
+        <Route path="enseignements/lycee/:serie" element={<SeriesDetailPage />} />
+        <Route path="enseignements/:slug" element={<LevelDetailPage />} />
+        <Route path="vie-scolaire" element={<SchoolLifePage />} />
+        <Route path="inscriptions" element={<AdmissionsPage />} />
         <Route path="actualites" element={<NewsPage />} />
         <Route path="actualites/:slug" element={<NewsDetailPage />} />
         <Route path="galerie" element={<GalleryPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path="resultats" element={<ResultsPage />} />
+        <Route path="calendrier" element={<CalendarPage />} />
+        <Route path="personnel" element={<StaffPage />} />
+        <Route path="faq" element={<FaqPage />} />
+        <Route path="telechargements" element={<DownloadsPage />} />
+        <Route path="espace/parent" element={<PortalSoonPage role="Parent" />} />
+        <Route path="espace/eleve" element={<PortalSoonPage role="Élève" />} />
+        <Route path="formations" element={<Navigate to="/enseignements" replace />} />
       </Route>
 
       <Route element={<AuthLayout />}>
@@ -83,11 +105,6 @@ export default function AppRouter() {
         <Route path="notes" element={<TeacherGradesPage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
-
-      {/* Routes futures : Parent / Élève
-      <Route path="parent" element={...} />
-      <Route path="eleve" element={...} />
-      */}
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

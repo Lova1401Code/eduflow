@@ -1,17 +1,138 @@
 import newsSeed from '@/mock/news.json'
-import formationsSeed from '@/mock/formations.json'
 import testimonialsSeed from '@/mock/testimonials.json'
 import gallerySeed from '@/mock/gallery.json'
 import teamSeed from '@/mock/team.json'
 import publicStatsSeed from '@/mock/public-stats.json'
 import dashboardStatsSeed from '@/mock/dashboard-stats.json'
 import notificationsSeed from '@/mock/notifications.json'
+import schoolSeed from '@/mock/school.json'
+import directorSeed from '@/mock/director.json'
+import whyChooseSeed from '@/mock/why-choose.json'
+import levelsSeed from '@/mock/levels.json'
+import seriesSeed from '@/mock/series.json'
+import eventsSeed from '@/mock/events.json'
+import infrastructuresSeed from '@/mock/infrastructures.json'
+import administrationSeed from '@/mock/administration.json'
+import partnersSeed from '@/mock/partners.json'
+import orgChartSeed from '@/mock/org-chart.json'
+import admissionsSeed from '@/mock/admissions.json'
+import schoolLifeSeed from '@/mock/school-life.json'
+import resultsSeed from '@/mock/results.json'
+import calendarSeed from '@/mock/calendar.json'
+import faqSeed from '@/mock/faq.json'
+import downloadsSeed from '@/mock/downloads.json'
+import aboutSeed from '@/mock/about.json'
 import { simulateDelay } from '@/services/api'
 
 export const publicService = {
+  async getSchool() {
+    await simulateDelay(200)
+    return schoolSeed
+  },
+
+  async getDirector() {
+    await simulateDelay(200)
+    return directorSeed
+  },
+
+  async getWhyChoose() {
+    await simulateDelay(200)
+    return whyChooseSeed
+  },
+
+  async getLevels() {
+    await simulateDelay(250)
+    return levelsSeed
+  },
+
+  async getLevelBySlug(slug) {
+    await simulateDelay(250)
+    const level = levelsSeed.find((l) => l.slug === slug)
+    if (!level) throw new Error('Cycle introuvable')
+    return level
+  },
+
+  async getSeries() {
+    await simulateDelay(250)
+    return seriesSeed
+  },
+
+  async getSerieBySlug(slug) {
+    await simulateDelay(250)
+    const serie = seriesSeed.find((s) => s.slug === slug)
+    if (!serie) throw new Error('Série introuvable')
+    return serie
+  },
+
+  async getEvents() {
+    await simulateDelay(250)
+    return eventsSeed
+  },
+
+  async getInfrastructures() {
+    await simulateDelay(250)
+    return infrastructuresSeed
+  },
+
+  async getAdministration() {
+    await simulateDelay(250)
+    return administrationSeed
+  },
+
+  async getPartners() {
+    await simulateDelay(200)
+    return partnersSeed
+  },
+
+  async getOrgChart() {
+    await simulateDelay(200)
+    return orgChartSeed
+  },
+
+  async getAbout() {
+    await simulateDelay(250)
+    return aboutSeed
+  },
+
+  async getAdmissions() {
+    await simulateDelay(300)
+    return admissionsSeed
+  },
+
+  async getSchoolLife() {
+    await simulateDelay(300)
+    return schoolLifeSeed
+  },
+
+  async getResults() {
+    await simulateDelay(250)
+    return resultsSeed
+  },
+
+  async getCalendar() {
+    await simulateDelay(250)
+    return calendarSeed
+  },
+
+  async getFaq() {
+    await simulateDelay(200)
+    return faqSeed
+  },
+
+  async getDownloads() {
+    await simulateDelay(200)
+    return downloadsSeed
+  },
+
   async getNews() {
     await simulateDelay(300)
     return newsSeed
+  },
+
+  async getNewsByCategory(category) {
+    await simulateDelay(300)
+    if (!category || category === 'Tous') return newsSeed
+    return newsSeed.filter((n) => n.category === category)
   },
 
   async getNewsBySlug(slug) {
@@ -21,16 +142,11 @@ export const publicService = {
     return article
   },
 
-  async getRecentNews(limit = 3) {
+  async getRecentNews(limit = 4) {
     await simulateDelay(250)
     return [...newsSeed]
       .sort((a, b) => new Date(b.date) - new Date(a.date))
       .slice(0, limit)
-  },
-
-  async getFormations() {
-    await simulateDelay(300)
-    return formationsSeed
   },
 
   async getTestimonials() {
@@ -67,5 +183,11 @@ export const publicService = {
     await simulateDelay(700)
     console.info('Contact form submitted (mock):', payload)
     return { success: true, message: 'Message envoyé avec succès' }
+  },
+
+  async submitAdmission(payload) {
+    await simulateDelay(700)
+    console.info('Admission form submitted (mock):', payload)
+    return { success: true, message: 'Demande d\'inscription enregistrée' }
   },
 }

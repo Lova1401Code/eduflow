@@ -15,11 +15,11 @@ export function AuthLayout() {
           <div className="relative z-10 mt-auto p-10 text-white">
             <Link to="/" className="mb-6 inline-flex items-center gap-2 font-bold">
               <GraduationCap className="h-6 w-6" />
-              EduFlow
+              École Privée EduFlow
             </Link>
-            <h1 className="text-3xl font-bold leading-tight">Gérez votre établissement en toute simplicité</h1>
+            <h1 className="text-3xl font-bold leading-tight">Espace numérique de l&apos;établissement</h1>
             <p className="mt-3 max-w-md text-indigo-100">
-              Élèves, enseignants, notes et classes — une plateforme moderne conçue pour les écoles malgaches.
+              Accédez à l&apos;administration ou au portail enseignant pour gérer les élèves, classes et notes.
             </p>
           </div>
         </div>
