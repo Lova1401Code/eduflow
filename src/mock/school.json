@@ -1,0 +1,21 @@
+{
+  "name": "École Privée EduFlow",
+  "shortName": "EduFlow",
+  "slogan": "Accompagner chaque élève vers la réussite",
+  "description": "Établissement privé d'enseignement primaire, collège et lycée à Antananarivo, engagé pour l'excellence scolaire et l'épanouissement de chaque élève.",
+  "foundedYear": 2004,
+  "address": "Lot II M 45, Antananarivo 101, Madagascar",
+  "phone": "+261 20 22 123 45",
+  "phoneSecondary": "+261 34 12 345 67",
+  "email": "contact@eduflow.mg",
+  "hours": "Lun — Ven : 7h30 — 17h00",
+  "hoursSaturday": "Sam : 8h00 — 12h00 (accueil administratif)",
+  "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.5!2d47.5079!3d-18.8792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDUyJzQ1LjEiUyA0N8KwMzAnMjguNCJF!5e0!3m2!1sfr!2smg!4v1700000000000",
+  "heroImage": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=80",
+  "social": {
+    "facebook": "https://facebook.com",
+    "instagram": "https://instagram.com",
+    "youtube": "https://youtube.com",
+    "linkedin": "https://linkedin.com"
+  }
+}

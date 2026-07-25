@@ -1,0 +1,53 @@
+{
+  "intro": "La vie scolaire à l'École Privée EduFlow favorise l'épanouissement, la discipline et l'esprit de communauté.",
+  "sections": [
+    {
+      "id": "discipline",
+      "title": "Discipline",
+      "description": "Un règlement clair, appliqué avec bienveillance, pour garantir le respect et la concentration.",
+      "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "clubs",
+      "title": "Clubs",
+      "description": "Robotique, théâtre, journal, écologie, débat… 15 clubs pour développer les passions.",
+      "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "culture",
+      "title": "Activités culturelles",
+      "description": "Semaine culturelle, spectacles et sorties pour célébrer le patrimoine malgache et le monde.",
+      "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "sport",
+      "title": "Sport",
+      "description": "Basket, football, athlétisme et tournois interscolaires pour un corps et un esprit sains.",
+      "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "biblio",
+      "title": "Bibliothèque",
+      "description": "Espace calme, ressources documentaires et accompagnement à la lecture.",
+      "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "cantine",
+      "title": "Cantine",
+      "description": "Repas équilibrés préparés sur place, menus adaptés et hygiène rigoureuse.",
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "transport",
+      "title": "Transport scolaire",
+      "description": "Navettes depuis plusieurs quartiers d'Antananarivo (sur inscription).",
+      "image": "https://images.unsplash.com/photo-1544620341-65bbaa1b3c8e?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "infirmiere",
+      "title": "Infirmerie",
+      "description": "Infirmière présente en journée pour les premiers soins et le suivi santé.",
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+    }
+  ]
+}

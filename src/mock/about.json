@@ -1,0 +1,38 @@
+{
+  "timeline": [
+    {
+      "year": "2004",
+      "title": "Fondation",
+      "description": "Ouverture de l'École Privée EduFlow avec les premières classes de primaire à Antananarivo."
+    },
+    {
+      "year": "2009",
+      "title": "Ouverture du collège",
+      "description": "Extension du campus et lancement du cycle collège (6ème à 3ème)."
+    },
+    {
+      "year": "2014",
+      "title": "Lycée et premières séries",
+      "description": "Création du lycée avec les séries A, C et D."
+    },
+    {
+      "year": "2019",
+      "title": "Modernisation",
+      "description": "Inauguration des laboratoires, de la bibliothèque et de la salle informatique."
+    },
+    {
+      "year": "2024",
+      "title": "20 ans d'excellence",
+      "description": "Célébration des 20 ans et lancement des séries L et OSE."
+    }
+  ],
+  "mission": "Former des citoyens compétents, responsables et ouverts sur le monde, grâce à un enseignement de qualité et un suivi individualisé du primaire au lycée.",
+  "vision": "Être une référence parmi les écoles privées d'Antananarivo, reconnue pour l'excellence académique, le bien-être des élèves et le partenariat avec les familles.",
+  "values": [
+    { "title": "Discipline", "description": "Un cadre clair qui favorise le respect et la concentration." },
+    { "title": "Excellence", "description": "Viser le meilleur dans chaque parcours scolaire." },
+    { "title": "Respect", "description": "Bienveillance envers soi, les autres et l'environnement." },
+    { "title": "Innovation", "description": "Pédagogie active et outils numériques au service des apprentissages." },
+    { "title": "Responsabilité", "description": "Former des élèves autonomes et engagés dans la société." }
+  ]
+}

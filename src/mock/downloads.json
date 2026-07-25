@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dl-001",
+    "title": "Règlement intérieur",
+    "description": "Règles de vie et de discipline de l'établissement.",
+    "fileName": "reglement-interieur.pdf",
+    "url": "/docs/reglement-interieur.pdf",
+    "category": "Règlement"
+  },
+  {
+    "id": "dl-002",
+    "title": "Calendrier scolaire 2026–2027",
+    "description": "Dates de rentrée, vacances et examens.",
+    "fileName": "calendrier-2026-2027.pdf",
+    "url": "/docs/calendrier-2026-2027.pdf",
+    "category": "Calendrier"
+  },
+  {
+    "id": "dl-003",
+    "title": "Brochure de présentation",
+    "description": "Présentation de l'école, des cycles et des infrastructures.",
+    "fileName": "brochure-eduflow.pdf",
+    "url": "/docs/brochure-eduflow.pdf",
+    "category": "Communication"
+  },
+  {
+    "id": "dl-004",
+    "title": "Fiche d'inscription",
+    "description": "Formulaire à remplir pour candidater.",
+    "fileName": "fiche-inscription.pdf",
+    "url": "/docs/fiche-inscription.pdf",
+    "category": "Inscription"
+  },
+  {
+    "id": "dl-005",
+    "title": "Liste des fournitures — Primaire",
+    "description": "Matériel scolaire demandé pour le cycle primaire.",
+    "fileName": "fournitures-primaire.pdf",
+    "url": "/docs/fournitures-primaire.pdf",
+    "category": "Fournitures"
+  },
+  {
+    "id": "dl-006",
+    "title": "Liste des fournitures — Collège & Lycée",
+    "description": "Matériel scolaire demandé pour le secondaire.",
+    "fileName": "fournitures-secondaire.pdf",
+    "url": "/docs/fournitures-secondaire.pdf",
+    "category": "Fournitures"
+  }
+]

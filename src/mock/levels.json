@@ -1,0 +1,68 @@
+[
+  {
+    "id": "level-primaire",
+    "slug": "primaire",
+    "name": "Primaire",
+    "shortName": "Primaire",
+    "icon": "BookOpen",
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+    "summary": "De la CP au CM2, un enseignement fondamental pour poser des bases solides.",
+    "description": "Le cycle primaire de l'École Privée EduFlow accueille les élèves de 6 à 11 ans. Nous privilégions l'apprentissage actif, la lecture, le calcul et l'éveil scientifique dans un climat bienveillant.",
+    "classes": [
+      { "code": "CP", "name": "Cours Préparatoire", "age": "6–7 ans" },
+      { "code": "CE1", "name": "Cours Élémentaire 1", "age": "7–8 ans" },
+      { "code": "CE2", "name": "Cours Élémentaire 2", "age": "8–9 ans" },
+      { "code": "CM1", "name": "Cours Moyen 1", "age": "9–10 ans" },
+      { "code": "CM2", "name": "Cours Moyen 2", "age": "10–11 ans" }
+    ],
+    "highlights": [
+      "Apprentissage de la lecture et de l'écriture",
+      "Mathématiques concrètes et ludiques",
+      "Éveil aux sciences et à l'environnement",
+      "Éducation civique et vivre-ensemble"
+    ]
+  },
+  {
+    "id": "level-college",
+    "slug": "college",
+    "name": "Collège",
+    "shortName": "Collège",
+    "icon": "School",
+    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+    "summary": "De la 6ème à la 3ème, une formation complète pour préparer le brevet et le lycée.",
+    "description": "Au collège, nos élèves approfondissent les disciplines fondamentales, développent leur autonomie et se préparent aux examens nationaux dans un cadre structuré et stimulant.",
+    "classes": [
+      { "code": "6ème", "name": "Sixième", "age": "11–12 ans" },
+      { "code": "5ème", "name": "Cinquième", "age": "12–13 ans" },
+      { "code": "4ème", "name": "Quatrième", "age": "13–14 ans" },
+      { "code": "3ème", "name": "Troisième", "age": "14–15 ans" }
+    ],
+    "highlights": [
+      "Programme national enrichi",
+      "Orientation progressive",
+      "Préparation au BEPC",
+      "Projets interdisciplinaires"
+    ]
+  },
+  {
+    "id": "level-lycee",
+    "slug": "lycee",
+    "name": "Lycée",
+    "shortName": "Lycée",
+    "icon": "GraduationCap",
+    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    "summary": "Des séries adaptées aux ambitions de chaque élève pour réussir le baccalauréat.",
+    "description": "Le lycée EduFlow propose plusieurs séries pour permettre à chaque élève de construire un parcours cohérent avec ses forces et ses projets d'études supérieures.",
+    "classes": [
+      { "code": "2nde", "name": "Seconde", "age": "15–16 ans" },
+      { "code": "1ère", "name": "Première", "age": "16–17 ans" },
+      { "code": "Terminale", "name": "Terminale", "age": "17–18 ans" }
+    ],
+    "highlights": [
+      "Séries A, C, D, L et OSE",
+      "Préparation intensive au bac",
+      "Orientation universitaire",
+      "Encadrement personnalisé"
+    ]
+  }
+]

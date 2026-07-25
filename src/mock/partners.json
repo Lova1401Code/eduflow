@@ -1,0 +1,26 @@
+[
+  {
+    "id": "part-001",
+    "name": "Ministère de l'Éducation Nationale",
+    "logo": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=200&q=80",
+    "description": "Partenaire institutionnel pour les programmes officiels."
+  },
+  {
+    "id": "part-002",
+    "name": "Université d'Antananarivo",
+    "logo": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=200&q=80",
+    "description": "Orientation et passerelles vers l'enseignement supérieur."
+  },
+  {
+    "id": "part-003",
+    "name": "Alliance Française",
+    "logo": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=200&q=80",
+    "description": "Certification linguistique et échanges culturels."
+  },
+  {
+    "id": "part-004",
+    "name": "Fondation Éducation MG",
+    "logo": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=200&q=80",
+    "description": "Bourses d'excellence pour les meilleurs élèves."
+  }
+]

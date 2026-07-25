@@ -1,0 +1,42 @@
+[
+  {
+    "id": "faq-001",
+    "question": "Comment inscrire mon enfant ?",
+    "answer": "Déposez un dossier complet au secrétariat ou téléchargez la fiche d'inscription depuis la page Inscriptions. Un test et/ou un entretien pourra être organisé selon le niveau."
+  },
+  {
+    "id": "faq-002",
+    "question": "Quels sont les frais de scolarité ?",
+    "answer": "Les frais comprennent un dossier, une inscription annuelle et un écolage mensuel selon le cycle (primaire, collège ou lycée). Le détail est disponible sur la page Inscriptions."
+  },
+  {
+    "id": "faq-003",
+    "question": "À partir de quel âge mon enfant peut-il être inscrit ?",
+    "answer": "Le primaire accueille les élèves à partir de 6 ans (CP). Les collégiens et lycéens sont admis selon leur âge et leur parcours scolaire antérieur."
+  },
+  {
+    "id": "faq-004",
+    "question": "Quels documents fournir ?",
+    "answer": "Acte de naissance, bulletins des 2 dernières années, photos d'identité, CIN du responsable légal, carnet de vaccination, et certificat de radiation le cas échéant."
+  },
+  {
+    "id": "faq-005",
+    "question": "Y a-t-il un service de transport scolaire ?",
+    "answer": "Oui, des navettes desservent plusieurs quartiers d'Antananarivo. L'inscription au transport se fait séparément auprès du secrétariat."
+  },
+  {
+    "id": "faq-006",
+    "question": "Comment suivre la scolarité de mon enfant ?",
+    "answer": "Les parents sont reçus lors des réunions trimestrielles. Un portail parent (Espace numérique) est en cours de déploiement pour le suivi des notes et absences."
+  },
+  {
+    "id": "faq-007",
+    "question": "Quelles séries sont proposées au lycée ?",
+    "answer": "Nous proposons les séries A, C, D, L et OSE, adaptées aux différents profils et projets d'études."
+  },
+  {
+    "id": "faq-008",
+    "question": "L'école propose-t-elle une cantine ?",
+    "answer": "Oui, une cantine propose des repas équilibrés préparés sur place. L'abonnement est optionnel."
+  }
+]

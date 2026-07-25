@@ -1,0 +1,35 @@
+{
+  "title": "Inscriptions 2026–2027",
+  "subtitle": "Les inscriptions sont ouvertes pour tous les cycles.",
+  "status": "ouvertes",
+  "conditions": [
+    "Âge correspondant au niveau demandé",
+    "Dossier complet remis avant la date limite",
+    "Entretien et/ou test d'admission selon le niveau",
+    "Validation par la direction pédagogique"
+  ],
+  "documents": [
+    "Acte de naissance (copie)",
+    "Bulletins scolaires des 2 dernières années",
+    "Certificat de radiation (si changement d'établissement)",
+    "4 photos d'identité récentes",
+    "Photocopie CIN du responsable légal",
+    "Carnet de vaccination à jour"
+  ],
+  "fees": [
+    { "label": "Frais de dossier", "amount": "50 000 Ar" },
+    { "label": "Frais d'inscription (annuel)", "amount": "200 000 Ar" },
+    { "label": "Écolage mensuel — Primaire", "amount": "180 000 Ar" },
+    { "label": "Écolage mensuel — Collège", "amount": "220 000 Ar" },
+    { "label": "Écolage mensuel — Lycée", "amount": "250 000 Ar" }
+  ],
+  "calendar": [
+    { "label": "Ouverture des inscriptions", "date": "2026-03-01" },
+    { "label": "Tests d'admission", "date": "2026-05-15" },
+    { "label": "Résultats d'admission", "date": "2026-06-01" },
+    { "label": "Date limite d'inscription", "date": "2026-08-15" },
+    { "label": "Rentrée scolaire", "date": "2026-09-07" }
+  ],
+  "downloadFormUrl": "/docs/fiche-inscription.pdf",
+  "contactNote": "Pour toute question, contactez le secrétariat au +261 20 22 123 45."
+}

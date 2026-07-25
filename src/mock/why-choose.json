@@ -1,0 +1,38 @@
+[
+  {
+    "id": "why-001",
+    "title": "Enseignants qualifiés",
+    "description": "Une équipe pédagogique expérimentée, formée et passionnée par la réussite des élèves.",
+    "icon": "GraduationCap"
+  },
+  {
+    "id": "why-002",
+    "title": "Excellents résultats",
+    "description": "Un taux de réussite remarquable aux examens officiels, année après année.",
+    "icon": "Trophy"
+  },
+  {
+    "id": "why-003",
+    "title": "Suivi personnalisé",
+    "description": "Un accompagnement individualisé pour chaque élève, en lien étroit avec les familles.",
+    "icon": "HeartHandshake"
+  },
+  {
+    "id": "why-004",
+    "title": "Activités extrascolaires",
+    "description": "Clubs, sport, culture et projets pour épanouir les talents hors de la salle de classe.",
+    "icon": "Sparkles"
+  },
+  {
+    "id": "why-005",
+    "title": "Environnement sécurisé",
+    "description": "Un campus surveillé et un cadre bienveillant pour apprendre en toute sérénité.",
+    "icon": "Shield"
+  },
+  {
+    "id": "why-006",
+    "title": "Infrastructures modernes",
+    "description": "Salles équipées, laboratoires, bibliothèque et espaces sportifs de qualité.",
+    "icon": "Building2"
+  }
+]

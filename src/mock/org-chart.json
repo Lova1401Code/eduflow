@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    { "id": "dir", "label": "Directrice", "name": "Dr. Ravelo Hasina", "level": 0 },
+    { "id": "prov", "label": "Proviseur", "name": "Prof. Andry Martin", "level": 1, "parent": "dir" },
+    { "id": "cens", "label": "Censeur", "name": "Mme. Mialy Bernard", "level": 1, "parent": "dir" },
+    { "id": "sg", "label": "Surveillant général", "name": "M. Hery Rakoto", "level": 2, "parent": "cens" },
+    { "id": "compt", "label": "Comptable", "name": "Mme. Fanja Moreau", "level": 2, "parent": "dir" },
+    { "id": "pedago", "label": "Équipe pédagogique", "name": "Enseignants", "level": 2, "parent": "prov" }
+  ]
+}

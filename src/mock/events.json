@@ -1,0 +1,42 @@
+[
+  {
+    "id": "evt-001",
+    "title": "Rentrée scolaire 2026–2027",
+    "date": "2026-09-07",
+    "time": "07h30",
+    "location": "Campus principal",
+    "description": "Accueil des élèves et remise des emplois du temps."
+  },
+  {
+    "id": "evt-002",
+    "title": "Journée sportive interclasses",
+    "date": "2026-10-18",
+    "time": "08h00",
+    "location": "Terrain de sport",
+    "description": "Compétitions athlétiques et esprit d'équipe."
+  },
+  {
+    "id": "evt-003",
+    "title": "Réunion des parents — 1er trimestre",
+    "date": "2026-11-08",
+    "time": "14h00",
+    "location": "Amphithéâtre",
+    "description": "Bilan pédagogique et échanges avec les enseignants."
+  },
+  {
+    "id": "evt-004",
+    "title": "Examens blancs — Terminale",
+    "date": "2026-12-02",
+    "time": "07h30",
+    "location": "Salles d'examen",
+    "description": "Simulation des épreuves du baccalauréat."
+  },
+  {
+    "id": "evt-005",
+    "title": "Journée portes ouvertes",
+    "date": "2027-03-15",
+    "time": "09h00",
+    "location": "Ensemble du campus",
+    "description": "Visite des classes, laboratoires et rencontre avec l'équipe."
+  }
+]

@@ -1,30 +1,50 @@
 [
   {
     "id": "team-001",
-    "name": "Dr. Ravelo Hasina",
-    "role": "Directrice générale",
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-    "bio": "20 ans d'expérience dans l'éducation privée à Madagascar."
+    "name": "Jean Rakoto",
+    "role": "Enseignant de Mathématiques",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "bio": "15 ans d'expérience au lycée, passionné par l'accompagnement des séries C et D."
   },
   {
     "id": "team-002",
-    "name": "Prof. Andry Martin",
-    "role": "Directeur pédagogique",
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
-    "bio": "Spécialiste des programmes collège et lycée."
+    "name": "Sophie Martin",
+    "role": "Enseignante de Français",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "bio": "Spécialiste de littérature et d'expression écrite au collège et lycée."
   },
   {
     "id": "team-003",
-    "name": "Mme. Mialy Bernard",
-    "role": "Responsable vie scolaire",
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
-    "bio": "Accompagnement des élèves et relation parents."
+    "name": "Andry Razafy",
+    "role": "Enseignant de SVT",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "bio": "Responsable du laboratoire de sciences et des projets écologiques."
   },
   {
     "id": "team-004",
-    "name": "M. Hery Dupont",
-    "role": "Coordinateur scientifique",
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
-    "bio": "Pilote les filières scientifiques et le laboratoire STEM."
+    "name": "Claire Moreau",
+    "role": "Enseignante d'Anglais",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "bio": "Prépare les élèves aux certifications linguistiques internationales."
+  },
+  {
+    "id": "team-005",
+    "name": "Hery Dupont",
+    "role": "Enseignant d'Histoire-Géo",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "bio": "Passionné par l'histoire de Madagascar et l'éducation civique."
+  },
+  {
+    "id": "team-006",
+    "name": "Nomena Ravelo",
+    "role": "Enseignante Primaire",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "bio": "Spécialisée dans l'apprentissage de la lecture au CP et CE1."
   }
 ]

@@ -1,0 +1,20 @@
+{
+  "intro": "Nos résultats témoignent de l'engagement des élèves et de l'équipe pédagogique.",
+  "examResults": [
+    { "year": "2025", "exam": "BEPC", "rate": "97 %", "mentions": "62 % de mentions" },
+    { "year": "2025", "exam": "Baccalauréat", "rate": "98 %", "mentions": "71 % de mentions" },
+    { "year": "2024", "exam": "BEPC", "rate": "95 %", "mentions": "58 % de mentions" },
+    { "year": "2024", "exam": "Baccalauréat", "rate": "96 %", "mentions": "68 % de mentions" }
+  ],
+  "admitted": [
+    { "name": "Mialy Razafy", "destination": "Université d'Antananarivo — Médecine", "serie": "D" },
+    { "name": "Tojo Ramanantsoa", "destination": "Institut Supérieur de Technologie", "serie": "C" },
+    { "name": "Léa Dupont", "destination": "Alliance Française — Prépa Lettres", "serie": "A" },
+    { "name": "Hery Andriana", "destination": "École de Commerce Tana", "serie": "OSE" }
+  ],
+  "distinctions": [
+    { "title": "3 médailles d'or — Olympiades de mathématiques", "year": "2026" },
+    { "title": "1ère place — Tournoi interscolaire de basket", "year": "2025" },
+    { "title": "Prix d'excellence pédagogique — Région Analamanga", "year": "2025" }
+  ]
+}

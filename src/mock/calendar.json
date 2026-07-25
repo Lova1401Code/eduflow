@@ -1,0 +1,14 @@
+{
+  "year": "2026–2027",
+  "events": [
+    { "id": "cal-001", "title": "Rentrée scolaire", "date": "2026-09-07", "type": "rentree", "description": "Début des cours pour tous les cycles." },
+    { "id": "cal-002", "title": "Vacances de la Toussaint", "date": "2026-10-26", "endDate": "2026-11-02", "type": "vacances", "description": "Interruption des cours." },
+    { "id": "cal-003", "title": "Réunion parents — Trimestre 1", "date": "2026-11-08", "type": "reunion", "description": "Remise des bulletins et échanges." },
+    { "id": "cal-004", "title": "Vacances de Noël", "date": "2026-12-21", "endDate": "2027-01-05", "type": "vacances", "description": "Fermeture de l'établissement." },
+    { "id": "cal-005", "title": "Examens blancs Terminale", "date": "2027-02-09", "endDate": "2027-02-13", "type": "examens", "description": "Simulation des épreuves du bac." },
+    { "id": "cal-006", "title": "Vacances de Pâques", "date": "2027-04-05", "endDate": "2027-04-19", "type": "vacances", "description": "Interruption des cours." },
+    { "id": "cal-007", "title": "Jour férié — Fête de l'Indépendance", "date": "2027-06-26", "type": "ferie", "description": "Établissement fermé." },
+    { "id": "cal-008", "title": "Examens officiels", "date": "2027-06-15", "endDate": "2027-07-05", "type": "examens", "description": "BEPC et Baccalauréat." },
+    { "id": "cal-009", "title": "Fin de l'année scolaire", "date": "2027-07-10", "type": "rentree", "description": "Remise des bulletins et cérémonie de clôture." }
+  ]
+}
