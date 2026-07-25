@@ -1,0 +1,28 @@
+[
+  {
+    "id": "hw-001",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-001",
+    "title": "Exercices chapitre 3",
+    "description": "Faire les exercices 1 à 5 du manuel. Apporter le cahier demain.",
+    "dueDate": "2026-07-30",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-20T10:00:00.000Z"
+  },
+  {
+    "id": "hw-002",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-002",
+    "title": "Fiche de révision — Optique",
+    "description": "Compléter la fiche jointe et réviser les formules du cours.",
+    "dueDate": "2026-08-05",
+    "hasFile": true,
+    "fileName": "fiche-optique.pdf",
+    "fileDataUrl": "data:application/pdf;base64,JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFszIDAgUl0KL0NvdW50IDEKPD4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL1BhcmVudCAyIDAgUgovTWVkaWFCb3ggWzAgMCA2MTIgNzkyXQovQ29udGVudHMgNCAwIFIKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0xlbmd0aCA0NAo+PgpzdHJlYW0KQlQKL0YxIDI0IFRmCjEwMCA3MDAgVGQKKFNpZ25hbCBkZXZvaXIpIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjA4IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgNQovUm9vdCAxIDAgUgo+PgpzdGFydHhyZWYKMzAwCiUlRU9G",
+    "createdAt": "2026-07-22T14:30:00.000Z"
+  }
+]
