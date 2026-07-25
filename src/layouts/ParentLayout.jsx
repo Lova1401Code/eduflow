@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Bell,
   ClipboardList,
+  FileText,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -30,6 +31,7 @@ import { ROLE_LABELS } from '@/utils/constants'
 const parentLinks = [
   { to: '/parent/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/parent/notes', label: 'Notes', icon: ClipboardList },
+  { to: '/parent/bulletins', label: 'Bulletins', icon: FileText },
   { to: '/parent/absences', label: 'Absences', icon: Users },
   { to: '/parent/profil', label: 'Profil', icon: User },
 ]
@@ -88,20 +90,20 @@ export function ParentLayout() {
 
   return (
     <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-white lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-white print:hidden lg:block">
         {brand}
         <SidebarNav links={parentLinks} />
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent className="p-0">
+        <SheetContent className="p-0 print:hidden">
           {brand}
           <SidebarNav links={parentLinks} onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
       </Sheet>
 
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-white/90 px-4 backdrop-blur-md sm:px-6">
+      <div className="lg:pl-64 print:pl-0">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-white/90 px-4 backdrop-blur-md print:hidden sm:px-6">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileOpen(true)}>
               <Menu />

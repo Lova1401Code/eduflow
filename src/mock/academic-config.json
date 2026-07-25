@@ -1,0 +1,26 @@
+{
+  "periodMode": "semestre",
+  "yearLabel": "2025–2026",
+  "schoolName": "École Privée EduFlow",
+  "mentions": [
+    { "min": 16, "label": "Très Bien" },
+    { "min": 14, "label": "Bien" },
+    { "min": 12, "label": "Assez Bien" },
+    { "min": 10, "label": "Passable" },
+    { "min": 0, "label": "Insuffisant" }
+  ],
+  "periods": [
+    {
+      "id": "S1",
+      "label": "1er semestre",
+      "start": "2025-09-01",
+      "end": "2026-01-31"
+    },
+    {
+      "id": "S2",
+      "label": "2e semestre",
+      "start": "2026-02-01",
+      "end": "2026-07-10"
+    }
+  ]
+}
