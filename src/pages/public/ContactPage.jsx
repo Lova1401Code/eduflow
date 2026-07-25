@@ -1,16 +1,29 @@
-import { useState } from 'react'
-import { MapPin, Mail, Phone, Clock } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Clock, Mail, MapPin, Phone, Share2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { publicService } from '@/services/publicService'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 
 export default function ContactPage() {
+  const [school, setSchool] = useState(null)
+  const [faq, setFaq] = useState([])
+  const [loading, setLoading] = useState(true)
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
-  const [loading, setLoading] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+
+  useEffect(() => {
+    Promise.all([publicService.getSchool(), publicService.getFaq()]).then(([s, f]) => {
+      setSchool(s)
+      setFaq(f.slice(0, 5))
+      setLoading(false)
+    })
+  }, [])
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
@@ -20,17 +33,19 @@ export default function ContactPage() {
       toast.error('Veuillez remplir les champs obligatoires')
       return
     }
-    setLoading(true)
+    setSubmitting(true)
     try {
       await publicService.submitContact(form)
-      toast.success('Message envoyé avec succès ! Nous vous répondrons rapidement.')
+      toast.success('Message envoyé avec succès !')
       setForm({ name: '', email: '', phone: '', subject: '', message: '' })
     } catch {
       toast.error('Une erreur est survenue')
     } finally {
-      setLoading(false)
+      setSubmitting(false)
     }
   }
+
+  if (loading || !school) return <LoadingSpinner className="min-h-[50vh]" />
 
   return (
     <div>
@@ -50,46 +65,61 @@ export default function ContactPage() {
                   <MapPin className="mt-0.5 h-5 w-5 text-primary" />
                   <div>
                     <p className="font-medium">Adresse</p>
-                    <p className="text-sm text-muted-foreground">Lot II M 45, Antananarivo 101, Madagascar</p>
+                    <p className="text-sm text-muted-foreground">{school.address}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <Phone className="mt-0.5 h-5 w-5 text-primary" />
                   <div>
                     <p className="font-medium">Téléphone</p>
-                    <p className="text-sm text-muted-foreground">+261 20 22 123 45</p>
+                    <p className="text-sm text-muted-foreground">{school.phone}</p>
+                    <p className="text-sm text-muted-foreground">{school.phoneSecondary}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <Mail className="mt-0.5 h-5 w-5 text-primary" />
                   <div>
                     <p className="font-medium">Email</p>
-                    <p className="text-sm text-muted-foreground">contact@eduflow.com</p>
+                    <p className="text-sm text-muted-foreground">{school.email}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <Clock className="mt-0.5 h-5 w-5 text-primary" />
                   <div>
                     <p className="font-medium">Horaires</p>
-                    <p className="text-sm text-muted-foreground">Lun — Ven : 7h30 — 17h00</p>
+                    <p className="text-sm text-muted-foreground">{school.hours}</p>
+                    <p className="text-sm text-muted-foreground">{school.hoursSaturday}</p>
                   </div>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {[
+                    { href: school.social.facebook, label: 'Facebook' },
+                    { href: school.social.instagram, label: 'Instagram' },
+                    { href: school.social.youtube, label: 'YouTube' },
+                    { href: school.social.linkedin, label: 'LinkedIn' },
+                  ].map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-3 py-2 text-xs font-medium hover:bg-accent"
+                    >
+                      <Share2 className="h-3.5 w-3.5" /> {s.label}
+                    </a>
+                  ))}
                 </div>
               </CardContent>
             </Card>
 
-            <div className="relative overflow-hidden rounded-xl border border-border bg-slate-100 shadow-sm">
-              <img
-                src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80"
-                alt="Carte Antananarivo"
-                className="h-56 w-full object-cover opacity-80"
+            <div className="overflow-hidden rounded-xl border border-border shadow-sm">
+              <iframe
+                title="Carte EduFlow Antananarivo"
+                src={school.mapEmbedUrl}
+                className="h-56 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="absolute inset-0 flex items-center justify-center bg-indigo-950/30">
-                <div className="rounded-xl bg-white px-4 py-3 text-center shadow-lg">
-                  <MapPin className="mx-auto h-5 w-5 text-primary" />
-                  <p className="mt-1 text-sm font-semibold">EduFlow Academy</p>
-                  <p className="text-xs text-muted-foreground">Antananarivo</p>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -118,14 +148,31 @@ export default function ContactPage() {
                   <Textarea id="message" name="message" value={form.message} onChange={handleChange} required rows={5} />
                 </div>
                 <div className="sm:col-span-2">
-                  <Button type="submit" disabled={loading} className="w-full sm:w-auto">
-                    {loading ? 'Envoi...' : 'Envoyer le message'}
+                  <Button type="submit" disabled={submitting}>
+                    {submitting ? 'Envoi...' : 'Envoyer le message'}
                   </Button>
                 </div>
               </form>
             </CardContent>
           </Card>
         </div>
+
+        <Card className="mt-10">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle>FAQ rapide</CardTitle>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/faq">Voir toutes les questions</Link>
+            </Button>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {faq.map((item) => (
+              <div key={item.id} className="rounded-xl bg-muted/50 p-4">
+                <p className="font-medium">{item.question}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{item.answer}</p>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
       </section>
     </div>
   )
