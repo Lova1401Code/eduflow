@@ -23,6 +23,8 @@ export const authService = {
       avatar: user.avatar,
       phone: user.phone,
       teacherId: user.teacherId || null,
+      studentId: user.studentId || null,
+      studentIds: user.studentIds || [],
       token: `mock-token-${user.id}`,
     }
     localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session))

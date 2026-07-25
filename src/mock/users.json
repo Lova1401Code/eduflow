@@ -34,5 +34,31 @@
     "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
     "phone": "+261 34 00 111 22",
     "teacherId": null
+  },
+  {
+    "id": "usr-004",
+    "email": "parent@eduflow.com",
+    "password": "123456",
+    "role": "parent",
+    "firstName": "Soa",
+    "lastName": "Rakoto",
+    "name": "Soa Rakoto",
+    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "phone": "+261 34 55 666 77",
+    "teacherId": null,
+    "studentIds": ["stu-001", "stu-002"]
+  },
+  {
+    "id": "usr-005",
+    "email": "student@eduflow.com",
+    "password": "123456",
+    "role": "student",
+    "firstName": "Hery",
+    "lastName": "Rakoto",
+    "name": "Hery Rakoto",
+    "avatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "phone": "+261 34 67 131 69",
+    "teacherId": null,
+    "studentId": "stu-001"
   }
 ]

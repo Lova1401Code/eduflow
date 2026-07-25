@@ -46,6 +46,6 @@ export const DASHBOARD_PATHS = {
   [ROLES.SUPER_ADMIN]: '/admin/dashboard',
   [ROLES.ADMIN]: '/admin/dashboard',
   [ROLES.TEACHER]: '/teacher/dashboard',
-  [ROLES.PARENT]: '/',
-  [ROLES.STUDENT]: '/',
+  [ROLES.PARENT]: '/parent/dashboard',
+  [ROLES.STUDENT]: '/student/dashboard',
 }

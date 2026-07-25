@@ -94,6 +94,8 @@ export default function LoginPage() {
             <p className="mb-2 font-semibold text-foreground">Comptes de démonstration</p>
             <p>Admin : admin@eduflow.com</p>
             <p>Enseignant : teacher@eduflow.com</p>
+            <p>Parent : parent@eduflow.com</p>
+            <p>Élève : student@eduflow.com</p>
             <p className="mt-1">Mot de passe : 123456</p>
           </div>
 
