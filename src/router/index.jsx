@@ -39,6 +39,7 @@ import TeacherDashboard from '@/pages/teacher/TeacherDashboard'
 import TeacherClassesPage from '@/pages/teacher/TeacherClassesPage'
 import TeacherStudentsPage from '@/pages/teacher/TeacherStudentsPage'
 import TeacherGradesPage from '@/pages/teacher/TeacherGradesPage'
+import TeacherBadgePage from '@/pages/teacher/TeacherBadgePage'
 
 import ParentDashboard from '@/pages/parent/ParentDashboard'
 import ParentGradesPage from '@/pages/parent/ParentGradesPage'
@@ -48,6 +49,7 @@ import ParentAbsencesPage from '@/pages/parent/ParentAbsencesPage'
 import StudentDashboard from '@/pages/student/StudentDashboard'
 import StudentGradesPage from '@/pages/student/StudentGradesPage'
 import StudentBulletinsPage from '@/pages/student/StudentBulletinsPage'
+import StudentBadgePage from '@/pages/student/StudentBadgePage'
 import StudentSchedulePage from '@/pages/student/StudentSchedulePage'
 
 export default function AppRouter() {
@@ -114,6 +116,7 @@ export default function AppRouter() {
         <Route path="classes" element={<TeacherClassesPage />} />
         <Route path="eleves" element={<TeacherStudentsPage />} />
         <Route path="notes" element={<TeacherGradesPage />} />
+        <Route path="badge" element={<TeacherBadgePage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
 
@@ -149,6 +152,7 @@ export default function AppRouter() {
         <Route path="dashboard" element={<StudentDashboard />} />
         <Route path="notes" element={<StudentGradesPage />} />
         <Route path="bulletins" element={<StudentBulletinsPage />} />
+        <Route path="badge" element={<StudentBadgePage />} />
         <Route path="emploi-du-temps" element={<StudentSchedulePage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>

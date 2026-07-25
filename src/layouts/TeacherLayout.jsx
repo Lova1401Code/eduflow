@@ -4,6 +4,7 @@ import {
   Bell,
   ClipboardList,
   GraduationCap,
+  IdCard,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -33,6 +34,7 @@ const teacherLinks = [
   { to: '/teacher/classes', label: 'Mes classes', icon: School },
   { to: '/teacher/eleves', label: 'Mes élèves', icon: Users },
   { to: '/teacher/notes', label: 'Notes', icon: ClipboardList },
+  { to: '/teacher/badge', label: 'Badge', icon: IdCard },
   { to: '/teacher/profil', label: 'Profil', icon: User },
 ]
 
@@ -90,20 +92,20 @@ export function TeacherLayout() {
 
   return (
     <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-white lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-white print:hidden lg:block">
         {brand}
         <SidebarNav links={teacherLinks} />
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent className="p-0">
+        <SheetContent className="p-0 print:hidden">
           {brand}
           <SidebarNav links={teacherLinks} onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
       </Sheet>
 
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-white/90 px-4 backdrop-blur-md sm:px-6">
+      <div className="lg:pl-64 print:pl-0">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-white/90 px-4 backdrop-blur-md print:hidden sm:px-6">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileOpen(true)}>
               <Menu />
