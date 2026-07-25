@@ -1,0 +1,43 @@
+[
+  {
+    "classId": "cls-001",
+    "slots": [
+      { "id": "slot-001", "day": 1, "start": "08:00", "end": "09:00", "subjectId": "subj-001", "room": "A-12" },
+      { "id": "slot-002", "day": 1, "start": "09:00", "end": "10:00", "subjectId": "subj-003", "room": "A-12" },
+      { "id": "slot-003", "day": 1, "start": "10:15", "end": "11:15", "subjectId": "subj-004", "room": "A-12" },
+      { "id": "slot-004", "day": 1, "start": "11:15", "end": "12:15", "subjectId": "subj-005", "room": "Labo 1" },
+      { "id": "slot-005", "day": 2, "start": "08:00", "end": "09:00", "subjectId": "subj-002", "room": "Labo 2" },
+      { "id": "slot-006", "day": 2, "start": "09:00", "end": "10:00", "subjectId": "subj-001", "room": "A-12" },
+      { "id": "slot-007", "day": 2, "start": "10:15", "end": "11:15", "subjectId": "subj-006", "room": "A-12" },
+      { "id": "slot-008", "day": 2, "start": "11:15", "end": "12:15", "subjectId": "subj-008", "room": "Info" },
+      { "id": "slot-009", "day": 3, "start": "08:00", "end": "09:00", "subjectId": "subj-003", "room": "A-12" },
+      { "id": "slot-010", "day": 3, "start": "09:00", "end": "10:00", "subjectId": "subj-005", "room": "Labo 1" },
+      { "id": "slot-011", "day": 3, "start": "10:15", "end": "11:15", "subjectId": "subj-001", "room": "A-12" },
+      { "id": "slot-012", "day": 3, "start": "11:15", "end": "12:15", "subjectId": "subj-007", "room": "A-12" },
+      { "id": "slot-013", "day": 4, "start": "08:00", "end": "09:00", "subjectId": "subj-004", "room": "A-12" },
+      { "id": "slot-014", "day": 4, "start": "09:00", "end": "10:00", "subjectId": "subj-002", "room": "Labo 2" },
+      { "id": "slot-015", "day": 4, "start": "10:15", "end": "11:15", "subjectId": "subj-008", "room": "Info" },
+      { "id": "slot-016", "day": 4, "start": "11:15", "end": "12:15", "subjectId": "subj-006", "room": "A-12" },
+      { "id": "slot-017", "day": 5, "start": "08:00", "end": "09:00", "subjectId": "subj-001", "room": "A-12" },
+      { "id": "slot-018", "day": 5, "start": "09:00", "end": "10:00", "subjectId": "subj-003", "room": "A-12" },
+      { "id": "slot-019", "day": 5, "start": "10:15", "end": "11:15", "subjectId": "subj-007", "room": "A-12" },
+      { "id": "slot-020", "day": 5, "start": "11:15", "end": "12:15", "subjectId": "subj-004", "room": "A-12" }
+    ]
+  },
+  {
+    "classId": "cls-002",
+    "slots": [
+      { "id": "slot-101", "day": 1, "start": "08:00", "end": "09:00", "subjectId": "subj-003", "room": "A-14" },
+      { "id": "slot-102", "day": 1, "start": "09:00", "end": "10:00", "subjectId": "subj-001", "room": "A-14" },
+      { "id": "slot-103", "day": 1, "start": "10:15", "end": "11:15", "subjectId": "subj-005", "room": "Labo 1" },
+      { "id": "slot-104", "day": 2, "start": "08:00", "end": "09:00", "subjectId": "subj-004", "room": "A-14" },
+      { "id": "slot-105", "day": 2, "start": "09:00", "end": "10:00", "subjectId": "subj-002", "room": "Labo 2" },
+      { "id": "slot-106", "day": 3, "start": "08:00", "end": "09:00", "subjectId": "subj-001", "room": "A-14" },
+      { "id": "slot-107", "day": 3, "start": "10:15", "end": "11:15", "subjectId": "subj-006", "room": "A-14" },
+      { "id": "slot-108", "day": 4, "start": "08:00", "end": "09:00", "subjectId": "subj-008", "room": "Info" },
+      { "id": "slot-109", "day": 4, "start": "09:00", "end": "10:00", "subjectId": "subj-003", "room": "A-14" },
+      { "id": "slot-110", "day": 5, "start": "08:00", "end": "09:00", "subjectId": "subj-007", "room": "A-14" },
+      { "id": "slot-111", "day": 5, "start": "10:15", "end": "11:15", "subjectId": "subj-001", "room": "A-14" }
+    ]
+  }
+]

@@ -7,4 +7,6 @@ export const STORAGE_KEYS = {
   GRADES: 'eduflow_grades',
   USERS: 'eduflow_users',
   NEWS: 'eduflow_news',
+  ABSENCES: 'eduflow_absences',
+  TIMETABLE: 'eduflow_timetable',
 }

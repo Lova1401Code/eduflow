@@ -1,0 +1,50 @@
+[
+  {
+    "id": "abs-001",
+    "studentId": "stu-001",
+    "date": "2026-03-12",
+    "status": "absent",
+    "reason": "Maladie",
+    "justified": true
+  },
+  {
+    "id": "abs-002",
+    "studentId": "stu-001",
+    "date": "2026-04-02",
+    "status": "retard",
+    "reason": "Transport",
+    "justified": true
+  },
+  {
+    "id": "abs-003",
+    "studentId": "stu-001",
+    "date": "2026-05-15",
+    "status": "absent",
+    "reason": "Non justifié",
+    "justified": false
+  },
+  {
+    "id": "abs-004",
+    "studentId": "stu-002",
+    "date": "2026-02-20",
+    "status": "absent",
+    "reason": "Rendez-vous médical",
+    "justified": true
+  },
+  {
+    "id": "abs-005",
+    "studentId": "stu-002",
+    "date": "2026-04-10",
+    "status": "retard",
+    "reason": "Circulation",
+    "justified": true
+  },
+  {
+    "id": "abs-006",
+    "studentId": "stu-002",
+    "date": "2026-06-03",
+    "status": "absent",
+    "reason": "Événement familial",
+    "justified": true
+  }
+]
