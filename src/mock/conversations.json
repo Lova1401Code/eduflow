@@ -1,0 +1,26 @@
+[
+  {
+    "id": "conv-001",
+    "participantIds": ["usr-004", "usr-002"],
+    "participantRoles": ["parent", "teacher"],
+    "studentId": "stu-001",
+    "subject": "Suivi scolaire — Hery",
+    "updatedAt": "2026-07-22T10:00:00.000Z"
+  },
+  {
+    "id": "conv-002",
+    "participantIds": ["usr-004", "usr-002"],
+    "participantRoles": ["parent", "teacher"],
+    "studentId": "stu-002",
+    "subject": "Absences — Voahirana",
+    "updatedAt": "2026-07-21T16:20:00.000Z"
+  },
+  {
+    "id": "conv-003",
+    "participantIds": ["usr-005", "usr-002"],
+    "participantRoles": ["student", "teacher"],
+    "studentId": "stu-001",
+    "subject": "Question sur le devoir de maths",
+    "updatedAt": "2026-07-23T08:15:00.000Z"
+  }
+]

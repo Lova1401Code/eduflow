@@ -1,0 +1,50 @@
+[
+  {
+    "id": "msg-001",
+    "conversationId": "conv-001",
+    "senderId": "usr-004",
+    "senderRole": "parent",
+    "body": "Bonjour, comment se passe le trimestre pour Hery ?",
+    "createdAt": "2026-07-22T09:55:00.000Z"
+  },
+  {
+    "id": "msg-002",
+    "conversationId": "conv-001",
+    "senderId": "usr-002",
+    "senderRole": "teacher",
+    "body": "Bonjour, Hery progresse bien en mathématiques. Je reste disponible pour un échange.",
+    "createdAt": "2026-07-22T10:00:00.000Z"
+  },
+  {
+    "id": "msg-003",
+    "conversationId": "conv-002",
+    "senderId": "usr-004",
+    "senderRole": "parent",
+    "body": "Bonjour, Voahirana a été absente lundi pour un rendez-vous médical. Est-ce noté ?",
+    "createdAt": "2026-07-21T16:10:00.000Z"
+  },
+  {
+    "id": "msg-004",
+    "conversationId": "conv-002",
+    "senderId": "usr-002",
+    "senderRole": "teacher",
+    "body": "Oui, l'absence est enregistrée et justifiée. Merci de nous avoir prévenus.",
+    "createdAt": "2026-07-21T16:20:00.000Z"
+  },
+  {
+    "id": "msg-005",
+    "conversationId": "conv-003",
+    "senderId": "usr-005",
+    "senderRole": "student",
+    "body": "Bonjour Monsieur, je n'ai pas bien compris l'exercice 3 du devoir. Pouvez-vous m'aider ?",
+    "createdAt": "2026-07-23T08:00:00.000Z"
+  },
+  {
+    "id": "msg-006",
+    "conversationId": "conv-003",
+    "senderId": "usr-002",
+    "senderRole": "teacher",
+    "body": "Bien sûr. Relis la page 42 du manuel, et regarde l'exemple 2. On en reparle en classe demain.",
+    "createdAt": "2026-07-23T08:15:00.000Z"
+  }
+]
