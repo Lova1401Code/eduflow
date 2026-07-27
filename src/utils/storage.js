@@ -10,4 +10,6 @@ export const STORAGE_KEYS = {
   ABSENCES: 'eduflow_absences',
   TIMETABLE: 'eduflow_timetable',
   HOMEWORKS: 'eduflow_homeworks',
+  CONVERSATIONS: 'eduflow_conversations',
+  MESSAGES: 'eduflow_messages',
 }

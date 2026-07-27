@@ -34,12 +34,14 @@ import ClassesPage from '@/pages/admin/ClassesPage'
 import SubjectsPage from '@/pages/admin/SubjectsPage'
 import GradesPage from '@/pages/admin/GradesPage'
 import ProfilePage from '@/pages/shared/ProfilePage'
+import MessagesPage from '@/pages/shared/MessagesPage'
 
 import TeacherDashboard from '@/pages/teacher/TeacherDashboard'
 import TeacherClassesPage from '@/pages/teacher/TeacherClassesPage'
 import TeacherStudentsPage from '@/pages/teacher/TeacherStudentsPage'
 import TeacherGradesPage from '@/pages/teacher/TeacherGradesPage'
 import TeacherHomeworkPage from '@/pages/teacher/TeacherHomeworkPage'
+import TeacherSchedulePage from '@/pages/teacher/TeacherSchedulePage'
 import TeacherBadgePage from '@/pages/teacher/TeacherBadgePage'
 
 import ParentDashboard from '@/pages/parent/ParentDashboard'
@@ -120,6 +122,8 @@ export default function AppRouter() {
         <Route path="eleves" element={<TeacherStudentsPage />} />
         <Route path="notes" element={<TeacherGradesPage />} />
         <Route path="devoirs" element={<TeacherHomeworkPage />} />
+        <Route path="emploi-du-temps" element={<TeacherSchedulePage />} />
+        <Route path="messages" element={<MessagesPage />} />
         <Route path="badge" element={<TeacherBadgePage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
@@ -139,6 +143,7 @@ export default function AppRouter() {
         <Route path="notes" element={<ParentGradesPage />} />
         <Route path="bulletins" element={<ParentBulletinsPage />} />
         <Route path="devoirs" element={<ParentHomeworkPage />} />
+        <Route path="messages" element={<MessagesPage />} />
         <Route path="absences" element={<ParentAbsencesPage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
@@ -158,6 +163,7 @@ export default function AppRouter() {
         <Route path="notes" element={<StudentGradesPage />} />
         <Route path="bulletins" element={<StudentBulletinsPage />} />
         <Route path="devoirs" element={<StudentHomeworkPage />} />
+        <Route path="messages" element={<MessagesPage />} />
         <Route path="badge" element={<StudentBadgePage />} />
         <Route path="emploi-du-temps" element={<StudentSchedulePage />} />
         <Route path="profil" element={<ProfilePage />} />

@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   User,
   UserRound,
   Users,
@@ -34,6 +35,7 @@ const parentLinks = [
   { to: '/parent/notes', label: 'Notes', icon: ClipboardList },
   { to: '/parent/bulletins', label: 'Bulletins', icon: FileText },
   { to: '/parent/devoirs', label: 'Devoirs', icon: BookOpen },
+  { to: '/parent/messages', label: 'Messages', icon: MessageSquare },
   { to: '/parent/absences', label: 'Absences', icon: Users },
   { to: '/parent/profil', label: 'Profil', icon: User },
 ]

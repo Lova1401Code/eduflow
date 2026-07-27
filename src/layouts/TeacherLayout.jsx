@@ -3,12 +3,14 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Bell,
   BookOpen,
+  CalendarDays,
   ClipboardList,
   GraduationCap,
   IdCard,
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   School,
   User,
   Users,
@@ -36,6 +38,8 @@ const teacherLinks = [
   { to: '/teacher/eleves', label: 'Mes élèves', icon: Users },
   { to: '/teacher/notes', label: 'Notes', icon: ClipboardList },
   { to: '/teacher/devoirs', label: 'Devoirs', icon: BookOpen },
+  { to: '/teacher/emploi-du-temps', label: 'Emploi du temps', icon: CalendarDays },
+  { to: '/teacher/messages', label: 'Messages', icon: MessageSquare },
   { to: '/teacher/badge', label: 'Badge', icon: IdCard },
   { to: '/teacher/profil', label: 'Profil', icon: User },
 ]
