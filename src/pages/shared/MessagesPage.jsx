@@ -26,7 +26,7 @@ export default function MessagesPage() {
   const [conversationToDelete, setConversationToDelete] = useState(null)
   const [deleting, setDeleting] = useState(false)
 
-  const canStart = user?.role === ROLES.PARENT || user?.role === ROLES.STUDENT
+  const canStart = user?.role === ROLES.PARENT || user?.role === ROLES.STUDENT || user?.role === ROLES.TEACHER
 
   const loadConversations = useCallback(async () => {
     if (!user?.userId) {
@@ -35,15 +35,14 @@ export default function MessagesPage() {
     }
     const list = await messagingService.getConversationsForUser(user.userId)
     setConversations(list)
-    setSelectedId((prev) => {
-      if (prev && list.some((c) => c.id === prev)) return prev
-      return list[0]?.id || null
-    })
     setLoading(false)
+    return list
   }, [user])
 
   useEffect(() => {
-    loadConversations()
+    loadConversations().then((list) => {
+      if (list?.length) setSelectedId((prev) => prev || list[0]?.id)
+    })
   }, [loadConversations])
 
   useEffect(() => {
@@ -59,6 +58,11 @@ export default function MessagesPage() {
           user.studentId
         )
         setContacts(contact ? [contact] : [])
+      } else if (user.role === ROLES.TEACHER && user.teacherId) {
+        const list = await messagingService.getParentContactsForTeacher(
+          user.teacherId
+        )
+        setContacts(list)
       } else {
         setContacts([])
       }
@@ -104,14 +108,22 @@ export default function MessagesPage() {
 
   const handleCreate = async ({ contactUserId, studentId, subject }) => {
     try {
+      const otherRole = user.role === ROLES.TEACHER ? ROLES.PARENT : ROLES.TEACHER
       const conversation = await messagingService.getOrCreateConversation({
         participantIds: [user.userId, contactUserId],
-        participantRoles: [user.role, ROLES.TEACHER],
+        participantRoles: [user.role, otherRole],
         studentId,
         subject,
       })
-      await loadConversations()
+      const list = await loadConversations()
       setSelectedId(conversation.id)
+      if (list && !list.some((c) => c.id === conversation.id)) {
+        setConversations((prev) => {
+          const updated = [conversation, ...prev]
+          updated.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
+          return updated
+        })
+      }
       toast.success('Discussion ouverte')
     } catch (err) {
       toast.error(err.message || 'Création impossible')
@@ -143,7 +155,11 @@ export default function MessagesPage() {
       setConversationToDelete(null)
       setMessages([])
       setSelectedId((prev) => (prev === id ? null : prev))
-      await loadConversations()
+      const list = await loadConversations()
+      setSelectedId((prev) => {
+        if (prev) return prev
+        return list?.[0]?.id || null
+      })
       toast.success('Discussion supprimée')
     } catch (err) {
       toast.error(err.message || 'Suppression impossible')
@@ -236,7 +252,13 @@ export default function MessagesPage() {
           onOpenChange={setDialogOpen}
           contacts={contacts}
           onCreate={handleCreate}
-          mode={user?.role === ROLES.PARENT ? 'parent' : 'student'}
+          mode={
+            user?.role === ROLES.TEACHER
+              ? 'teacher'
+              : user?.role === ROLES.PARENT
+                ? 'parent'
+                : 'student'
+          }
         />
       )}
 

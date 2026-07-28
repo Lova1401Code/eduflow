@@ -260,4 +260,53 @@ export const messagingService = {
       ],
     }
   },
+
+  /** Contacts parents disponibles pour un enseignant (parents des élèves de ses classes). */
+  async getParentContactsForTeacher(teacherId) {
+    await simulateDelay(300)
+    if (!teacherId) return []
+
+    const classes = await classService.getByTeacherId(teacherId)
+    if (!classes.length) return []
+
+    const classIds = classes.map((c) => c.id)
+    const students = await studentService.getByClassIds(classIds)
+    const users = getUsers()
+
+    const classMap = Object.fromEntries(classes.map((c) => [c.id, c.name]))
+
+    const parentUserMap = new Map()
+    for (const user of users) {
+      if (user.role !== 'parent' || !user.studentIds?.length) continue
+      for (const sid of user.studentIds) {
+        parentUserMap.set(sid, user)
+      }
+    }
+
+    const contactsMap = new Map()
+    for (const student of students) {
+      const parent = parentUserMap.get(student.id)
+      if (!parent) continue
+
+      if (!contactsMap.has(parent.id)) {
+        contactsMap.set(parent.id, {
+          userId: parent.id,
+          name: parent.name,
+          children: [],
+        })
+      }
+
+      const contact = contactsMap.get(parent.id)
+      const alreadyLinked = contact.children.some((c) => c.studentId === student.id)
+      if (!alreadyLinked) {
+        contact.children.push({
+          studentId: student.id,
+          studentName: `${student.firstName} ${student.lastName}`,
+          className: classMap[student.classId] || student.classId,
+        })
+      }
+    }
+
+    return [...contactsMap.values()]
+  },
 }

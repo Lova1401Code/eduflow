@@ -19,6 +19,7 @@ import {
 
 /**
  * contacts: [{ userId, name, children: [{ studentId, studentName, className }] }]
+ * mode: 'parent' | 'student' | 'teacher'
  */
 export function NewConversationDialog({
   open,
@@ -32,12 +33,22 @@ export function NewConversationDialog({
   const [subject, setSubject] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
+  const isTeacherMode = mode === 'teacher'
+  const showStudentPicker = mode === 'parent' || isTeacherMode
+
+  const contactLabel = isTeacherMode ? 'Parent' : 'Enseignant'
+  const contactPlaceholder = isTeacherMode ? 'Choisir un parent' : 'Choisir un enseignant'
+
   const selectedContact = useMemo(
     () => contacts.find((c) => c.userId === contactUserId),
     [contacts, contactUserId]
   )
 
-  const childOptions = selectedContact?.children || []
+  const childOptions = useMemo(() => {
+    if (!selectedContact) return []
+    if (!showStudentPicker) return []
+    return selectedContact.children || []
+  }, [selectedContact, showStudentPicker])
 
   useEffect(() => {
     if (!open) {
@@ -52,16 +63,17 @@ export function NewConversationDialog({
   }, [open, contacts])
 
   useEffect(() => {
+    if (!showStudentPicker) return
     if (childOptions.length === 1) {
       setStudentId(childOptions[0].studentId)
     } else if (!childOptions.find((c) => c.studentId === studentId)) {
       setStudentId('')
     }
-  }, [childOptions, studentId])
+  }, [childOptions, studentId, showStudentPicker])
 
   const handleCreate = async () => {
     if (!contactUserId || !subject.trim()) return
-    if (mode === 'parent' && !studentId) return
+    if (showStudentPicker && !studentId) return
     setSubmitting(true)
     try {
       await onCreate({
@@ -84,10 +96,10 @@ export function NewConversationDialog({
 
         <div className="space-y-4 py-2">
           <div className="space-y-2">
-            <Label>Enseignant</Label>
+            <Label>{contactLabel}</Label>
             <Select value={contactUserId || undefined} onValueChange={setContactUserId}>
               <SelectTrigger>
-                <SelectValue placeholder="Choisir un enseignant" />
+                <SelectValue placeholder={contactPlaceholder} />
               </SelectTrigger>
               <SelectContent>
                 {contacts.map((c) => (
@@ -99,12 +111,12 @@ export function NewConversationDialog({
             </Select>
           </div>
 
-          {mode === 'parent' && (
+          {showStudentPicker && childOptions.length > 0 && (
             <div className="space-y-2">
-              <Label>Concernant l&apos;enfant</Label>
+              <Label>Concernant l&apos;élève</Label>
               <Select value={studentId || undefined} onValueChange={setStudentId}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Choisir un enfant" />
+                  <SelectValue placeholder="Choisir un élève" />
                 </SelectTrigger>
                 <SelectContent>
                   {childOptions.map((child) => (
@@ -139,7 +151,7 @@ export function NewConversationDialog({
               submitting ||
               !contactUserId ||
               !subject.trim() ||
-              (mode === 'parent' && !studentId)
+              (showStudentPicker && !studentId)
             }
           >
             {submitting ? 'Création...' : 'Démarrer'}
