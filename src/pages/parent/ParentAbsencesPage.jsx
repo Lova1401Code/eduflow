@@ -6,12 +6,10 @@ import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { ChildSelector } from '@/components/parent/ChildSelector'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { ABSENCE_STATUS_LABELS } from '@/utils/constants'
 import { formatShortDate } from '@/utils/format'
 
-const STATUS_LABELS = {
-  absent: 'Absence',
-  retard: 'Retard',
-}
+const STATUS_LABELS = ABSENCE_STATUS_LABELS
 
 export default function ParentAbsencesPage() {
   const { user } = useAuth()
@@ -77,7 +75,13 @@ export default function ParentAbsencesPage() {
                       {a.justified ? 'Justifié' : 'Non justifié'}
                     </Badge>
                   </div>
-                  <p className="text-sm">{a.reason}</p>
+                  {a.subjectName && (
+                    <p className="text-sm font-medium">{a.subjectName}</p>
+                  )}
+                  <p className="text-sm text-muted-foreground">{a.reason || a.justification || ''}</p>
+                  {a.startTime && (
+                    <p className="text-xs text-muted-foreground">{a.startTime} – {a.endTime}</p>
+                  )}
                 </div>
                 <p className="text-sm text-muted-foreground">{formatShortDate(a.date)}</p>
               </CardContent>

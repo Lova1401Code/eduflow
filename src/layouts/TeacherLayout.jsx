@@ -13,6 +13,7 @@ import {
   MessageSquare,
   School,
   User,
+  UserX,
   Users,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
@@ -39,6 +40,7 @@ const teacherLinks = [
   { to: '/teacher/notes', label: 'Notes', icon: ClipboardList },
   { to: '/teacher/devoirs', label: 'Devoirs', icon: BookOpen },
   { to: '/teacher/emploi-du-temps', label: 'Emploi du temps', icon: CalendarDays },
+  { to: '/teacher/absences', label: 'Absences', icon: UserX },
   { to: '/teacher/messages', label: 'Messages', icon: MessageSquare },
   { to: '/teacher/badge', label: 'Badge', icon: IdCard },
   { to: '/teacher/profil', label: 'Profil', icon: User },

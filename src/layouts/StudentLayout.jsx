@@ -13,6 +13,7 @@ import {
   Menu,
   MessageSquare,
   User,
+  UserX,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { publicService } from '@/services/publicService'
@@ -37,6 +38,7 @@ const studentLinks = [
   { to: '/student/bulletins', label: 'Bulletins', icon: FileText },
   { to: '/student/devoirs', label: 'Devoirs', icon: BookOpen },
   { to: '/student/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/student/absences', label: 'Absences', icon: UserX },
   { to: '/student/badge', label: 'Badge', icon: IdCard },
   { to: '/student/emploi-du-temps', label: 'Emploi du temps', icon: CalendarDays },
   { to: '/student/profil', label: 'Profil', icon: User },

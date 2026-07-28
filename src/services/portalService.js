@@ -31,7 +31,15 @@ export const portalService = {
   },
 
   async getChildAbsences(studentId) {
-    return absenceService.getByStudentId(studentId)
+    const [absences, subs] = await Promise.all([
+      absenceService.getByStudentId(studentId),
+      subjectService.getAll(),
+    ])
+    const subjectMap = Object.fromEntries(subs.map((s) => [s.id, s.name]))
+    return absences.map((a) => ({
+      ...a,
+      subjectName: subjectMap[a.subjectId] || null,
+    }))
   },
 
   async getParentDashboard(studentIds = []) {

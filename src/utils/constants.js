@@ -40,6 +40,18 @@ export const STUDENT_STATUS_LABELS = {
   [STUDENT_STATUSES.DIPLOME]: 'Diplômé',
 }
 
+export const ABSENCE_STATUSES = {
+  ABSENT: 'absent',
+  RETARD: 'retard',
+  ABSENT_JOURNEE: 'absent_journee',
+}
+
+export const ABSENCE_STATUS_LABELS = {
+  [ABSENCE_STATUSES.ABSENT]: 'Absence',
+  [ABSENCE_STATUSES.RETARD]: 'Retard',
+  [ABSENCE_STATUSES.ABSENT_JOURNEE]: 'Absence journée',
+}
+
 export const PAGE_SIZE = 10
 
 export const DASHBOARD_PATHS = {
