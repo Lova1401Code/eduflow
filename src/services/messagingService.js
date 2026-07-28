@@ -163,7 +163,8 @@ export const messagingService = {
       const samePeople =
         [...(c.participantIds || [])].sort().join(',') === sortedIds.join(',')
       const sameStudent = (c.studentId || null) === (studentId || null)
-      return samePeople && sameStudent
+      const sameSubject = (c.subject || '') === (subject || '')
+      return samePeople && sameStudent && sameSubject
     })
 
     if (existing) return existing
