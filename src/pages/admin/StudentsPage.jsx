@@ -3,12 +3,14 @@ import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { studentService } from '@/services/studentService'
 import { classService } from '@/services/classService'
+import { userService } from '@/services/userService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -29,6 +31,7 @@ const emptyForm = {
   status: 'actif',
   birthDate: '',
   address: '',
+  createLogin: true,
 }
 
 export default function StudentsPage() {
@@ -84,7 +87,7 @@ export default function StudentsPage() {
 
   const openCreate = () => {
     setEditing(null)
-    setForm({ ...emptyForm, classId: classes[0]?.id || '' })
+    setForm({ ...emptyForm, classId: classes[0]?.id || '', createLogin: true })
     setDialogOpen(true)
   }
 
@@ -101,6 +104,7 @@ export default function StudentsPage() {
       status: student.status,
       birthDate: student.birthDate || '',
       address: student.address || '',
+      createLogin: true,
     })
     setDialogOpen(true)
   }
@@ -114,7 +118,22 @@ export default function StudentsPage() {
         toast.success('Élève modifié')
       } else {
         const matricule = `EF-2026-${String(students.length + 1).padStart(3, '0')}`
-        await studentService.create({ ...form, matricule, enrolledAt: new Date().toISOString().slice(0, 10) })
+        const created = await studentService.create({ ...form, matricule, enrolledAt: new Date().toISOString().slice(0, 10) })
+        if (form.createLogin) {
+          try {
+            await userService.createAccount({
+              firstName: form.firstName,
+              lastName: form.lastName,
+              email: form.email,
+              role: 'student',
+              phone: form.phone,
+              avatar: form.photo,
+              studentId: created.id,
+            })
+          } catch (err) {
+            toast.error(`Élève ajouté mais compte non créé : ${err.message}`)
+          }
+        }
         toast.success('Élève ajouté')
       }
       setDialogOpen(false)
@@ -302,6 +321,17 @@ export default function StudentsPage() {
               <Label>Adresse</Label>
               <Input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
             </div>
+            {!editing && (
+              <label className="flex items-center gap-2 rounded-xl border border-border p-3 sm:col-span-2">
+                <Checkbox
+                  checked={form.createLogin}
+                  onCheckedChange={(v) => setForm({ ...form, createLogin: Boolean(v) })}
+                />
+                <span className="text-sm font-medium">
+                  Créer un compte de connexion (mot de passe : 123456)
+                </span>
+              </label>
+            )}
             <DialogFooter className="sm:col-span-2">
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Annuler</Button>
               <Button type="submit" disabled={saving}>{saving ? 'Enregistrement...' : 'Enregistrer'}</Button>

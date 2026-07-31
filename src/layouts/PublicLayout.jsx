@@ -97,7 +97,7 @@ export function PublicLayout() {
                 end={link.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-lg px-2.5 py-2 text-sm font-medium transition-colors',
+                    'whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors',
                     isActive
                       ? 'bg-accent text-accent-foreground'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground'

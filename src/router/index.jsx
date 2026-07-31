@@ -34,6 +34,10 @@ import ClassesPage from '@/pages/admin/ClassesPage'
 import SubjectsPage from '@/pages/admin/SubjectsPage'
 import GradesPage from '@/pages/admin/GradesPage'
 import AdminAbsencesPage from '@/pages/admin/AdminAbsencesPage'
+import ParentsPage from '@/pages/admin/ParentsPage'
+import AssignmentsPage from '@/pages/admin/AssignmentsPage'
+import PaymentsPage from '@/pages/admin/PaymentsPage'
+import SettingsPage from '@/pages/admin/SettingsPage'
 import ProfilePage from '@/pages/shared/ProfilePage'
 import MessagesPage from '@/pages/shared/MessagesPage'
 
@@ -105,8 +109,12 @@ export default function AppRouter() {
         <Route path="enseignants" element={<TeachersPage />} />
         <Route path="classes" element={<ClassesPage />} />
         <Route path="matieres" element={<SubjectsPage />} />
+        <Route path="affectations" element={<AssignmentsPage />} />
+        <Route path="parents" element={<ParentsPage />} />
         <Route path="notes" element={<GradesPage />} />
         <Route path="absences" element={<AdminAbsencesPage />} />
+        <Route path="ecolage" element={<PaymentsPage />} />
+        <Route path="parametres" element={<SettingsPage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
 

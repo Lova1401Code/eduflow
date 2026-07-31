@@ -1,0 +1,365 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { CreditCard, Pencil, Plus, Trash2, Wallet, AlertTriangle } from 'lucide-react'
+import { toast } from 'sonner'
+import { paymentService } from '@/services/paymentService'
+import { studentService } from '@/services/studentService'
+import { classService } from '@/services/classService'
+import { academicConfigService } from '@/services/academicConfigService'
+import { PageHeader } from '@/components/common/PageHeader'
+import { DataTable } from '@/components/common/DataTable'
+import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { StatCard } from '@/components/common/StatCard'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import { useDebounce } from '@/hooks/useDebounce'
+import { usePagination } from '@/hooks/usePagination'
+import { formatShortDate } from '@/utils/format'
+
+const METHODS = ['espèces', 'mobile_money', 'virement', 'chèque']
+const METHOD_LABELS = {
+  espèces: 'Espèces',
+  mobile_money: 'Mobile Money',
+  virement: 'Virement',
+  chèque: 'Chèque',
+}
+
+const emptyForm = {
+  studentId: '',
+  classId: '',
+  periodId: '',
+  periodLabel: '',
+  amount: '',
+  method: 'espèces',
+  status: 'payé',
+  date: new Date().toISOString().slice(0, 10),
+  note: '',
+}
+
+export default function PaymentsPage() {
+  const [payments, setPayments] = useState([])
+  const [students, setStudents] = useState([])
+  const [classes, setClasses] = useState([])
+  const [periods, setPeriods] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [search, setSearch] = useState('')
+  const [classFilter, setClassFilter] = useState('all')
+  const [periodFilter, setPeriodFilter] = useState('all')
+  const [statusFilter, setStatusFilter] = useState('all')
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [editing, setEditing] = useState(null)
+  const [form, setForm] = useState(emptyForm)
+  const [saving, setSaving] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleting, setDeleting] = useState(false)
+  const [stats, setStats] = useState(null)
+
+  const debouncedSearch = useDebounce(search)
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    const [p, s, c, config] = await Promise.all([
+      paymentService.getAll(),
+      studentService.getAll(),
+      classService.getAll(),
+      academicConfigService.getConfig(),
+    ])
+    setPayments(p)
+    setStudents(s)
+    setClasses(c)
+    setPeriods(config.periods || [])
+    setLoading(false)
+  }, [])
+
+  useEffect(() => { load() }, [load])
+
+  const studentMap = useMemo(
+    () => Object.fromEntries(students.map((s) => [s.id, `${s.firstName} ${s.lastName}`])),
+    [students]
+  )
+  const classMap = useMemo(() => Object.fromEntries(classes.map((c) => [c.id, c.name])), [classes])
+
+  const filtered = useMemo(() => {
+    const q = debouncedSearch.toLowerCase()
+    return payments.filter((p) => {
+      const name = (studentMap[p.studentId] || '').toLowerCase()
+      const matchSearch = !q || name.includes(q) || (p.reference || '').toLowerCase().includes(q)
+      const matchClass = classFilter === 'all' || p.classId === classFilter
+      const matchPeriod = periodFilter === 'all' || p.periodId === periodFilter
+      const matchStatus = statusFilter === 'all' || p.status === statusFilter
+      return matchSearch && matchClass && matchPeriod && matchStatus
+    })
+  }, [payments, debouncedSearch, classFilter, periodFilter, statusFilter, studentMap])
+
+  const { page, setPage, totalPages, paginatedItems, total } = usePagination(filtered)
+
+  useEffect(() => {
+    setPage(1)
+  }, [debouncedSearch, classFilter, periodFilter, statusFilter, setPage])
+
+  useEffect(() => {
+    paymentService.getStats({}).then(setStats)
+  }, [payments])
+
+  const openCreate = () => {
+    setEditing(null)
+    setForm({ ...emptyForm, periodId: periods[0]?.id || '', periodLabel: periods[0]?.label || '' })
+    setDialogOpen(true)
+  }
+
+  const openEdit = (item) => {
+    setEditing(item)
+    setForm({
+      studentId: item.studentId,
+      classId: item.classId,
+      periodId: item.periodId,
+      periodLabel: item.periodLabel,
+      amount: item.amount,
+      method: item.method,
+      status: item.status,
+      date: item.date,
+      note: item.note || '',
+    })
+    setDialogOpen(true)
+  }
+
+  const handleStudentChange = (studentId) => {
+    const student = students.find((s) => s.id === studentId)
+    setForm((f) => ({
+      ...f,
+      studentId,
+      classId: student?.classId || '',
+    }))
+  }
+
+  const handlePeriodChange = (periodId) => {
+    const period = periods.find((p) => p.id === periodId)
+    setForm((f) => ({
+      ...f,
+      periodId,
+      periodLabel: period?.label || '',
+    }))
+  }
+
+  const handleSave = async (e) => {
+    e.preventDefault()
+    setSaving(true)
+    try {
+      const payload = {
+        ...form,
+        amount: Number(form.amount),
+      }
+      if (editing) {
+        await paymentService.update(editing.id, payload)
+        toast.success('Paiement modifié')
+      } else {
+        await paymentService.create(payload)
+        toast.success('Paiement écolage enregistré')
+      }
+      setDialogOpen(false)
+      await load()
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handleDelete = async () => {
+    if (!deleteTarget) return
+    setDeleting(true)
+    try {
+      await paymentService.remove(deleteTarget.id)
+      toast.success('Paiement supprimé')
+      setDeleteTarget(null)
+      await load()
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setDeleting(false)
+    }
+  }
+
+  const formatAmount = (value) =>
+    new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(value) + ' Ar'
+
+  const columns = [
+    {
+      key: 'reference',
+      header: 'Référence',
+      render: (row) => <span className="font-mono text-xs">{row.reference}</span>,
+    },
+    {
+      key: 'student',
+      header: 'Élève',
+      render: (row) => <span className="font-medium">{studentMap[row.studentId] || '—'}</span>,
+    },
+    { key: 'class', header: 'Classe', render: (row) => classMap[row.classId] || '—' },
+    { key: 'periodLabel', header: 'Période' },
+    {
+      key: 'amount',
+      header: 'Montant',
+      render: (row) => <span className="font-semibold">{formatAmount(row.amount)}</span>,
+    },
+    { key: 'method', header: 'Méthode', render: (row) => METHOD_LABELS[row.method] || row.method },
+    {
+      key: 'status',
+      header: 'Statut',
+      render: (row) => (
+        <Badge variant={row.status === 'payé' ? 'success' : 'warning'}>
+          {row.status === 'payé' ? 'Payé' : 'En attente'}
+        </Badge>
+      ),
+    },
+    { key: 'date', header: 'Date', render: (row) => formatShortDate(row.date) },
+    {
+      key: 'actions',
+      header: 'Actions',
+      render: (row) => (
+        <div className="flex gap-1">
+          <Button size="icon" variant="ghost" onClick={() => openEdit(row)}><Pencil className="h-4 w-4" /></Button>
+          <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(row)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+        </div>
+      ),
+    },
+  ]
+
+  return (
+    <div>
+      <PageHeader
+        title="Écolage"
+        description="Encaissements des frais de scolarité par semestre"
+        actions={<Button onClick={openCreate}><Plus className="h-4 w-4" /> Ajouter un paiement</Button>}
+      />
+
+      {stats && (
+        <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard title="Total encaissé" value={formatAmount(stats.totalCollected)} icon={Wallet} />
+          <StatCard title="En attente" value={formatAmount(stats.totalPending)} icon={AlertTriangle} />
+          <StatCard title="Paiements payés" value={stats.paidCount} icon={CreditCard} />
+          <StatCard title="Paiements en attente" value={stats.pendingCount} icon={AlertTriangle} />
+        </div>
+      )}
+
+      <DataTable
+        columns={columns}
+        data={paginatedItems}
+        loading={loading}
+        search={search}
+        onSearchChange={setSearch}
+        searchPlaceholder="Élève ou référence..."
+        page={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        total={total}
+        filters={
+          <div className="flex flex-wrap gap-2">
+            <Select value={classFilter} onValueChange={setClassFilter}>
+              <SelectTrigger className="w-[140px]"><SelectValue placeholder="Classe" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Toutes classes</SelectItem>
+                {classes.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <Select value={periodFilter} onValueChange={setPeriodFilter}>
+              <SelectTrigger className="w-[160px]"><SelectValue placeholder="Période" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Toutes périodes</SelectItem>
+                {periods.map((p) => <SelectItem key={p.id} value={p.id}>{p.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="w-[140px]"><SelectValue placeholder="Statut" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Tous statuts</SelectItem>
+                <SelectItem value="payé">Payé</SelectItem>
+                <SelectItem value="en_attente">En attente</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        }
+      />
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="max-w-xl">
+          <DialogHeader>
+            <DialogTitle>{editing ? 'Modifier le paiement' : 'Ajouter un paiement écolage'}</DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleSave} className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2 sm:col-span-2">
+              <Label>Élève</Label>
+              <Select value={form.studentId} onValueChange={handleStudentChange}>
+                <SelectTrigger><SelectValue placeholder="Élève" /></SelectTrigger>
+                <SelectContent>
+                  {students.map((s) => (
+                    <SelectItem key={s.id} value={s.id}>{s.firstName} {s.lastName}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Période (semestre)</Label>
+              <Select value={form.periodId} onValueChange={handlePeriodChange}>
+                <SelectTrigger><SelectValue placeholder="Période" /></SelectTrigger>
+                <SelectContent>
+                  {periods.map((p) => (
+                    <SelectItem key={p.id} value={p.id}>{p.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Montant (Ar)</Label>
+              <Input type="number" min="0" required value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
+            </div>
+            <div className="space-y-2">
+              <Label>Méthode de paiement</Label>
+              <Select value={form.method} onValueChange={(v) => setForm({ ...form, method: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {METHODS.map((m) => (
+                    <SelectItem key={m} value={m}>{METHOD_LABELS[m]}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Statut</Label>
+              <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="payé">Payé</SelectItem>
+                  <SelectItem value="en_attente">En attente</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label>Date</Label>
+              <Input type="date" required value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label>Note</Label>
+              <Textarea value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
+            </div>
+            <DialogFooter className="sm:col-span-2">
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Annuler</Button>
+              <Button type="submit" disabled={saving || !form.studentId}>{saving ? 'Enregistrement...' : 'Enregistrer'}</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(o) => !o && setDeleteTarget(null)}
+        description="Supprimer ce paiement ?"
+        onConfirm={handleDelete}
+        loading={deleting}
+      />
+    </div>
+  )
+}

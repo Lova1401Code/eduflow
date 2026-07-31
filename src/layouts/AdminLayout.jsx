@@ -13,6 +13,10 @@ import {
   ClipboardList,
   Layers,
   UserX,
+  Settings,
+  UserRound,
+  Wallet,
+  Link2,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { publicService } from '@/services/publicService'
@@ -34,11 +38,15 @@ import { ROLE_LABELS } from '@/utils/constants'
 const adminLinks = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/eleves', label: 'Élèves', icon: Users },
+  { to: '/admin/parents', label: 'Parents', icon: UserRound },
   { to: '/admin/enseignants', label: 'Enseignants', icon: GraduationCap },
+  { to: '/admin/affectations', label: 'Affectations', icon: Link2 },
   { to: '/admin/classes', label: 'Classes', icon: School },
   { to: '/admin/matieres', label: 'Matières', icon: BookOpen },
   { to: '/admin/notes', label: 'Notes', icon: ClipboardList },
   { to: '/admin/absences', label: 'Absences', icon: UserX },
+  { to: '/admin/ecolage', label: 'Écolage', icon: Wallet },
+  { to: '/admin/parametres', label: 'Paramètres', icon: Settings },
   { to: '/admin/profil', label: 'Profil', icon: User },
 ]
 

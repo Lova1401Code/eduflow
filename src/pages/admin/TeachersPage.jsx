@@ -3,16 +3,20 @@ import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { teacherService } from '@/services/teacherService'
 import { subjectService } from '@/services/subjectService'
+import { classService } from '@/services/classService'
+import { assignmentService } from '@/services/assignmentService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
 import { useDebounce } from '@/hooks/useDebounce'
 import { usePagination } from '@/hooks/usePagination'
 import { getInitials } from '@/utils/format'
@@ -24,13 +28,18 @@ const emptyForm = {
   email: '',
   phone: '',
   subjectIds: [],
+  assignments: [],
   photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80',
   bio: '',
 }
 
+const draftKey = () => `draft-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+
 export default function TeachersPage() {
   const [teachers, setTeachers] = useState([])
   const [subjects, setSubjects] = useState([])
+  const [classes, setClasses] = useState([])
+  const [assignmentsByTeacher, setAssignmentsByTeacher] = useState({})
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -44,15 +53,27 @@ export default function TeachersPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
-    const [t, s] = await Promise.all([teacherService.getAll(), subjectService.getAll()])
+    const [t, s, c, allAssignments] = await Promise.all([
+      teacherService.getAll(),
+      subjectService.getAll(),
+      classService.getAll(),
+      assignmentService.getAll(),
+    ])
     setTeachers(t)
     setSubjects(s)
+    setClasses(c)
+    const map = {}
+    for (const a of allAssignments) {
+      ;(map[a.teacherId] ||= []).push(a)
+    }
+    setAssignmentsByTeacher(map)
     setLoading(false)
   }, [])
 
   useEffect(() => { load() }, [load])
 
   const subjectMap = useMemo(() => Object.fromEntries(subjects.map((s) => [s.id, s.name])), [subjects])
+  const classMap = useMemo(() => Object.fromEntries(classes.map((c) => [c.id, c.name])), [classes])
 
   const filtered = useMemo(() => {
     const q = debouncedSearch.toLowerCase()
@@ -69,12 +90,13 @@ export default function TeachersPage() {
 
   const openCreate = () => {
     setEditing(null)
-    setForm({ ...emptyForm, subjectIds: subjects[0] ? [subjects[0].id] : [] })
+    setForm({ ...emptyForm, subjectIds: [], assignments: [] })
     setDialogOpen(true)
   }
 
   const openEdit = (teacher) => {
     setEditing(teacher)
+    const existing = assignmentsByTeacher[teacher.id] || []
     setForm({
       firstName: teacher.firstName,
       lastName: teacher.lastName,
@@ -82,22 +104,109 @@ export default function TeachersPage() {
       email: teacher.email,
       phone: teacher.phone,
       subjectIds: teacher.subjectIds || [],
+      assignments: existing.map((a) => ({
+        key: a.id,
+        assignmentId: a.id,
+        classId: a.classId,
+        subjectId: a.subjectId,
+        isResponsible: Boolean(a.isResponsible),
+      })),
       photo: teacher.photo,
       bio: teacher.bio || '',
     })
     setDialogOpen(true)
   }
 
+  const toggleSubject = (subjectId) => {
+    setForm((f) => ({
+      ...f,
+      subjectIds: f.subjectIds.includes(subjectId)
+        ? f.subjectIds.filter((id) => id !== subjectId)
+        : [...f.subjectIds, subjectId],
+    }))
+  }
+
+  const addAssignmentRow = () => {
+    setForm((f) => ({
+      ...f,
+      assignments: [
+        ...f.assignments,
+        { key: draftKey(), assignmentId: null, classId: '', subjectId: '', isResponsible: false },
+      ],
+    }))
+  }
+
+  const updateAssignmentRow = (key, patch) => {
+    setForm((f) => ({
+      ...f,
+      assignments: f.assignments.map((row) =>
+        row.key === key ? { ...row, ...patch } : row
+      ),
+    }))
+  }
+
+  const removeAssignmentRow = (key) => {
+    setForm((f) => ({
+      ...f,
+      assignments: f.assignments.filter((row) => row.key !== key),
+    }))
+  }
+
+  const syncAssignments = async (teacherId, rows) => {
+    const existing = await assignmentService.getByTeacherId(teacherId)
+    const existingById = new Map(existing.map((a) => [a.id, a]))
+    const keptIds = new Set(rows.filter((r) => r.assignmentId).map((r) => r.assignmentId))
+
+    for (const a of existing) {
+      if (!keptIds.has(a.id)) await assignmentService.remove(a.id)
+    }
+
+    for (const row of rows) {
+      if (!row.classId || !row.subjectId) continue
+      if (row.assignmentId) {
+        const prev = existingById.get(row.assignmentId)
+        if (
+          prev &&
+          (prev.classId !== row.classId ||
+            prev.subjectId !== row.subjectId ||
+            Boolean(prev.isResponsible) !== Boolean(row.isResponsible))
+        ) {
+          await assignmentService.update(row.assignmentId, {
+            teacherId,
+            classId: row.classId,
+            subjectId: row.subjectId,
+            isResponsible: row.isResponsible,
+          })
+        }
+      } else {
+        await assignmentService.create({
+          teacherId,
+          classId: row.classId,
+          subjectId: row.subjectId,
+          isResponsible: row.isResponsible,
+        })
+      }
+    }
+  }
+
   const handleSave = async (e) => {
     e.preventDefault()
     setSaving(true)
     try {
+      let teacherId
       if (editing) {
         await teacherService.update(editing.id, form)
+        teacherId = editing.id
         toast.success('Enseignant modifié')
       } else {
-        await teacherService.create({ ...form, hireDate: new Date().toISOString().slice(0, 10) })
+        const created = await teacherService.create({ ...form, hireDate: new Date().toISOString().slice(0, 10) })
+        teacherId = created.id
         toast.success('Enseignant ajouté')
+      }
+      try {
+        await syncAssignments(teacherId, form.assignments)
+      } catch (err) {
+        toast.error(`Erreur sur les affectations : ${err.message}`)
       }
       setDialogOpen(false)
       await load()
@@ -112,6 +221,9 @@ export default function TeachersPage() {
     if (!deleteTarget) return
     setDeleting(true)
     try {
+      await assignmentService.bulkRemove(
+        (assignmentsByTeacher[deleteTarget.id] || []).map((a) => a.id)
+      )
       await teacherService.remove(deleteTarget.id)
       toast.success('Enseignant supprimé')
       setDeleteTarget(null)
@@ -138,14 +250,29 @@ export default function TeachersPage() {
     { key: 'firstName', header: 'Prénom' },
     {
       key: 'subjects',
-      header: 'Matière',
+      header: 'Matières',
       render: (row) => (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex max-w-[280px] flex-wrap gap-1">
           {(row.subjectIds || []).map((id) => (
             <Badge key={id} variant="secondary">{subjectMap[id] || id}</Badge>
           ))}
         </div>
       ),
+    },
+    {
+      key: 'classes',
+      header: 'Classes',
+      render: (row) => {
+        const assigned = assignmentsByTeacher[row.id] || []
+        const classIds = [...new Set(assigned.map((a) => a.classId))]
+        return (
+          <div className="flex max-w-[240px] flex-wrap gap-1">
+            {classIds.length ? classIds.map((id) => (
+              <Badge key={id} variant="outline">{classMap[id] || id}</Badge>
+            )) : <span className="text-muted-foreground">—</span>}
+          </div>
+        )
+      },
     },
     { key: 'phone', header: 'Téléphone' },
     { key: 'email', header: 'Email', cellClassName: 'max-w-[180px] truncate' },
@@ -165,7 +292,7 @@ export default function TeachersPage() {
     <div>
       <PageHeader
         title="Enseignants"
-        description="Équipe pédagogique"
+        description="Équipe pédagogique — matières et affectations aux classes"
         actions={<Button onClick={openCreate}><Plus className="h-4 w-4" /> Ajouter</Button>}
       />
 
@@ -182,7 +309,7 @@ export default function TeachersPage() {
       />
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent>
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editing ? 'Modifier l\'enseignant' : 'Ajouter un enseignant'}</DialogTitle>
           </DialogHeader>
@@ -196,6 +323,16 @@ export default function TeachersPage() {
               <Input required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
             </div>
             <div className="space-y-2">
+              <Label>Genre</Label>
+              <Select value={form.gender} onValueChange={(v) => setForm({ ...form, gender: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="M">Homme</SelectItem>
+                  <SelectItem value="F">Femme</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
               <Label>Email</Label>
               <Input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
             </div>
@@ -204,22 +341,87 @@ export default function TeachersPage() {
               <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label>Matière principale</Label>
-              <Select
-                value={form.subjectIds[0] || ''}
-                onValueChange={(v) => setForm({ ...form, subjectIds: [v] })}
-              >
-                <SelectTrigger><SelectValue placeholder="Matière" /></SelectTrigger>
-                <SelectContent>
-                  {subjects.map((s) => (
-                    <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Label>Matières enseignées (plusieurs possibles)</Label>
+              <div className="grid max-h-40 grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-border p-2 sm:grid-cols-3">
+                {subjects.map((s) => (
+                  <label
+                    key={s.id}
+                    className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-accent"
+                  >
+                    <Checkbox
+                      checked={form.subjectIds.includes(s.id)}
+                      onCheckedChange={() => toggleSubject(s.id)}
+                    />
+                    {s.name}
+                  </label>
+                ))}
+              </div>
             </div>
+
+            <div className="space-y-3 sm:col-span-2">
+              <div className="flex items-center justify-between">
+                <Label className="text-base">Affectations (classe + matière)</Label>
+                <Button type="button" size="sm" variant="outline" onClick={addAssignmentRow}>
+                  <Plus className="h-4 w-4" /> Affecter
+                </Button>
+              </div>
+              {form.assignments.length === 0 && (
+                <p className="text-sm text-muted-foreground">
+                  Aucune affectation. Ajoutez un enseignant à une ou plusieurs classes et matières.
+                </p>
+              )}
+              <div className="space-y-2">
+                {form.assignments.map((row, index) => (
+                  <div key={row.key} className="flex flex-wrap items-end gap-2 rounded-xl border border-border p-2">
+                    <div className="w-full space-y-2 sm:w-[45%]">
+                      <Label>Classe</Label>
+                      <Select value={row.classId} onValueChange={(v) => updateAssignmentRow(row.key, { classId: v })}>
+                        <SelectTrigger><SelectValue placeholder="Classe" /></SelectTrigger>
+                        <SelectContent>
+                          {classes.map((c) => (
+                            <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="w-full space-y-2 sm:w-[35%]">
+                      <Label>Matière</Label>
+                      <Select value={row.subjectId} onValueChange={(v) => updateAssignmentRow(row.key, { subjectId: v })}>
+                        <SelectTrigger><SelectValue placeholder="Matière" /></SelectTrigger>
+                        <SelectContent>
+                          {subjects.map((s) => (
+                            <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex items-center gap-2 pb-2.5">
+                      <Checkbox
+                        checked={row.isResponsible}
+                        onCheckedChange={(v) => updateAssignmentRow(row.key, { isResponsible: Boolean(v) })}
+                      />
+                      <Label className="text-sm font-normal">Responsable</Label>
+                    </div>
+                    <div className="ml-auto pb-1.5">
+                      <Button type="button" size="icon" variant="ghost" onClick={() => removeAssignmentRow(row.key)}>
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </div>
+                    <p className="w-full text-[11px] text-muted-foreground">
+                      Affectation {index + 1}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="space-y-2 sm:col-span-2">
               <Label>Photo (URL)</Label>
               <Input value={form.photo} onChange={(e) => setForm({ ...form, photo: e.target.value })} />
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label>Bio</Label>
+              <Textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} />
             </div>
             <DialogFooter className="sm:col-span-2">
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Annuler</Button>

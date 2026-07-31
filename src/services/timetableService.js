@@ -3,6 +3,7 @@ import { getFromStorage, simulateDelay, STORAGE_KEYS } from '@/services/api'
 import { classService } from '@/services/classService'
 import { subjectService } from '@/services/subjectService'
 import { teacherService } from '@/services/teacherService'
+import { assignmentService } from '@/services/assignmentService'
 
 export const timetableService = {
   async getAll() {
@@ -17,19 +18,20 @@ export const timetableService = {
 
   /**
    * Aggregate weekly slots for a teacher from their classes,
-   * filtered by the teacher's subjectIds.
+   * filtered by the teacher's subjectIds and class/subject assignments.
    */
   async getByTeacherId(teacherId) {
     if (!teacherId) return { slots: [] }
 
-    const [teacher, classes, subjects, timetables] = await Promise.all([
+    const [teacher, classes, subjects, timetables, assignedSubjects] = await Promise.all([
       teacherService.getById(teacherId),
       classService.getByTeacherId(teacherId),
       subjectService.getAll(),
       this.getAll(),
+      assignmentService.getSubjectIdsByTeacher(teacherId),
     ])
 
-    const subjectIds = new Set(teacher.subjectIds || [])
+    const subjectIds = new Set([...(teacher.subjectIds || []), ...assignedSubjects])
     const classById = Object.fromEntries(classes.map((c) => [c.id, c]))
     const subjectById = Object.fromEntries(subjects.map((s) => [s.id, s]))
     const slots = []

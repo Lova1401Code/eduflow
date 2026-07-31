@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 import { classService } from '@/services/classService'
 import { teacherService } from '@/services/teacherService'
+import { assignmentService } from '@/services/assignmentService'
 import GradesPage from '@/pages/admin/GradesPage'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 
@@ -17,14 +18,15 @@ export default function TeacherGradesPage() {
         setLoading(false)
         return
       }
-      const [classes, teacher] = await Promise.all([
+      const [classes, teacher, assignedSubjects] = await Promise.all([
         classService.getByTeacherId(teacherId),
         teacherService.getById(teacherId),
+        assignmentService.getSubjectIdsByTeacher(teacherId),
       ])
       setFilter({
         teacherId,
         classIds: classes.map((c) => c.id),
-        subjectIds: teacher.subjectIds || [],
+        subjectIds: [...new Set([...(teacher.subjectIds || []), ...assignedSubjects])],
       })
       setLoading(false)
     }

@@ -343,6 +343,93 @@ const publicStats = {
   successRate: 95,
 }
 
+const assignments = []
+{
+  const pairs = [
+    { teacher: 0, klass: 0, subj: 0 },
+    { teacher: 0, klass: 0, subj: 1 },
+    { teacher: 1, klass: 1, subj: 1 },
+    { teacher: 1, klass: 1, subj: 4 },
+    { teacher: 2, klass: 2, subj: 2 },
+    { teacher: 3, klass: 3, subj: 3 },
+    { teacher: 3, klass: 3, subj: 6 },
+    { teacher: 4, klass: 4, subj: 4 },
+    { teacher: 5, klass: 5, subj: 5 },
+    { teacher: 5, klass: 5, subj: 0 },
+    { teacher: 6, klass: 6, subj: 6 },
+    { teacher: 8, klass: 0, subj: 0 },
+    { teacher: 9, klass: 1, subj: 4 },
+    { teacher: 7, klass: 2, subj: 7 },
+    { teacher: 11, klass: 3, subj: 6 },
+    { teacher: 12, klass: 4, subj: 4 },
+    { teacher: 1, klass: 4, subj: 4 },
+    { teacher: 13, klass: 5, subj: 0 },
+    { teacher: 14, klass: 6, subj: 6 },
+    { teacher: 10, klass: 2, subj: 2 },
+  ]
+  const perClass = new Map()
+  pairs.forEach((p, i) => {
+    let set = perClass.get(p.klass)
+    if (!set) {
+      set = new Set()
+      perClass.set(p.klass, set)
+    }
+    const responsible = set.size === 0
+    if (responsible) set.add(p.teacher)
+    assignments.push({
+      id: id('asg', i + 1),
+      teacherId: id('tch', p.teacher + 1),
+      classId: id('cls', p.klass + 1),
+      subjectId: id('subj', p.subj + 1),
+      isResponsible: responsible,
+      createdAt: '2025-09-01T08:00:00.000Z',
+    })
+  })
+}
+
+const parentDefs = [
+  { firstName: 'Soa', lastName: 'Rakoto', gender: 'F', email: 'parent@eduflow.com', occupation: 'Commerçante', students: [0, 1] },
+  { firstName: 'Hasina', lastName: 'Razafy', gender: 'M', email: 'hasina.razafy@eduflow.com', occupation: 'Ingénieur', students: [2, 3] },
+  { firstName: 'Mialy', lastName: 'Martin', gender: 'F', email: 'mialy.martin@eduflow.com', occupation: 'Enseignante', students: [6] },
+  { firstName: 'Tojo', lastName: 'Andriana', gender: 'M', email: 'tojo.andriana@eduflow.com', occupation: 'Médecin', students: [9, 10] },
+  { firstName: 'Fanja', lastName: 'Ravelo', gender: 'F', email: 'fanja.ravelo@eduflow.com', occupation: 'Avocate', students: [19] },
+]
+const parents = parentDefs.map((p, i) => ({
+  id: id('par', i + 1),
+  firstName: p.firstName,
+  lastName: p.lastName,
+  gender: p.gender,
+  phone: phone(),
+  email: p.email,
+  photo: unsplash(photos.teachers[i % photos.teachers.length]),
+  address: `${10 + i} Rue de l'Indépendance, ${cities[i % cities.length]}`,
+  occupation: p.occupation,
+  studentIds: p.students.map((s) => id('stu', s + 1)),
+}))
+
+const periods = [
+  { id: 'S1', label: '1er semestre' },
+  { id: 'S2', label: '2e semestre' },
+]
+const paymentStudents = [0, 1, 2, 3, 6, 9, 12, 14, 18, 20, 24, 27, 30, 35, 39]
+const methods = ['espèces', 'mobile_money', 'virement', 'chèque']
+const payments = paymentStudents.map((sIdx, i) => {
+  const period = periods[i % periods.length]
+  return {
+    id: id('pay', i + 1),
+    reference: `ECO-2026-${String(i + 1).padStart(4, '0')}`,
+    studentId: id('stu', sIdx + 1),
+    classId: students[sIdx].classId,
+    periodId: period.id,
+    periodLabel: period.label,
+    amount: 450000,
+    method: methods[i % methods.length],
+    status: i % 4 === 3 ? 'en_attente' : 'payé',
+    date: period.id === 'S1' ? `2025-09-${String((i % 25) + 1).padStart(2, '0')}` : `2026-02-${String((i % 25) + 1).padStart(2, '0')}`,
+    note: '',
+  }
+})
+
 const files = {
   'users.json': users,
   'students.json': students,
@@ -350,6 +437,9 @@ const files = {
   'classes.json': classes,
   'subjects.json': subjects,
   'grades.json': grades,
+  'assignments.json': assignments,
+  'parents.json': parents,
+  'payments.json': payments,
   'news.json': news,
   'formations.json': formations,
   'testimonials.json': testimonials,

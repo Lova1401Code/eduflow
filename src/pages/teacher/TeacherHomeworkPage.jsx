@@ -5,6 +5,7 @@ import { classService } from '@/services/classService'
 import { homeworkService } from '@/services/homeworkService'
 import { subjectService } from '@/services/subjectService'
 import { teacherService } from '@/services/teacherService'
+import { assignmentService } from '@/services/assignmentService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { HomeworkForm } from '@/components/homework/HomeworkForm'
@@ -27,15 +28,15 @@ export default function TeacherHomeworkPage() {
       return
     }
     setLoading(true)
-    const [cls, teacher, allSubjects, list] = await Promise.all([
+    const [cls, teacher, allSubjects, list, assignedSubjects] = await Promise.all([
       classService.getByTeacherId(teacherId),
       teacherService.getById(teacherId),
       subjectService.getAll(),
       homeworkService.getByTeacherId(teacherId),
+      assignmentService.getSubjectIdsByTeacher(teacherId),
     ])
-    const allowedSubjects = allSubjects.filter((s) =>
-      (teacher.subjectIds || []).includes(s.id)
-    )
+    const allowedIds = new Set([...(teacher.subjectIds || []), ...assignedSubjects])
+    const allowedSubjects = allSubjects.filter((s) => allowedIds.has(s.id))
     setClasses(cls)
     setSubjects(allowedSubjects)
     setHomeworks(list)

@@ -12,4 +12,8 @@ export const STORAGE_KEYS = {
   HOMEWORKS: 'eduflow_homeworks',
   CONVERSATIONS: 'eduflow_conversations',
   MESSAGES: 'eduflow_messages',
+  PARENTS: 'eduflow_parents',
+  PAYMENTS: 'eduflow_payments',
+  ASSIGNMENTS: 'eduflow_assignments',
+  ACADEMIC_CONFIG: 'eduflow_academic_config',
 }

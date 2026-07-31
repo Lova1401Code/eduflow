@@ -1,0 +1,162 @@
+[
+  {
+    "id": "asg-001",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-001",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-002",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-002",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-003",
+    "teacherId": "tch-002",
+    "classId": "cls-002",
+    "subjectId": "subj-002",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-004",
+    "teacherId": "tch-002",
+    "classId": "cls-002",
+    "subjectId": "subj-005",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-005",
+    "teacherId": "tch-003",
+    "classId": "cls-003",
+    "subjectId": "subj-003",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-006",
+    "teacherId": "tch-004",
+    "classId": "cls-004",
+    "subjectId": "subj-004",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-007",
+    "teacherId": "tch-004",
+    "classId": "cls-004",
+    "subjectId": "subj-007",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-008",
+    "teacherId": "tch-005",
+    "classId": "cls-005",
+    "subjectId": "subj-005",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-009",
+    "teacherId": "tch-006",
+    "classId": "cls-006",
+    "subjectId": "subj-006",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-010",
+    "teacherId": "tch-006",
+    "classId": "cls-006",
+    "subjectId": "subj-001",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-011",
+    "teacherId": "tch-007",
+    "classId": "cls-007",
+    "subjectId": "subj-007",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-012",
+    "teacherId": "tch-009",
+    "classId": "cls-001",
+    "subjectId": "subj-001",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-013",
+    "teacherId": "tch-010",
+    "classId": "cls-002",
+    "subjectId": "subj-005",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-014",
+    "teacherId": "tch-008",
+    "classId": "cls-003",
+    "subjectId": "subj-008",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-015",
+    "teacherId": "tch-012",
+    "classId": "cls-004",
+    "subjectId": "subj-007",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-016",
+    "teacherId": "tch-013",
+    "classId": "cls-005",
+    "subjectId": "subj-005",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-017",
+    "teacherId": "tch-002",
+    "classId": "cls-005",
+    "subjectId": "subj-005",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-018",
+    "teacherId": "tch-014",
+    "classId": "cls-006",
+    "subjectId": "subj-001",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-019",
+    "teacherId": "tch-015",
+    "classId": "cls-007",
+    "subjectId": "subj-007",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-020",
+    "teacherId": "tch-011",
+    "classId": "cls-003",
+    "subjectId": "subj-003",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  }
+]

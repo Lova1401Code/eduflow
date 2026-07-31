@@ -1,0 +1,75 @@
+[
+  {
+    "id": "par-001",
+    "firstName": "Soa",
+    "lastName": "Rakoto",
+    "gender": "F",
+    "phone": "+261 34 15 953 11",
+    "email": "parent@eduflow.com",
+    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "address": "10 Rue de l'Indépendance, Antananarivo",
+    "occupation": "Commerçante",
+    "studentIds": [
+      "stu-001",
+      "stu-002"
+    ]
+  },
+  {
+    "id": "par-002",
+    "firstName": "Hasina",
+    "lastName": "Razafy",
+    "gender": "M",
+    "phone": "+261 34 57 745 06",
+    "email": "hasina.razafy@eduflow.com",
+    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "address": "11 Rue de l'Indépendance, Toamasina",
+    "occupation": "Ingénieur",
+    "studentIds": [
+      "stu-003",
+      "stu-004"
+    ]
+  },
+  {
+    "id": "par-003",
+    "firstName": "Mialy",
+    "lastName": "Martin",
+    "gender": "F",
+    "phone": "+261 34 16 458 68",
+    "email": "mialy.martin@eduflow.com",
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "address": "12 Rue de l'Indépendance, Fianarantsoa",
+    "occupation": "Enseignante",
+    "studentIds": [
+      "stu-007"
+    ]
+  },
+  {
+    "id": "par-004",
+    "firstName": "Tojo",
+    "lastName": "Andriana",
+    "gender": "M",
+    "phone": "+261 34 27 257 14",
+    "email": "tojo.andriana@eduflow.com",
+    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "address": "13 Rue de l'Indépendance, Antsirabe",
+    "occupation": "Médecin",
+    "studentIds": [
+      "stu-010",
+      "stu-011"
+    ]
+  },
+  {
+    "id": "par-005",
+    "firstName": "Fanja",
+    "lastName": "Ravelo",
+    "gender": "F",
+    "phone": "+261 34 19 122 92",
+    "email": "fanja.ravelo@eduflow.com",
+    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "address": "14 Rue de l'Indépendance, Mahajanga",
+    "occupation": "Avocate",
+    "studentIds": [
+      "stu-020"
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 import classesSeed from '@/mock/classes.json'
 import { createCrudService, STORAGE_KEYS, getFromStorage, saveToStorage, simulateDelay } from '@/services/api'
 import studentsSeed from '@/mock/students.json'
+import assignmentsSeed from '@/mock/assignments.json'
 
 const base = createCrudService(STORAGE_KEYS.CLASSES, classesSeed)
 
@@ -19,7 +20,13 @@ export const classService = {
 
   async getByTeacherId(teacherId) {
     const classes = await this.getAll()
-    return classes.filter((c) => c.teacherId === teacherId)
+    const assignments = getFromStorage(STORAGE_KEYS.ASSIGNMENTS, assignmentsSeed)
+    const assignedClassIds = new Set(
+      assignments.filter((a) => a.teacherId === teacherId).map((a) => a.classId)
+    )
+    return classes.filter(
+      (c) => c.teacherId === teacherId || assignedClassIds.has(c.id)
+    )
   },
 
   async updateRoom(id, room) {
