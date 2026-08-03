@@ -19,6 +19,7 @@ import {
   Link2,
   Newspaper,
   ShieldCheck,
+  FileCheck2,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { publicService } from '@/services/publicService'
@@ -50,6 +51,7 @@ const adminLinks = [
   { to: '/admin/discipline', label: 'Discipline', icon: ShieldCheck },
   { to: '/admin/ecolage', label: 'Écolage', icon: Wallet },
   { to: '/admin/publications', label: 'Publications', icon: Newspaper },
+  { to: '/admin/admissions', label: 'Admissions', icon: FileCheck2 },
   { to: '/admin/parametres', label: 'Paramètres', icon: Settings },
   { to: '/admin/profil', label: 'Profil', icon: User },
 ]
