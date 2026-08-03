@@ -40,6 +40,7 @@ import PaymentsPage from '@/pages/admin/PaymentsPage'
 import AdminNewsPage from '@/pages/admin/AdminNewsPage'
 import AdminDisciplinePage from '@/pages/admin/AdminDisciplinePage'
 import AdminAdmissionsPage from '@/pages/admin/AdminAdmissionsPage'
+import AdminTimetablePage from '@/pages/admin/AdminTimetablePage'
 import SettingsPage from '@/pages/admin/SettingsPage'
 import ProfilePage from '@/pages/shared/ProfilePage'
 import MessagesPage from '@/pages/shared/MessagesPage'
@@ -120,6 +121,7 @@ export default function AppRouter() {
         <Route path="ecolage" element={<PaymentsPage />} />
         <Route path="publications" element={<AdminNewsPage />} />
         <Route path="admissions" element={<AdminAdmissionsPage />} />
+        <Route path="emploi-du-temps" element={<AdminTimetablePage />} />
         <Route path="discipline" element={<AdminDisciplinePage />} />
         <Route path="parametres" element={<SettingsPage />} />
         <Route path="profil" element={<ProfilePage />} />

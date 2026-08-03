@@ -20,6 +20,7 @@ import {
   Newspaper,
   ShieldCheck,
   FileCheck2,
+  CalendarClock,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { publicService } from '@/services/publicService'
@@ -46,6 +47,7 @@ const adminLinks = [
   { to: '/admin/affectations', label: 'Affectations', icon: Link2 },
   { to: '/admin/classes', label: 'Classes', icon: School },
   { to: '/admin/matieres', label: 'Matières', icon: BookOpen },
+  { to: '/admin/emploi-du-temps', label: 'Emploi du temps', icon: CalendarClock },
   { to: '/admin/notes', label: 'Notes', icon: ClipboardList },
   { to: '/admin/absences', label: 'Absences', icon: UserX },
   { to: '/admin/discipline', label: 'Discipline', icon: ShieldCheck },
