@@ -23,7 +23,7 @@ import {
   CalendarClock,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
-import { publicService } from '@/services/publicService'
+import { notificationService } from '@/services/notificationService'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -36,7 +36,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { cn } from '@/utils/cn'
-import { getInitials } from '@/utils/format'
+import { getInitials, timeAgo } from '@/utils/format'
 import { ROLE_LABELS } from '@/utils/constants'
 
 const adminLinks = [
@@ -90,7 +90,13 @@ export function AdminLayout() {
   const [notifications, setNotifications] = useState([])
 
   useEffect(() => {
-    publicService.getNotifications().then(setNotifications)
+    let active = true
+    notificationService.getForRole('admin').then((items) => {
+      if (active) setNotifications(items)
+    })
+    return () => {
+      active = false
+    }
   }, [])
 
   const handleLogout = () => {
@@ -99,6 +105,18 @@ export function AdminLayout() {
   }
 
   const unread = notifications.filter((n) => !n.read).length
+
+  const handleOpenNotification = (n) => {
+    notificationService.markAsRead(n.id)
+    if (n.link) navigate(n.link)
+    notificationService.getForRole('admin').then(setNotifications)
+  }
+
+  const handleMarkAllRead = () => {
+    notificationService.markAllRead('admin').then(() =>
+      notificationService.getForRole('admin').then(setNotifications)
+    )
+  }
 
   const brand = (
     <Link to="/admin/dashboard" className="flex items-center gap-2 px-4 py-5 font-bold">
@@ -149,14 +167,27 @@ export function AdminLayout() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-80">
                 <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+                <DropdownMenuItem onClick={handleMarkAllRead}>
+                  Tout marquer comme lu
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                {notifications.map((n) => (
-                  <DropdownMenuItem key={n.id} className="flex flex-col items-start gap-0.5 py-3">
-                    <span className="font-medium">{n.title}</span>
-                    <span className="text-xs text-muted-foreground">{n.message}</span>
-                    <span className="text-[11px] text-muted-foreground">{n.time}</span>
-                  </DropdownMenuItem>
-                ))}
+                {notifications.length === 0 ? (
+                  <p className="px-3 py-4 text-center text-xs text-muted-foreground">
+                    Aucune notification
+                  </p>
+                ) : (
+                  notifications.slice(0, 8).map((n) => (
+                    <DropdownMenuItem
+                      key={n.id}
+                      onClick={() => handleOpenNotification(n)}
+                      className="flex flex-col items-start gap-0.5 py-3"
+                    >
+                      <span className="font-medium">{n.title}</span>
+                      <span className="text-xs text-muted-foreground">{n.message}</span>
+                      <span className="text-[11px] text-muted-foreground">{timeAgo(n.createdAt)}</span>
+                    </DropdownMenuItem>
+                  ))
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
 

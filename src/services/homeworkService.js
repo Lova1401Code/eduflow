@@ -1,5 +1,7 @@
 import homeworksSeed from '@/mock/homeworks.json'
 import { createCrudService, STORAGE_KEYS } from '@/services/api'
+import { studentService } from '@/services/studentService'
+import { notificationService } from '@/services/notificationService'
 
 const base = createCrudService(STORAGE_KEYS.HOMEWORKS, homeworksSeed)
 
@@ -51,12 +53,37 @@ export const homeworkService = {
       fileDataUrl = await readFileAsDataUrl(file)
     }
 
-    return base.create({
+    const created = await base.create({
       ...payload,
       subjectId: payload.subjectId || null,
       hasFile,
       fileName,
       fileDataUrl,
     })
+
+    if (payload.classId) {
+      const students = await studentService.getByClassIds([payload.classId])
+      const studentIds = students.map((s) => s.id)
+      if (studentIds.length) {
+        const message = `Devoir : ${payload.title || 'Nouveau devoir'} — pour le ${payload.dueDate || ''}`.trim()
+        notificationService.add({
+          title: 'Nouveau devoir',
+          message,
+          role: 'parent',
+          studentIds,
+          link: '/parent/devoirs',
+          type: 'homework',
+        })
+        notificationService.add({
+          title: 'Nouveau devoir',
+          message,
+          role: 'student',
+          studentIds,
+          link: '/student/devoirs',
+          type: 'homework',
+        })
+      }
+    }
+    return created
   },
 }

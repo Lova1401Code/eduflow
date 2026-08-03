@@ -3,32 +3,41 @@
     "id": "notif-001",
     "title": "Nouvel élève inscrit",
     "message": "Rakoto Hery a été inscrit en 2nde.",
-    "time": "Il y a 10 min",
+    "role": "admin",
+    "link": "/admin/eleves",
     "read": false,
-    "type": "student"
+    "type": "student",
+    "createdAt": "2026-08-03T08:30:00.000Z"
   },
   {
     "id": "notif-002",
     "title": "Nouvelle note ajoutée",
     "message": "Examen de Mathématiques — Terminale.",
-    "time": "Il y a 1 h",
+    "role": "parent",
+    "studentIds": ["stu-001"],
+    "link": "/parent/notes",
     "read": false,
-    "type": "grade"
+    "type": "grade",
+    "createdAt": "2026-08-03T07:00:00.000Z"
   },
   {
     "id": "notif-003",
-    "title": "Nouvel enseignant",
-    "message": "Sophie Martin a rejoint l'équipe.",
-    "time": "Il y a 3 h",
+    "title": "Réunion pédagogique",
+    "message": "Réunion prévue demain à 14h.",
+    "role": "teacher",
+    "link": "/teacher/dashboard",
     "read": true,
-    "type": "teacher"
+    "type": "info",
+    "createdAt": "2026-08-02T09:00:00.000Z"
   },
   {
     "id": "notif-004",
-    "title": "Réunion pédagogique",
-    "message": "Réunion prévue demain à 14h.",
-    "time": "Hier",
+    "title": "Ouverture des inscriptions",
+    "message": "Les inscriptions 2026–2027 sont ouvertes sur le site public.",
+    "role": "all",
+    "link": "/inscriptions",
     "read": true,
-    "type": "info"
+    "type": "info",
+    "createdAt": "2026-08-01T10:00:00.000Z"
   }
 ]

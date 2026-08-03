@@ -1,5 +1,7 @@
 import absencesSeed from '@/mock/absences.json'
 import { createCrudService, STORAGE_KEYS, saveToStorage } from '@/services/api'
+import { notificationService } from '@/services/notificationService'
+import { ABSENCE_STATUS_LABELS } from '@/utils/constants'
 
 const base = createCrudService(STORAGE_KEYS.ABSENCES, absencesSeed)
 
@@ -53,6 +55,27 @@ export const absenceService = {
     }))
     const updated = [...newRecords, ...absences]
     saveToStorage(STORAGE_KEYS.ABSENCES, updated)
+
+    const studentIds = [...new Set(newRecords.map((r) => r.studentId).filter(Boolean))]
+    const count = newRecords.length
+    notificationService.add({
+      title: 'Absences enregistrées',
+      message: `${count} absence(s) relevée(s)`,
+      role: 'admin',
+      link: '/admin/absences',
+      type: 'absence',
+    })
+    if (studentIds.length) {
+      const label = newRecords[0] ? ABSENCE_STATUS_LABELS[newRecords[0].status] || 'absence' : 'absence'
+      notificationService.add({
+        title: `Absence : ${label}`,
+        message: `Le ${newRecords[0].date || ''}`.trim(),
+        role: 'parent',
+        studentIds,
+        link: '/parent/absences',
+        type: 'absence',
+      })
+    }
     return newRecords
   },
 

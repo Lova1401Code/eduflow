@@ -1,7 +1,8 @@
 import { createCrudService, getFromStorage, saveToStorage, simulateDelay, generateId } from '@/services/api'
 import admissionRequestsSeed from '@/mock/admission-requests.json'
-import { ADMISSION_STATUSES } from '@/utils/constants'
+import { ADMISSION_STATUSES, ADMISSION_STATUS_LABELS } from '@/utils/constants'
 import { STORAGE_KEYS } from '@/utils/storage'
+import { notificationService } from '@/services/notificationService'
 
 const base = createCrudService(STORAGE_KEYS.ADMISSION_REQUESTS, admissionRequestsSeed)
 
@@ -19,6 +20,13 @@ export const admissionService = {
     }
     requests.unshift(request)
     saveToStorage(STORAGE_KEYS.ADMISSION_REQUESTS, requests)
+    notificationService.add({
+      title: 'Nouvelle demande d\'inscription',
+      message: `${request.firstName} ${request.lastName} — ${request.exam} ${request.year}`,
+      role: 'admin',
+      link: '/admin/admissions',
+      type: 'admission',
+    })
     return request
   },
 
@@ -29,6 +37,13 @@ export const admissionService = {
     if (index === -1) throw new Error('Candidature introuvable')
     requests[index] = { ...requests[index], status, updatedAt: new Date().toISOString() }
     saveToStorage(STORAGE_KEYS.ADMISSION_REQUESTS, requests)
+    notificationService.add({
+      title: `Candidature ${ADMISSION_STATUS_LABELS[status].toLowerCase()}`,
+      message: `${requests[index].firstName} ${requests[index].lastName} — ${requests[index].exam} ${requests[index].year}`,
+      role: 'admin',
+      link: '/admin/admissions',
+      type: 'admission',
+    })
     return requests[index]
   },
 

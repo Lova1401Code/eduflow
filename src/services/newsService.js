@@ -1,6 +1,7 @@
 import newsSeed from '@/mock/news.json'
 import { createCrudService, getFromStorage } from '@/services/api'
 import { STORAGE_KEYS } from '@/utils/storage'
+import { notificationService } from '@/services/notificationService'
 
 const base = createCrudService(STORAGE_KEYS.NEWS, newsSeed)
 
@@ -30,6 +31,13 @@ export const newsService = {
     const item = await base.create({
       ...payload,
       slug: slugify(payload.title),
+    })
+    notificationService.add({
+      title: 'Nouvelle publication',
+      message: item.title,
+      role: 'all',
+      link: '/actualites',
+      type: 'news',
     })
     return item
   },

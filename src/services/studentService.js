@@ -1,10 +1,23 @@
 import studentsSeed from '@/mock/students.json'
 import { createCrudService, STORAGE_KEYS } from '@/services/api'
+import { notificationService } from '@/services/notificationService'
 
 const base = createCrudService(STORAGE_KEYS.STUDENTS, studentsSeed)
 
 export const studentService = {
   ...base,
+
+  async create(payload) {
+    const created = await base.create(payload)
+    notificationService.add({
+      title: 'Nouvel élève inscrit',
+      message: `${created.firstName} ${created.lastName} — ${created.matricule || ''}`.trim(),
+      role: 'admin',
+      link: '/admin/eleves',
+      type: 'student',
+    })
+    return created
+  },
 
   async getByClassIds(classIds = []) {
     const students = await base.getAll()
