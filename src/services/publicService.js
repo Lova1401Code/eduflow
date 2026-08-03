@@ -19,6 +19,8 @@ import admissionsSeed from '@/mock/admissions.json'
 import schoolLifeSeed from '@/mock/school-life.json'
 import resultsSeed from '@/mock/results.json'
 import calendarSeed from '@/mock/calendar.json'
+import { examResultService } from '@/services/examResultService'
+import { admissionService } from '@/services/admissionService'
 import faqSeed from '@/mock/faq.json'
 import downloadsSeed from '@/mock/downloads.json'
 import aboutSeed from '@/mock/about.json'
@@ -106,7 +108,18 @@ export const publicService = {
 
   async getResults() {
     await simulateDelay(250)
-    return resultsSeed
+    const results = await examResultService.getAll()
+    const published = results.filter((r) => r.published)
+    const admittedByExam = {}
+    for (const r of published) {
+      admittedByExam[r.exam] = admittedByExam[r.exam] || {}
+      admittedByExam[r.exam][r.year] = await admissionService.getAdmittedByExam(r.exam, r.year)
+    }
+    return {
+      ...resultsSeed,
+      examResults: published,
+      admittedByExam,
+    }
   },
 
   async getCalendar() {
@@ -187,8 +200,7 @@ export const publicService = {
   },
 
   async submitAdmission(payload) {
-    await simulateDelay(700)
-    console.info('Admission form submitted (mock):', payload)
+    await admissionService.apply(payload)
     return { success: true, message: 'Demande d\'inscription enregistrée' }
   },
 }

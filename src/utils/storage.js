@@ -17,4 +17,6 @@ export const STORAGE_KEYS = {
   ASSIGNMENTS: 'eduflow_assignments',
   ACADEMIC_CONFIG: 'eduflow_academic_config',
   DISCIPLINES: 'eduflow_disciplines',
+  ADMISSION_REQUESTS: 'eduflow_admission_requests',
+  EXAM_RESULTS: 'eduflow_exam_results',
 }

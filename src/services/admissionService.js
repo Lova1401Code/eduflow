@@ -1,0 +1,42 @@
+import { createCrudService, getFromStorage, saveToStorage, simulateDelay, generateId } from '@/services/api'
+import admissionRequestsSeed from '@/mock/admission-requests.json'
+import { ADMISSION_STATUSES } from '@/utils/constants'
+import { STORAGE_KEYS } from '@/utils/storage'
+
+const base = createCrudService(STORAGE_KEYS.ADMISSION_REQUESTS, admissionRequestsSeed)
+
+export const admissionService = {
+  ...base,
+
+  async apply(payload) {
+    await simulateDelay(700)
+    const requests = getFromStorage(STORAGE_KEYS.ADMISSION_REQUESTS, admissionRequestsSeed)
+    const request = {
+      id: generateId(),
+      createdAt: new Date().toISOString(),
+      status: ADMISSION_STATUSES.PENDING,
+      ...payload,
+    }
+    requests.unshift(request)
+    saveToStorage(STORAGE_KEYS.ADMISSION_REQUESTS, requests)
+    return request
+  },
+
+  async setStatus(id, status) {
+    await simulateDelay(300)
+    const requests = getFromStorage(STORAGE_KEYS.ADMISSION_REQUESTS, admissionRequestsSeed)
+    const index = requests.findIndex((r) => r.id === id)
+    if (index === -1) throw new Error('Candidature introuvable')
+    requests[index] = { ...requests[index], status, updatedAt: new Date().toISOString() }
+    saveToStorage(STORAGE_KEYS.ADMISSION_REQUESTS, requests)
+    return requests[index]
+  },
+
+  async getAdmittedByExam(exam, year) {
+    await simulateDelay(250)
+    const requests = getFromStorage(STORAGE_KEYS.ADMISSION_REQUESTS, admissionRequestsSeed)
+    return requests.filter(
+      (r) => r.status === ADMISSION_STATUSES.ADMITTED && r.exam === exam && r.year === String(year)
+    )
+  },
+}

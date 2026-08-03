@@ -52,6 +52,20 @@ export const ABSENCE_STATUS_LABELS = {
   [ABSENCE_STATUSES.ABSENT_JOURNEE]: 'Absence journée',
 }
 
+export const ADMISSION_STATUSES = {
+  PENDING: 'en attente',
+  ADMITTED: 'admis',
+  REFUSED: 'refusé',
+}
+
+export const ADMISSION_STATUS_LABELS = {
+  [ADMISSION_STATUSES.PENDING]: 'En attente',
+  [ADMISSION_STATUSES.ADMITTED]: 'Admis',
+  [ADMISSION_STATUSES.REFUSED]: 'Refusé',
+}
+
+export const EXAMS = ['CEPE', 'BEPC', 'Baccalauréat']
+
 export const PAGE_SIZE = 10
 
 export const DASHBOARD_PATHS = {

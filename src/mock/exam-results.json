@@ -1,0 +1,8 @@
+[
+  { "id": "res-001", "exam": "CEPE", "year": "2025", "rate": "96 %", "mentions": "58 % de mentions", "published": true },
+  { "id": "res-002", "exam": "CEPE", "year": "2024", "rate": "94 %", "mentions": "52 % de mentions", "published": true },
+  { "id": "res-003", "exam": "BEPC", "year": "2025", "rate": "97 %", "mentions": "62 % de mentions", "published": true },
+  { "id": "res-004", "exam": "BEPC", "year": "2024", "rate": "95 %", "mentions": "58 % de mentions", "published": true },
+  { "id": "res-005", "exam": "Baccalauréat", "year": "2025", "rate": "98 %", "mentions": "71 % de mentions", "published": true },
+  { "id": "res-006", "exam": "Baccalauréat", "year": "2024", "rate": "96 %", "mentions": "68 % de mentions", "published": true }
+]
