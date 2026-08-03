@@ -43,35 +43,50 @@ export function BulletinView({ bulletin }) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[320px] border-collapse text-sm">
+        <table className="w-full min-w-[560px] border-collapse text-sm">
           <thead>
             <tr className="border-b border-slate-300 bg-slate-50 text-left">
-              <th className="px-3 py-2 font-semibold">Matière</th>
-              <th className="px-3 py-2 text-center font-semibold">Coef.</th>
-              <th className="px-3 py-2 text-right font-semibold">Moyenne /20</th>
-              <th className="px-3 py-2 text-center font-semibold">Notes</th>
+              <th className="px-2 py-2 font-semibold">Matière</th>
+              <th className="px-2 py-2 text-center font-semibold">Coef.</th>
+              <th className="px-2 py-2 text-right font-semibold">Moy. Devoir</th>
+              <th className="px-2 py-2 text-right font-semibold">Moy. Interro</th>
+              <th className="px-2 py-2 text-right font-semibold">Moy. Examen</th>
+              <th className="px-2 py-2 text-right font-semibold">Moy. /20</th>
+              <th className="px-2 py-2 text-center font-semibold">Nb</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-3 py-6 text-center text-muted-foreground">
+                <td colSpan={7} className="px-3 py-6 text-center text-muted-foreground">
                   Aucune note pour cette période.
                 </td>
               </tr>
             ) : (
-              rows.map((row) => (
-                <tr key={row.subjectId} className="border-b border-slate-100">
-                  <td className="px-3 py-2.5">{row.subjectName}</td>
-                  <td className="px-3 py-2.5 text-center tabular-nums">{row.coefficient}</td>
-                  <td className="px-3 py-2.5 text-right font-medium tabular-nums">
-                    {row.average != null ? row.average.toFixed(2) : '—'}
-                  </td>
-                  <td className="px-3 py-2.5 text-center text-muted-foreground">
-                    {row.gradesCount}
-                  </td>
-                </tr>
-              ))
+              rows.map((row) => {
+                const ta = row.typeAverages || {}
+                return (
+                  <tr key={row.subjectId} className="border-b border-slate-100">
+                    <td className="px-2 py-2.5 font-medium">{row.subjectName}</td>
+                    <td className="px-2 py-2.5 text-center tabular-nums">{row.coefficient}</td>
+                    <td className="px-2 py-2.5 text-right tabular-nums text-muted-foreground">
+                      {ta.devoir?.average != null ? ta.devoir.average.toFixed(2) : '—'}
+                    </td>
+                    <td className="px-2 py-2.5 text-right tabular-nums text-muted-foreground">
+                      {ta.interrogation?.average != null ? ta.interrogation.average.toFixed(2) : '—'}
+                    </td>
+                    <td className="px-2 py-2.5 text-right tabular-nums text-muted-foreground">
+                      {ta.examen?.average != null ? ta.examen.average.toFixed(2) : '—'}
+                    </td>
+                    <td className="px-2 py-2.5 text-right font-semibold tabular-nums">
+                      {row.average != null ? row.average.toFixed(2) : '—'}
+                    </td>
+                    <td className="px-2 py-2.5 text-center text-muted-foreground tabular-nums">
+                      {row.gradesCount}
+                    </td>
+                  </tr>
+                )
+              })
             )}
           </tbody>
         </table>

@@ -14,6 +14,22 @@ export function calculateSubjectAverage(grades) {
 }
 
 /**
+ * Calcule les moyennes par type de note pour une matière.
+ */
+export function calculateTypeAverages(grades) {
+  const types = ['devoir', 'interrogation', 'examen']
+  const result = {}
+  for (const type of types) {
+    const filtered = grades.filter((g) => g.type === type)
+    result[type] = {
+      average: calculateSubjectAverage(filtered),
+      count: filtered.length,
+    }
+  }
+  return result
+}
+
+/**
  * Calcule la moyenne générale à partir des moyennes par matière
  * et des coefficients des matières.
  */

@@ -1,4 +1,4 @@
-import { getStudentAverages } from '@/utils/grades'
+import { getStudentAverages, calculateTypeAverages } from '@/utils/grades'
 
 /**
  * Filter grades whose date falls within [period.start, period.end] (inclusive).
@@ -24,6 +24,7 @@ export function getMention(average, mentions = []) {
 
 /**
  * Build bulletin subject rows + general average + mention for a period.
+ * Each row now includes typeAverages: { devoir: { average, count }, interrogation: { average, count }, examen: { average, count } }
  */
 export function buildBulletinRows(studentId, grades, subjects, period, mentions = []) {
   const periodGrades = filterGradesByPeriod(grades, period)
@@ -33,7 +34,15 @@ export function buildBulletinRows(studentId, grades, subjects, period, mentions 
     subjects
   )
 
-  const rows = [...subjectAverages].sort((a, b) =>
+  const studentPeriodGrades = periodGrades.filter((g) => g.studentId === studentId)
+
+  const rows = [...subjectAverages].map((row) => {
+    const subjectGrades = studentPeriodGrades.filter((g) => g.subjectId === row.subjectId)
+    return {
+      ...row,
+      typeAverages: calculateTypeAverages(subjectGrades),
+    }
+  }).sort((a, b) =>
     a.subjectName.localeCompare(b.subjectName, 'fr')
   )
 
@@ -41,6 +50,6 @@ export function buildBulletinRows(studentId, grades, subjects, period, mentions 
     rows,
     generalAverage,
     mention: getMention(generalAverage, mentions),
-    gradesCount: periodGrades.filter((g) => g.studentId === studentId).length,
+    gradesCount: studentPeriodGrades.length,
   }
 }
