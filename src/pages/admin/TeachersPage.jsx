@@ -111,6 +111,7 @@ export default function TeachersPage() {
         assignmentId: a.id,
         classId: a.classId,
         subjectId: a.subjectId,
+        allSubjects: false,
         isResponsible: Boolean(a.isResponsible),
       })),
       photo: teacher.photo,
@@ -133,7 +134,7 @@ export default function TeachersPage() {
       ...f,
       assignments: [
         ...f.assignments,
-        { key: draftKey(), assignmentId: null, classId: '', subjectId: '', isResponsible: false },
+        { key: draftKey(), assignmentId: null, classId: '', subjectId: '', allSubjects: false, isResponsible: false },
       ],
     }))
   }
@@ -158,13 +159,28 @@ export default function TeachersPage() {
     const existing = await assignmentService.getByTeacherId(teacherId)
     const existingById = new Map(existing.map((a) => [a.id, a]))
     const keptIds = new Set(rows.filter((r) => r.assignmentId).map((r) => r.assignmentId))
+    const allSubjectsClassIds = new Set(
+      rows.filter((r) => r.allSubjects && r.classId).map((r) => r.classId)
+    )
 
     for (const a of existing) {
-      if (!keptIds.has(a.id)) await assignmentService.remove(a.id)
+      if (keptIds.has(a.id)) continue
+      if (allSubjectsClassIds.has(a.classId)) continue
+      await assignmentService.remove(a.id)
     }
 
     for (const row of rows) {
-      if (!row.classId || !row.subjectId) continue
+      if (!row.classId) continue
+
+      if (row.allSubjects) {
+        if (row.assignmentId) await assignmentService.remove(row.assignmentId)
+        await assignmentService.assignAllSubjects(teacherId, row.classId, {
+          isResponsible: row.isResponsible,
+        })
+        continue
+      }
+
+      if (!row.subjectId) continue
       if (row.assignmentId) {
         const prev = existingById.get(row.assignmentId)
         if (
@@ -389,21 +405,28 @@ export default function TeachersPage() {
                     </div>
                     <div className="w-full space-y-2 sm:w-[35%]">
                       <Label>Matière</Label>
-                      <Select value={row.subjectId} onValueChange={(v) => updateAssignmentRow(row.key, { subjectId: v })}>
-                        <SelectTrigger><SelectValue placeholder="Matière" /></SelectTrigger>
-                        <SelectContent>
-                          {subjects.map((s) => (
-                            <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      {row.allSubjects ? (
+                        <div className="flex h-9 items-center rounded-md border border-border bg-muted px-3 text-sm text-muted-foreground">
+                          Toutes les matières
+                        </div>
+                      ) : (
+                        <Select value={row.subjectId} onValueChange={(v) => updateAssignmentRow(row.key, { subjectId: v })}>
+                          <SelectTrigger><SelectValue placeholder="Matière" /></SelectTrigger>
+                          <SelectContent>
+                            {subjects.map((s) => (
+                              <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
                     </div>
                     <div className="flex items-center gap-2 pb-2.5">
                       <Checkbox
-                        checked={row.isResponsible}
-                        onCheckedChange={(v) => updateAssignmentRow(row.key, { isResponsible: Boolean(v) })}
+                        checked={Boolean(row.allSubjects)}
+                        onCheckedChange={(v) => updateAssignmentRow(row.key, { allSubjects: Boolean(v) })}
+                        disabled={!row.classId}
                       />
-                      <Label className="text-sm font-normal">Responsable</Label>
+                      <Label className="text-sm font-normal">Toutes les matières</Label>
                     </div>
                     <div className="ml-auto pb-1.5">
                       <Button type="button" size="icon" variant="ghost" onClick={() => removeAssignmentRow(row.key)}>

@@ -17,6 +17,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { usePagination } from '@/hooks/usePagination'
 
+const ALL_SUBJECTS = '__all__'
 const emptyForm = { teacherId: '', classId: '', subjectId: '', isResponsible: false }
 
 export default function AssignmentsPage() {
@@ -101,6 +102,15 @@ export default function AssignmentsPage() {
       if (editing) {
         await assignmentService.update(editing.id, form)
         toast.success('Affectation modifiée')
+      } else if (form.subjectId === ALL_SUBJECTS) {
+        const { created } = await assignmentService.assignAllSubjects(form.teacherId, form.classId, {
+          isResponsible: form.isResponsible,
+        })
+        toast.success(
+          created
+            ? `${created} matière(s) affectée(s)${form.isResponsible ? ' et enseignant désigné responsable' : ''}`
+            : 'Enseignant déjà affecté à toutes les matières de cette classe'
+        )
       } else {
         await assignmentService.create(form)
         toast.success('Affectation ajoutée')
@@ -239,11 +249,19 @@ export default function AssignmentsPage() {
               <Select value={form.subjectId} onValueChange={(v) => setForm({ ...form, subjectId: v })}>
                 <SelectTrigger><SelectValue placeholder="Matière" /></SelectTrigger>
                 <SelectContent>
+                  {!editing && (
+                    <SelectItem value={ALL_SUBJECTS}>Toutes les matières</SelectItem>
+                  )}
                   {subjects.map((s) => (
                     <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
+              {!editing && form.subjectId === ALL_SUBJECTS && (
+                <p className="text-xs text-muted-foreground">
+                  L'enseignant sera affecté à toutes les matières de la classe choisie.
+                </p>
+              )}
             </div>
             <label className="flex items-center gap-2 rounded-xl border border-border p-3">
               <Checkbox

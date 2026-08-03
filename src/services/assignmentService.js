@@ -5,8 +5,10 @@ import {
   getFromStorage,
   saveToStorage,
   simulateDelay,
+  generateId,
 } from '@/services/api'
 import classesSeed from '@/mock/classes.json'
+import subjectsSeed from '@/mock/subjects.json'
 
 const base = createCrudService(STORAGE_KEYS.ASSIGNMENTS, assignmentsSeed)
 
@@ -60,6 +62,46 @@ export const assignmentService = {
   async getClassIdsByTeacher(teacherId) {
     const assignments = await this.getByTeacherId(teacherId)
     return [...new Set(assignments.map((a) => a.classId))]
+  },
+
+  async assignAllSubjects(teacherId, classId, { isResponsible = false } = {}) {
+    await simulateDelay(500)
+    const subjects = getFromStorage(STORAGE_KEYS.SUBJECTS, subjectsSeed)
+    const assignments = getFromStorage(STORAGE_KEYS.ASSIGNMENTS, assignmentsSeed)
+    const existing = new Set(
+      assignments
+        .filter((a) => a.teacherId === teacherId && a.classId === classId)
+        .map((a) => a.subjectId)
+    )
+
+    let created = 0
+    for (const subject of subjects) {
+      if (existing.has(subject.id)) continue
+      assignments.unshift({
+        id: generateId(),
+        teacherId,
+        classId,
+        subjectId: subject.id,
+        isResponsible: false,
+        createdAt: new Date().toISOString(),
+      })
+      existing.add(subject.id)
+      created += 1
+    }
+    saveToStorage(STORAGE_KEYS.ASSIGNMENTS, assignments)
+
+    if (isResponsible) {
+      clearClassResponsible(classId, teacherId)
+      const next = getFromStorage(STORAGE_KEYS.ASSIGNMENTS, assignmentsSeed)
+      const target = next.find((a) => a.teacherId === teacherId && a.classId === classId)
+      if (target && !target.isResponsible) {
+        target.isResponsible = true
+        saveToStorage(STORAGE_KEYS.ASSIGNMENTS, next)
+      }
+      syncClassResponsible(classId, teacherId)
+    }
+
+    return { created }
   },
 
   async create(payload) {
