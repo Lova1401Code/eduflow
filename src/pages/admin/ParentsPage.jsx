@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Pencil, Plus, Trash2, Users } from 'lucide-react'
+import { Eye, Pencil, Plus, Trash2, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import { parentService } from '@/services/parentService'
 import { studentService } from '@/services/studentService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { DetailsDialog } from '@/components/common/DetailsDialog'
 import { StatCard } from '@/components/common/StatCard'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
@@ -43,6 +44,7 @@ export default function ParentsPage() {
   const [saving, setSaving] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [detailTarget, setDetailTarget] = useState(null)
 
   const debouncedSearch = useDebounce(search)
 
@@ -184,6 +186,7 @@ export default function ParentsPage() {
       header: 'Actions',
       render: (row) => (
         <div className="flex gap-1">
+          <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}><Eye className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => openEdit(row)}><Pencil className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(row)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
         </div>
@@ -307,6 +310,41 @@ export default function ParentsPage() {
         onConfirm={handleDelete}
         loading={deleting}
       />
+
+      <DetailsDialog
+        open={Boolean(detailTarget)}
+        onOpenChange={(o) => !o && setDetailTarget(null)}
+        title={`Détails — ${detailTarget?.firstName} ${detailTarget?.lastName}`}
+        fields={[
+          { label: 'Genre', value: detailTarget?.gender === 'F' ? 'Femme' : 'Homme' },
+          { label: 'Téléphone', value: detailTarget?.phone },
+          { label: 'Email', value: detailTarget?.email },
+          { label: 'Profession', value: detailTarget?.occupation },
+          { label: 'Adresse', value: detailTarget?.address, full: true },
+          {
+            label: 'Enfants (élèves liés)',
+            value: (studentNames[detailTarget?.id] || []).length
+              ? studentNames[detailTarget?.id].join(', ')
+              : '—',
+            full: true,
+          },
+        ]}
+      >
+        <div className="flex items-center gap-3 rounded-xl bg-muted/50 p-4">
+          <Avatar className="h-14 w-14">
+            <AvatarImage src={detailTarget?.photo} />
+            <AvatarFallback>
+              {detailTarget ? getInitials(detailTarget.firstName, detailTarget.lastName) : ''}
+            </AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="font-semibold">
+              {detailTarget?.firstName} {detailTarget?.lastName}
+            </p>
+            <p className="text-sm text-muted-foreground">{detailTarget?.email}</p>
+          </div>
+        </div>
+      </DetailsDialog>
     </div>
   )
 }

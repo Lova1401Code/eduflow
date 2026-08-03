@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Pencil, Trash2, CheckCircle2, XCircle, BarChart3 } from 'lucide-react'
+import { Eye, Pencil, Trash2, CheckCircle2, XCircle, BarChart3 } from 'lucide-react'
 import { toast } from 'sonner'
 import { absenceService } from '@/services/absenceService'
 import { studentService } from '@/services/studentService'
@@ -9,6 +9,7 @@ import { teacherService } from '@/services/teacherService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { DetailsDialog } from '@/components/common/DetailsDialog'
 import { StatCard } from '@/components/common/StatCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -51,6 +52,7 @@ export default function AdminAbsencesPage() {
   const [saving, setSaving] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [detailTarget, setDetailTarget] = useState(null)
 
   const [stats, setStats] = useState(null)
 
@@ -223,6 +225,9 @@ export default function AdminAbsencesPage() {
       header: 'Actions',
       render: (row) => (
         <div className="flex gap-1">
+          <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}>
+            <Eye className="h-4 w-4" />
+          </Button>
           <Button size="icon" variant="ghost" onClick={() => openEdit(row)}>
             <Pencil className="h-4 w-4" />
           </Button>
@@ -375,6 +380,33 @@ export default function AdminAbsencesPage() {
         description="Supprimer cette absence ?"
         onConfirm={handleDelete}
         loading={deleting}
+      />
+
+      <DetailsDialog
+        open={Boolean(detailTarget)}
+        onOpenChange={(o) => !o && setDetailTarget(null)}
+        title={`Détails — ${detailTarget ? studentMap[detailTarget.studentId] : ''}`}
+        fields={[
+          { label: 'Élève', value: detailTarget ? studentMap[detailTarget.studentId] : '' },
+          { label: 'Classe', value: detailTarget ? classMap[detailTarget.classId] : '' },
+          { label: 'Matière', value: detailTarget ? subjectMap[detailTarget.subjectId] : '' },
+          { label: 'Enseignant', value: detailTarget ? teacherMap[detailTarget.teacherId] : '' },
+          { label: 'Statut', value: detailTarget ? ABSENCE_STATUS_LABELS[detailTarget.status] || detailTarget.status : '' },
+          {
+            label: 'Créneau',
+            value:
+              detailTarget?.startTime
+                ? `${detailTarget.startTime} – ${detailTarget.endTime}`
+                : '—',
+          },
+          {
+            label: 'Justifié',
+            value: detailTarget ? (detailTarget.justified ? 'Oui' : 'Non') : '',
+          },
+          { label: 'Justification', value: detailTarget?.justification, full: true },
+          { label: 'Note', value: detailTarget?.note, full: true },
+          { label: 'Date', value: detailTarget ? formatShortDate(detailTarget.date) : '' },
+        ]}
       />
     </div>
   )

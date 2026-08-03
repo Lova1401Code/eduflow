@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CreditCard, Pencil, Plus, Trash2, Wallet, AlertTriangle } from 'lucide-react'
+import { CreditCard, Eye, Pencil, Plus, Trash2, Wallet, AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { paymentService } from '@/services/paymentService'
 import { studentService } from '@/services/studentService'
@@ -8,6 +8,7 @@ import { academicConfigService } from '@/services/academicConfigService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { DetailsDialog } from '@/components/common/DetailsDialog'
 import { StatCard } from '@/components/common/StatCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -56,6 +57,7 @@ export default function PaymentsPage() {
   const [saving, setSaving] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [detailTarget, setDetailTarget] = useState(null)
   const [stats, setStats] = useState(null)
 
   const debouncedSearch = useDebounce(search)
@@ -221,6 +223,7 @@ export default function PaymentsPage() {
       header: 'Actions',
       render: (row) => (
         <div className="flex gap-1">
+          <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}><Eye className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => openEdit(row)}><Pencil className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(row)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
         </div>
@@ -359,6 +362,26 @@ export default function PaymentsPage() {
         description="Supprimer ce paiement ?"
         onConfirm={handleDelete}
         loading={deleting}
+      />
+
+      <DetailsDialog
+        open={Boolean(detailTarget)}
+        onOpenChange={(o) => !o && setDetailTarget(null)}
+        title={`Détails — ${detailTarget?.reference || ''}`}
+        fields={[
+          { label: 'Référence', value: detailTarget?.reference },
+          { label: 'Élève', value: detailTarget ? studentMap[detailTarget.studentId] : '' },
+          { label: 'Classe', value: detailTarget ? classMap[detailTarget.classId] : '' },
+          { label: 'Période', value: detailTarget?.periodLabel },
+          { label: 'Montant', value: detailTarget ? formatAmount(detailTarget.amount) : '' },
+          { label: 'Méthode', value: detailTarget ? METHOD_LABELS[detailTarget.method] || detailTarget.method : '' },
+          {
+            label: 'Statut',
+            value: detailTarget ? (detailTarget.status === 'payé' ? 'Payé' : 'En attente') : '',
+          },
+          { label: 'Date', value: detailTarget ? formatShortDate(detailTarget.date) : '' },
+          { label: 'Note', value: detailTarget?.note, full: true },
+        ]}
       />
     </div>
   )

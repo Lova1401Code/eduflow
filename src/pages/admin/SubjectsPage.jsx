@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Eye, Pencil, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { subjectService } from '@/services/subjectService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { DetailsDialog } from '@/components/common/DetailsDialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -26,6 +27,7 @@ export default function SubjectsPage() {
   const [saving, setSaving] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [detailTarget, setDetailTarget] = useState(null)
 
   const debouncedSearch = useDebounce(search)
 
@@ -109,6 +111,7 @@ export default function SubjectsPage() {
       header: 'Actions',
       render: (row) => (
         <div className="flex gap-1">
+          <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}><Eye className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => openEdit(row)}><Pencil className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(row)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
         </div>
@@ -172,6 +175,18 @@ export default function SubjectsPage() {
         description={`Supprimer ${deleteTarget?.name} ?`}
         onConfirm={handleDelete}
         loading={deleting}
+      />
+
+      <DetailsDialog
+        open={Boolean(detailTarget)}
+        onOpenChange={(o) => !o && setDetailTarget(null)}
+        title={`Détails — ${detailTarget?.name}`}
+        fields={[
+          { label: 'Nom', value: detailTarget?.name },
+          { label: 'Code', value: detailTarget?.code },
+          { label: 'Coefficient', value: detailTarget?.coefficient },
+          { label: 'Description', value: detailTarget?.description, full: true },
+        ]}
       />
     </div>
   )

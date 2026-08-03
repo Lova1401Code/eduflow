@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Eye, Pencil, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { teacherService } from '@/services/teacherService'
 import { subjectService } from '@/services/subjectService'
@@ -8,6 +8,7 @@ import { assignmentService } from '@/services/assignmentService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { DetailsDialog } from '@/components/common/DetailsDialog'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -48,6 +49,7 @@ export default function TeachersPage() {
   const [saving, setSaving] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [detailTarget, setDetailTarget] = useState(null)
 
   const debouncedSearch = useDebounce(search)
 
@@ -281,6 +283,7 @@ export default function TeachersPage() {
       header: 'Actions',
       render: (row) => (
         <div className="flex gap-1">
+          <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}><Eye className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => openEdit(row)}><Pencil className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(row)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
         </div>
@@ -438,6 +441,72 @@ export default function TeachersPage() {
         onConfirm={handleDelete}
         loading={deleting}
       />
+
+      <DetailsDialog
+        open={Boolean(detailTarget)}
+        onOpenChange={(o) => !o && setDetailTarget(null)}
+        title={`Détails — ${detailTarget?.firstName} ${detailTarget?.lastName}`}
+        fields={[
+          { label: 'Genre', value: detailTarget?.gender === 'F' ? 'Femme' : 'Homme' },
+          { label: 'Téléphone', value: detailTarget?.phone },
+          { label: 'Email', value: detailTarget?.email },
+          { label: "Date d'embauche", value: detailTarget?.hireDate },
+          { label: 'Bio', value: detailTarget?.bio, full: true },
+        ]}
+      >
+        <div className="flex items-center gap-3 rounded-xl bg-muted/50 p-4">
+          <Avatar className="h-14 w-14">
+            <AvatarImage src={detailTarget?.photo} />
+            <AvatarFallback>
+              {detailTarget ? getInitials(detailTarget.firstName, detailTarget.lastName) : ''}
+            </AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="font-semibold">
+              {detailTarget?.firstName} {detailTarget?.lastName}
+            </p>
+            <p className="text-sm text-muted-foreground">{detailTarget?.email}</p>
+          </div>
+        </div>
+
+        {detailTarget && (
+          <div className="space-y-3">
+            <div className="space-y-1">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                Matières enseignées
+              </p>
+              {(detailTarget.subjectIds || []).length ? (
+                <div className="flex flex-wrap gap-1">
+                  {detailTarget.subjectIds.map((id) => (
+                    <Badge key={id} variant="secondary">{subjectMap[id] || id}</Badge>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground">—</p>
+              )}
+            </div>
+            <div className="space-y-1">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                Affectations
+              </p>
+              {(assignmentsByTeacher[detailTarget.id] || []).length ? (
+                <ul className="space-y-1">
+                  {assignmentsByTeacher[detailTarget.id].map((a) => (
+                    <li key={a.id} className="flex flex-wrap items-center gap-2 text-sm">
+                      <Badge variant="outline">{classMap[a.classId] || a.classId}</Badge>
+                      <span className="text-muted-foreground">·</span>
+                      <span>{subjectMap[a.subjectId] || a.subjectId}</span>
+                      {a.isResponsible && <Badge variant="default">Responsable</Badge>}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted-foreground">—</p>
+              )}
+            </div>
+          </div>
+        )}
+      </DetailsDialog>
     </div>
   )
 }

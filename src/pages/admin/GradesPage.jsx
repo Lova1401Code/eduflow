@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Calculator, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Calculator, Eye, Pencil, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { gradeService } from '@/services/gradeService'
 import { studentService } from '@/services/studentService'
@@ -8,6 +8,7 @@ import { subjectService } from '@/services/subjectService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { DetailsDialog } from '@/components/common/DetailsDialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -49,6 +50,7 @@ export default function GradesPage({ teacherFilter = null }) {
   const [saving, setSaving] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [detailTarget, setDetailTarget] = useState(null)
 
   const debouncedSearch = useDebounce(search)
 
@@ -211,6 +213,7 @@ export default function GradesPage({ teacherFilter = null }) {
       header: 'Actions',
       render: (row) => (
         <div className="flex gap-1">
+          <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}><Eye className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => openEdit(row)}><Pencil className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(row)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
         </div>
@@ -381,6 +384,21 @@ export default function GradesPage({ teacherFilter = null }) {
         description="Supprimer cette note ?"
         onConfirm={handleDelete}
         loading={deleting}
+      />
+
+      <DetailsDialog
+        open={Boolean(detailTarget)}
+        onOpenChange={(o) => !o && setDetailTarget(null)}
+        title={`Détails — ${detailTarget ? studentMap[detailTarget.studentId] : ''}`}
+        fields={[
+          { label: 'Élève', value: detailTarget ? studentMap[detailTarget.studentId] : '' },
+          { label: 'Classe', value: detailTarget ? classMap[detailTarget.classId] : '' },
+          { label: 'Matière', value: detailTarget ? subjectMap[detailTarget.subjectId] : '' },
+          { label: 'Type', value: detailTarget ? GRADE_TYPE_LABELS[detailTarget.type] : '' },
+          { label: 'Note', value: detailTarget ? `${formatScore(detailTarget.score)} / 20` : '' },
+          { label: 'Coefficient', value: detailTarget?.coefficient },
+          { label: 'Date', value: detailTarget ? formatShortDate(detailTarget.date) : '' },
+        ]}
       />
     </div>
   )

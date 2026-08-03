@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Eye, Pencil, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { classService } from '@/services/classService'
 import { teacherService } from '@/services/teacherService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { DetailsDialog } from '@/components/common/DetailsDialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -25,6 +26,7 @@ export default function ClassesPage() {
   const [saving, setSaving] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [detailTarget, setDetailTarget] = useState(null)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -107,6 +109,7 @@ export default function ClassesPage() {
       header: 'Actions',
       render: (row) => (
         <div className="flex gap-1">
+          <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}><Eye className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => openEdit(row)}><Pencil className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(row)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
         </div>
@@ -181,6 +184,19 @@ export default function ClassesPage() {
         description={`Supprimer la classe ${deleteTarget?.name} ?`}
         onConfirm={handleDelete}
         loading={deleting}
+      />
+
+      <DetailsDialog
+        open={Boolean(detailTarget)}
+        onOpenChange={(o) => !o && setDetailTarget(null)}
+        title={`Détails — ${detailTarget?.name}`}
+        fields={[
+          { label: 'Niveau', value: detailTarget?.level },
+          { label: 'Responsable', value: teacherMap[detailTarget?.teacherId] },
+          { label: 'Salle', value: detailTarget?.room },
+          { label: 'Capacité', value: detailTarget?.capacity ? `${detailTarget.capacity} élèves` : '—' },
+          { label: "Nombre d'élèves", value: detailTarget?.studentCount ?? 0 },
+        ]}
       />
     </div>
   )
