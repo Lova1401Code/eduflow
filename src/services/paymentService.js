@@ -1,17 +1,53 @@
 import paymentsSeed from '@/mock/payments.json'
 import { createCrudService, STORAGE_KEYS } from '@/services/api'
+import { notificationService } from '@/services/notificationService'
+import { academicConfigService } from '@/services/academicConfigService'
 
 const base = createCrudService(STORAGE_KEYS.PAYMENTS, paymentsSeed)
+
+const YEAR = new Date().getFullYear()
+
+function nextReference(items) {
+  let max = 0
+  for (const p of items) {
+    const match = String(p.reference || '').match(/ECO-\d{4}-(\d{4})/)
+    if (match) max = Math.max(max, Number(match[1]))
+  }
+  return `ECO-${YEAR}-${String(max + 1).padStart(4, '0')}`
+}
+
+const today = () => new Date().toISOString().slice(0, 10)
+
+export function getEffectiveStatus(payment) {
+  if (payment.status === 'payé') return 'payé'
+  if (payment.date < today()) return 'en retard'
+  return 'en_attente'
+}
 
 export const paymentService = {
   ...base,
 
   async create(payload) {
     const items = await base.getAll()
-    const nextNumber = items.length + 1
     const reference =
-      payload.reference || `ECO-2026-${String(nextNumber).padStart(4, '0')}`
-    return base.create({ ...payload, reference })
+      payload.reference || nextReference(items)
+    const created = await base.create({ ...payload, reference })
+    notificationService.add({
+      title: 'Nouveau paiement',
+      message: `${reference} — ${Number(created.amount || 0).toLocaleString('fr-FR')} Ar`,
+      role: 'admin',
+      link: '/admin/ecolage',
+      type: 'payment',
+    })
+    notificationService.add({
+      title: 'Paiement enregistré',
+      message: `Référence ${reference} · ${created.periodLabel || ''}`.trim(),
+      role: 'parent',
+      studentIds: created.studentId ? [created.studentId] : undefined,
+      link: '/parent/dashboard',
+      type: 'payment',
+    })
+    return created
   },
 
   async getByStudentId(studentId) {
@@ -19,6 +55,32 @@ export const paymentService = {
     return payments
       .filter((p) => p.studentId === studentId)
       .sort((a, b) => b.date.localeCompare(a.date))
+  },
+
+  async getStudentBalance(studentId) {
+    const [payments, config] = await Promise.all([
+      this.getByStudentId(studentId),
+      academicConfigService.getConfig(),
+    ])
+    const tuition = config.tuition || {}
+    const now = today()
+    let expected = 0
+    for (const p of config.periods || []) {
+      if (p.start <= now) expected += Number(tuition[p.id]) || 0
+    }
+    const paid = payments
+      .filter((p) => p.status === 'payé')
+      .reduce((sum, p) => sum + (Number(p.amount) || 0), 0)
+    const pending = payments
+      .filter((p) => p.status === 'en_attente')
+      .reduce((sum, p) => sum + (Number(p.amount) || 0), 0)
+    return {
+      expected,
+      paid,
+      pending,
+      balance: Math.max(0, expected - paid),
+      overdue: payments.filter((p) => getEffectiveStatus(p) === 'en retard').length,
+    }
   },
 
   async getStats(filters = {}) {

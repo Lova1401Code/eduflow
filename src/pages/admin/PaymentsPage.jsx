@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CreditCard, Eye, Pencil, Plus, Trash2, Wallet, AlertTriangle } from 'lucide-react'
+import { CreditCard, Eye, Pencil, Plus, Receipt, Trash2, Wallet, AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
-import { paymentService } from '@/services/paymentService'
+import { paymentService, getEffectiveStatus } from '@/services/paymentService'
 import { studentService } from '@/services/studentService'
 import { classService } from '@/services/classService'
 import { academicConfigService } from '@/services/academicConfigService'
@@ -9,6 +9,7 @@ import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { DetailsDialog } from '@/components/common/DetailsDialog'
+import { ReceiptDialog } from '@/components/common/ReceiptDialog'
 import { StatCard } from '@/components/common/StatCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -58,7 +59,10 @@ export default function PaymentsPage() {
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
   const [detailTarget, setDetailTarget] = useState(null)
+  const [receiptTarget, setReceiptTarget] = useState(null)
   const [stats, setStats] = useState(null)
+  const [schoolName, setSchoolName] = useState('')
+  const [balance, setBalance] = useState(null)
 
   const debouncedSearch = useDebounce(search)
 
@@ -74,6 +78,7 @@ export default function PaymentsPage() {
     setStudents(s)
     setClasses(c)
     setPeriods(config.periods || [])
+    setSchoolName(config.schoolName || '')
     setLoading(false)
   }, [])
 
@@ -92,7 +97,7 @@ export default function PaymentsPage() {
       const matchSearch = !q || name.includes(q) || (p.reference || '').toLowerCase().includes(q)
       const matchClass = classFilter === 'all' || p.classId === classFilter
       const matchPeriod = periodFilter === 'all' || p.periodId === periodFilter
-      const matchStatus = statusFilter === 'all' || p.status === statusFilter
+      const matchStatus = statusFilter === 'all' || getEffectiveStatus(p) === statusFilter
       return matchSearch && matchClass && matchPeriod && matchStatus
     })
   }, [payments, debouncedSearch, classFilter, periodFilter, statusFilter, studentMap])
@@ -127,6 +132,17 @@ export default function PaymentsPage() {
       note: item.note || '',
     })
     setDialogOpen(true)
+  }
+
+  const openDetails = async (item) => {
+    setDetailTarget(item)
+    setBalance(null)
+    try {
+      const b = await paymentService.getStudentBalance(item.studentId)
+      setBalance(b)
+    } catch {
+      setBalance(null)
+    }
   }
 
   const handleStudentChange = (studentId) => {
@@ -211,11 +227,14 @@ export default function PaymentsPage() {
     {
       key: 'status',
       header: 'Statut',
-      render: (row) => (
-        <Badge variant={row.status === 'payé' ? 'success' : 'warning'}>
-          {row.status === 'payé' ? 'Payé' : 'En attente'}
-        </Badge>
-      ),
+      render: (row) => {
+        const status = getEffectiveStatus(row)
+        return (
+          <Badge variant={status === 'payé' ? 'success' : status === 'en retard' ? 'danger' : 'warning'}>
+            {status === 'payé' ? 'Payé' : status === 'en retard' ? 'En retard' : 'En attente'}
+          </Badge>
+        )
+      },
     },
     { key: 'date', header: 'Date', render: (row) => formatShortDate(row.date) },
     {
@@ -223,7 +242,8 @@ export default function PaymentsPage() {
       header: 'Actions',
       render: (row) => (
         <div className="flex gap-1">
-          <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}><Eye className="h-4 w-4" /></Button>
+          <Button size="icon" variant="ghost" onClick={() => setReceiptTarget(row)} title="Reçu"><Receipt className="h-4 w-4" /></Button>
+          <Button size="icon" variant="ghost" onClick={() => openDetails(row)}><Eye className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => openEdit(row)}><Pencil className="h-4 w-4" /></Button>
           <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(row)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
         </div>
@@ -281,6 +301,7 @@ export default function PaymentsPage() {
                 <SelectItem value="all">Tous statuts</SelectItem>
                 <SelectItem value="payé">Payé</SelectItem>
                 <SelectItem value="en_attente">En attente</SelectItem>
+                <SelectItem value="en retard">En retard</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -382,6 +403,35 @@ export default function PaymentsPage() {
           { label: 'Date', value: detailTarget ? formatShortDate(detailTarget.date) : '' },
           { label: 'Note', value: detailTarget?.note, full: true },
         ]}
+        footer={
+          balance && detailTarget ? (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
+              <p className="mb-1 font-semibold">Solde — {studentMap[detailTarget.studentId]}</p>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Dû (périodes écoulées)</span>
+                <span>{formatAmount(balance.expected)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Encaissé</span>
+                <span className="text-emerald-600">{formatAmount(balance.paid)}</span>
+              </div>
+              <div className="mt-1 flex justify-between border-t border-slate-200 pt-1 font-semibold">
+                <span>{balance.balance > 0 ? 'Reste dû' : 'Solde'}</span>
+                <span className={balance.balance > 0 ? 'text-destructive' : 'text-emerald-600'}>
+                  {formatAmount(balance.balance)}
+                </span>
+              </div>
+            </div>
+          ) : null
+        }
+      />
+
+      <ReceiptDialog
+        open={Boolean(receiptTarget)}
+        onOpenChange={(o) => !o && setReceiptTarget(null)}
+        payment={receiptTarget}
+        schoolName={schoolName}
+        studentName={receiptTarget ? studentMap[receiptTarget.studentId] : ''}
       />
     </div>
   )

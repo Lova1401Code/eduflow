@@ -2,6 +2,10 @@
   "periodMode": "semestre",
   "yearLabel": "2025–2026",
   "schoolName": "École Privée EduFlow",
+  "tuition": {
+    "S1": 450000,
+    "S2": 450000
+  },
   "mentions": [
     { "min": 16, "label": "Très Bien" },
     { "min": 14, "label": "Bien" },

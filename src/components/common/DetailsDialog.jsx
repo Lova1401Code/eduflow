@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { cn } from '@/utils/cn'
 
-export function DetailsDialog({ open, onOpenChange, title, fields = [], children }) {
+export function DetailsDialog({ open, onOpenChange, title, fields = [], footer, children }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl">
@@ -19,6 +19,7 @@ export function DetailsDialog({ open, onOpenChange, title, fields = [], children
             </div>
           ))}
         </div>
+        {footer}
       </DialogContent>
     </Dialog>
   )
