@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Check, Eye, FileCheck2, Pencil, Plus, Trash2, X } from 'lucide-react'
+import { Check, Eye, FileCheck2, Pencil, Plus, Trash2, UserPlus, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { admissionService } from '@/services/admissionService'
 import { examResultService } from '@/services/examResultService'
+import { studentService } from '@/services/studentService'
+import { classService } from '@/services/classService'
+import { userService } from '@/services/userService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
@@ -58,6 +61,7 @@ export default function AdminAdmissionsPage() {
   const [tab, setTab] = useState('requests')
   const [requests, setRequests] = useState([])
   const [results, setResults] = useState([])
+  const [classes, setClasses] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
@@ -72,14 +76,23 @@ export default function AdminAdmissionsPage() {
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
   const [detailTarget, setDetailTarget] = useState(null)
+  const [convertTarget, setConvertTarget] = useState(null)
+  const [convertClassId, setConvertClassId] = useState('')
+  const [convertCreateLogin, setConvertCreateLogin] = useState(true)
+  const [converting, setConverting] = useState(false)
 
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
     setLoading(true)
-    const [r, res] = await Promise.all([admissionService.getAll(), examResultService.getAll()])
+    const [r, res, c] = await Promise.all([
+      admissionService.getAll(),
+      examResultService.getAll(),
+      classService.getAll(),
+    ])
     setRequests(r)
     setResults(res)
+    setClasses(c)
     setLoading(false)
   }, [])
 
@@ -170,6 +183,57 @@ export default function AdminAdmissionsPage() {
       await load()
     } catch (err) {
       toast.error(err.message)
+    }
+  }
+
+  const openConvert = (request) => {
+    setConvertTarget(request)
+    setConvertClassId(classes[0]?.id || '')
+    setConvertCreateLogin(true)
+  }
+
+  const handleConvert = async () => {
+    if (!convertTarget || !convertClassId) return
+    setConverting(true)
+    try {
+      const matricule = `EF-2026-${String(requests.length + 1).padStart(3, '0')}`
+      const student = await studentService.create({
+        firstName: convertTarget.firstName,
+        lastName: convertTarget.lastName,
+        gender: convertTarget.gender,
+        classId: convertClassId,
+        phone: convertTarget.phone || '',
+        email: convertTarget.email,
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+        status: 'actif',
+        birthDate: convertTarget.birthDate || '',
+        address: '',
+        matricule,
+        enrolledAt: new Date().toISOString().slice(0, 10),
+      })
+      if (convertCreateLogin) {
+        try {
+          await userService.createAccount({
+            firstName: convertTarget.firstName,
+            lastName: convertTarget.lastName,
+            email: convertTarget.email,
+            role: 'student',
+            phone: convertTarget.phone || '',
+            avatar: student.photo,
+            studentId: student.id,
+          })
+        } catch (err) {
+          toast.error(`Élève créé mais compte non créé : ${err.message}`)
+        }
+      }
+      await admissionService.update(convertTarget.id, { studentId: student.id })
+      toast.success(`${convertTarget.firstName} ${convertTarget.lastName} inscrit comme élève`)
+      setConvertTarget(null)
+      await load()
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setConverting(false)
     }
   }
 
@@ -276,9 +340,12 @@ export default function AdminAdmissionsPage() {
       key: 'status',
       header: 'Statut',
       render: (row) => (
-        <Badge variant={statusVariant[row.status] || 'secondary'}>
-          {ADMISSION_STATUS_LABELS[row.status] || row.status}
-        </Badge>
+        <div className="flex flex-col items-start gap-1">
+          <Badge variant={statusVariant[row.status] || 'secondary'}>
+            {ADMISSION_STATUS_LABELS[row.status] || row.status}
+          </Badge>
+          {row.studentId && <Badge variant="outline">Converti en élève</Badge>}
+        </div>
       ),
     },
     {
@@ -289,6 +356,11 @@ export default function AdminAdmissionsPage() {
           <Button size="icon" variant="ghost" onClick={() => setDetailTarget(row)}>
             <Eye className="h-4 w-4" />
           </Button>
+          {row.status === ADMISSION_STATUSES.ADMITTED && !row.studentId && (
+            <Button size="icon" variant="ghost" title="Convertir en élève" onClick={() => openConvert(row)}>
+              <UserPlus className="h-4 w-4 text-indigo-600" />
+            </Button>
+          )}
           {row.status !== ADMISSION_STATUSES.ADMITTED && (
             <Button size="icon" variant="ghost" title="Admettre" onClick={() => handleStatusChange(row, ADMISSION_STATUSES.ADMITTED)}>
               <Check className="h-4 w-4 text-emerald-600" />
@@ -577,6 +649,48 @@ export default function AdminAdmissionsPage() {
         onConfirm={tab === 'requests' ? handleDeleteRequest : handleDeleteResult}
         loading={deleting}
       />
+
+      <Dialog open={Boolean(convertTarget)} onOpenChange={(open) => !open && setConvertTarget(null)}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Convertir en élève</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="rounded-xl bg-muted/50 p-4 text-sm">
+              <p className="font-semibold">{convertTarget?.firstName} {convertTarget?.lastName}</p>
+              <p className="text-muted-foreground">
+                {convertTarget?.levelRequested || 'Niveau non précisé'} · {convertTarget?.exam} {convertTarget?.year}
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label>Classe d'affectation</Label>
+              <Select value={convertClassId} onValueChange={setConvertClassId}>
+                <SelectTrigger><SelectValue placeholder="Classe" /></SelectTrigger>
+                <SelectContent>
+                  {classes.map((c) => (
+                    <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <label className="flex items-center gap-2 rounded-xl border border-border p-3">
+              <Checkbox
+                checked={convertCreateLogin}
+                onCheckedChange={(v) => setConvertCreateLogin(Boolean(v))}
+              />
+              <span className="text-sm font-medium">
+                Créer un compte de connexion (mot de passe : 123456)
+              </span>
+            </label>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setConvertTarget(null)}>Annuler</Button>
+              <Button type="button" onClick={handleConvert} disabled={converting || !convertClassId}>
+                {converting ? 'Inscription...' : 'Inscrire comme élève'}
+              </Button>
+            </DialogFooter>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <DetailsDialog
         open={Boolean(detailTarget)}
