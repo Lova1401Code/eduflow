@@ -12,6 +12,7 @@ import {
   Menu,
   MessageSquare,
   School,
+  ShieldCheck,
   User,
   UserX,
   Users,
@@ -42,6 +43,7 @@ const teacherLinks = [
   { to: '/teacher/emploi-du-temps', label: 'Emploi du temps', icon: CalendarDays },
   { to: '/teacher/absences', label: 'Absences', icon: UserX },
   { to: '/teacher/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/teacher/discipline', label: 'Discipline', icon: ShieldCheck },
   { to: '/teacher/badge', label: 'Badge', icon: IdCard },
   { to: '/teacher/profil', label: 'Profil', icon: User },
 ]

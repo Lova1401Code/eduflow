@@ -9,6 +9,7 @@ import {
   LogOut,
   Menu,
   MessageSquare,
+  ShieldCheck,
   User,
   UserRound,
   Users,
@@ -36,6 +37,7 @@ const parentLinks = [
   { to: '/parent/bulletins', label: 'Bulletins', icon: FileText },
   { to: '/parent/devoirs', label: 'Devoirs', icon: BookOpen },
   { to: '/parent/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/parent/discipline', label: 'Discipline', icon: ShieldCheck },
   { to: '/parent/absences', label: 'Absences', icon: Users },
   { to: '/parent/profil', label: 'Profil', icon: User },
 ]

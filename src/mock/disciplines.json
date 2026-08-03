@@ -1,0 +1,62 @@
+[
+  {
+    "id": "disc-001",
+    "title": "Ponctualité en classe",
+    "category": "Ponctualité",
+    "target": "students",
+    "date": "2026-09-10",
+    "author": "Vie scolaire",
+    "published": true,
+    "description": "Tout élève doit être présent en classe avant le début du premier cours. Trois retards consécutifs non justifiés entraîneront une retenue et une notification aux parents."
+  },
+  {
+    "id": "disc-002",
+    "title": "Interdiction du téléphone portable",
+    "category": "Règlement général",
+    "target": "students",
+    "date": "2026-09-10",
+    "author": "Direction",
+    "published": true,
+    "description": "Le téléphone portable est strictement interdit pendant les cours et les examens. Tout appareil utilisé sera confisqué et remis aux parents."
+  },
+  {
+    "id": "disc-003",
+    "title": "Tenue et comportement en classe",
+    "category": "Comportement",
+    "target": "students",
+    "date": "2026-09-12",
+    "author": "Censeur",
+    "published": true,
+    "description": "Une tenue correcte et un comportement respectueux sont exigés en classe et dans l'enceinte de l'établissement. Le non-respect de ces règles sera signalé aux parents."
+  },
+  {
+    "id": "disc-004",
+    "title": "Remise des notes et assiduité",
+    "category": "Assiduité",
+    "target": "teachers",
+    "date": "2026-09-08",
+    "author": "Proviseur",
+    "published": true,
+    "description": "Chaque enseignant doit remettre ses notes dans les 72 heures suivant l'évaluation et signaler toute absence d'élève non justifiée auprès du secrétariat."
+  },
+  {
+    "id": "disc-005",
+    "title": "Encadrement des sorties scolaires",
+    "category": "Sécurité",
+    "target": "teachers",
+    "date": "2026-09-08",
+    "author": "Direction",
+    "published": true,
+    "description": "Toute sortie scolaire doit être validée par la direction et encadrée par au moins deux enseignants. Une autorisation parentale signée est obligatoire pour chaque élève."
+  },
+  {
+    "id": "disc-006",
+    "title": "Respect du règlement intérieur",
+    "category": "Règlement général",
+    "target": "all",
+    "date": "2026-09-05",
+    "author": "Direction",
+    "published": true,
+    "description": "L'ensemble de la communauté éducative — élèves, parents et enseignants — s'engage à respecter le règlement intérieur de l'établissement. Les manquements sont examinés par le conseil de discipline."
+  }
+]

@@ -12,6 +12,7 @@ import {
   LogOut,
   Menu,
   MessageSquare,
+  ShieldCheck,
   User,
   UserX,
 } from 'lucide-react'
@@ -38,6 +39,7 @@ const studentLinks = [
   { to: '/student/bulletins', label: 'Bulletins', icon: FileText },
   { to: '/student/devoirs', label: 'Devoirs', icon: BookOpen },
   { to: '/student/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/student/discipline', label: 'Discipline', icon: ShieldCheck },
   { to: '/student/absences', label: 'Absences', icon: UserX },
   { to: '/student/badge', label: 'Badge', icon: IdCard },
   { to: '/student/emploi-du-temps', label: 'Emploi du temps', icon: CalendarDays },

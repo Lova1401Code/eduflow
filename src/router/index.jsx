@@ -37,9 +37,12 @@ import AdminAbsencesPage from '@/pages/admin/AdminAbsencesPage'
 import ParentsPage from '@/pages/admin/ParentsPage'
 import AssignmentsPage from '@/pages/admin/AssignmentsPage'
 import PaymentsPage from '@/pages/admin/PaymentsPage'
+import AdminNewsPage from '@/pages/admin/AdminNewsPage'
+import AdminDisciplinePage from '@/pages/admin/AdminDisciplinePage'
 import SettingsPage from '@/pages/admin/SettingsPage'
 import ProfilePage from '@/pages/shared/ProfilePage'
 import MessagesPage from '@/pages/shared/MessagesPage'
+import DisciplinePage from '@/pages/shared/DisciplinePage'
 
 import TeacherDashboard from '@/pages/teacher/TeacherDashboard'
 import TeacherClassesPage from '@/pages/teacher/TeacherClassesPage'
@@ -114,6 +117,8 @@ export default function AppRouter() {
         <Route path="notes" element={<GradesPage />} />
         <Route path="absences" element={<AdminAbsencesPage />} />
         <Route path="ecolage" element={<PaymentsPage />} />
+        <Route path="publications" element={<AdminNewsPage />} />
+        <Route path="discipline" element={<AdminDisciplinePage />} />
         <Route path="parametres" element={<SettingsPage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
@@ -137,6 +142,7 @@ export default function AppRouter() {
         <Route path="emploi-du-temps" element={<TeacherSchedulePage />} />
         <Route path="absences" element={<TeacherAbsencesPage />} />
         <Route path="messages" element={<MessagesPage />} />
+        <Route path="discipline" element={<DisciplinePage />} />
         <Route path="badge" element={<TeacherBadgePage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
@@ -158,6 +164,7 @@ export default function AppRouter() {
         <Route path="devoirs" element={<ParentHomeworkPage />} />
         <Route path="messages" element={<MessagesPage />} />
         <Route path="absences" element={<ParentAbsencesPage />} />
+        <Route path="discipline" element={<DisciplinePage />} />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
 
@@ -178,6 +185,7 @@ export default function AppRouter() {
         <Route path="devoirs" element={<StudentHomeworkPage />} />
         <Route path="messages" element={<MessagesPage />} />
         <Route path="absences" element={<StudentAbsencesPage />} />
+        <Route path="discipline" element={<DisciplinePage />} />
         <Route path="badge" element={<StudentBadgePage />} />
         <Route path="emploi-du-temps" element={<StudentSchedulePage />} />
         <Route path="profil" element={<ProfilePage />} />

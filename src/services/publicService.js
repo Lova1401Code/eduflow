@@ -1,4 +1,4 @@
-import newsSeed from '@/mock/news.json'
+import { newsService } from '@/services/newsService'
 import testimonialsSeed from '@/mock/testimonials.json'
 import gallerySeed from '@/mock/gallery.json'
 import teamSeed from '@/mock/team.json'
@@ -126,25 +126,26 @@ export const publicService = {
 
   async getNews() {
     await simulateDelay(300)
-    return newsSeed
+    return newsService.getAll()
   },
 
   async getNewsByCategory(category) {
-    await simulateDelay(300)
-    if (!category || category === 'Tous') return newsSeed
-    return newsSeed.filter((n) => n.category === category)
+    const news = await this.getNews()
+    if (!category || category === 'Tous') return news
+    return news.filter((n) => n.category === category)
   },
 
   async getNewsBySlug(slug) {
     await simulateDelay(300)
-    const article = newsSeed.find((n) => n.slug === slug)
+    const article = await newsService.getBySlug(slug)
     if (!article) throw new Error('Article introuvable')
     return article
   },
 
   async getRecentNews(limit = 4) {
     await simulateDelay(250)
-    return [...newsSeed]
+    const news = await newsService.getAll()
+    return [...news]
       .sort((a, b) => new Date(b.date) - new Date(a.date))
       .slice(0, limit)
   },

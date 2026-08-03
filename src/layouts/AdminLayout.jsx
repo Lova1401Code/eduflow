@@ -17,6 +17,8 @@ import {
   UserRound,
   Wallet,
   Link2,
+  Newspaper,
+  ShieldCheck,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { publicService } from '@/services/publicService'
@@ -45,7 +47,9 @@ const adminLinks = [
   { to: '/admin/matieres', label: 'Matières', icon: BookOpen },
   { to: '/admin/notes', label: 'Notes', icon: ClipboardList },
   { to: '/admin/absences', label: 'Absences', icon: UserX },
+  { to: '/admin/discipline', label: 'Discipline', icon: ShieldCheck },
   { to: '/admin/ecolage', label: 'Écolage', icon: Wallet },
+  { to: '/admin/publications', label: 'Publications', icon: Newspaper },
   { to: '/admin/parametres', label: 'Paramètres', icon: Settings },
   { to: '/admin/profil', label: 'Profil', icon: User },
 ]
