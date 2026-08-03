@@ -21,6 +21,9 @@ import resultsSeed from '@/mock/results.json'
 import calendarSeed from '@/mock/calendar.json'
 import { examResultService } from '@/services/examResultService'
 import { admissionService } from '@/services/admissionService'
+import { studentService } from '@/services/studentService'
+import { teacherService } from '@/services/teacherService'
+import { classService } from '@/services/classService'
 import faqSeed from '@/mock/faq.json'
 import downloadsSeed from '@/mock/downloads.json'
 import aboutSeed from '@/mock/about.json'
@@ -180,7 +183,25 @@ export const publicService = {
 
   async getPublicStats() {
     await simulateDelay(200)
-    return publicStatsSeed
+    const [students, teachers, classes, examResults] = await Promise.all([
+      studentService.getAll(),
+      teacherService.getAll(),
+      classService.getAll(),
+      examResultService.getAll(),
+    ])
+    const rooms = new Set(classes.map((c) => c.room).filter(Boolean)).size
+    const published = examResults.filter((r) => r.published)
+    const rates = published.map((r) => parseInt(String(r.rate).replace(/[^\d]/g, ''), 10) || 0)
+    const successRate = rates.length
+      ? Math.round(rates.reduce((a, b) => a + b, 0) / rates.length)
+      : publicStatsSeed.successRate
+    return {
+      ...publicStatsSeed,
+      students: students.length,
+      teachers: teachers.length,
+      rooms: rooms || publicStatsSeed.rooms,
+      successRate,
+    }
   },
 
   async getDashboardStats() {
