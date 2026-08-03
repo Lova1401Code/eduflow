@@ -193,5 +193,44 @@
     "status": "payé",
     "date": "2025-09-15",
     "note": ""
+  },
+  {
+    "id": "pay-016",
+    "reference": "ECO-2026-0016",
+    "studentId": "stu-001",
+    "classId": "cls-001",
+    "periodId": "S2",
+    "periodLabel": "2e semestre",
+    "amount": 450000,
+    "method": "mobile_money",
+    "status": "payé",
+    "date": "2026-06-20",
+    "note": "Règlement effectué via Mobile Money"
+  },
+  {
+    "id": "pay-017",
+    "reference": "ECO-2026-0017",
+    "studentId": "stu-005",
+    "classId": "cls-001",
+    "periodId": "S2",
+    "periodLabel": "2e semestre",
+    "amount": 450000,
+    "method": "espèces",
+    "status": "payé",
+    "date": "2026-06-25",
+    "note": ""
+  },
+  {
+    "id": "pay-018",
+    "reference": "ECO-2026-0018",
+    "studentId": "stu-009",
+    "classId": "cls-003",
+    "periodId": "S2",
+    "periodLabel": "2e semestre",
+    "amount": 450000,
+    "method": "chèque",
+    "status": "en_attente",
+    "date": "2026-06-28",
+    "note": "Chèque à l'encaissement"
   }
 ]

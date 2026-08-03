@@ -8,6 +8,8 @@ import { PageHeader } from '@/components/common/PageHeader'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { ChildSelector } from '@/components/parent/ChildSelector'
 import { HomeworkList } from '@/components/homework/HomeworkList'
+import { Badge } from '@/components/ui/badge'
+import { formatShortDate } from '@/utils/format'
 
 export default function ParentHomeworkPage() {
   const { user } = useAuth()
@@ -17,6 +19,7 @@ export default function ParentHomeworkPage() {
   const [homeworks, setHomeworks] = useState([])
   const [classNames, setClassNames] = useState({})
   const [subjectNames, setSubjectNames] = useState({})
+  const [submissions, setSubmissions] = useState({})
   const [loadingList, setLoadingList] = useState(false)
 
   useEffect(() => {
@@ -44,10 +47,12 @@ export default function ParentHomeworkPage() {
     Promise.all([
       homeworkService.getByClassId(child.classId),
       classService.getById(child.classId),
-    ]).then(([list, klass]) => {
+      homeworkService.getSubmissionsByStudent(selectedId),
+    ]).then(([list, klass, subList]) => {
       if (cancelled) return
       setHomeworks(list)
       setClassNames({ [klass.id]: klass.name })
+      setSubmissions(Object.fromEntries(subList.map((s) => [s.homeworkId, s])))
       setLoadingList(false)
     })
     return () => {
@@ -56,6 +61,14 @@ export default function ParentHomeworkPage() {
   }, [selectedId, children])
 
   if (loading) return <LoadingSpinner />
+
+  const renderStatus = (hw) => {
+    const sub = submissions[hw.id]
+    if (sub) {
+      return <Badge variant="success">Rendu · {formatShortDate(sub.createdAt.slice(0, 10))}</Badge>
+    }
+    return <Badge variant="outline">À rendre</Badge>
+  }
 
   return (
     <div>
@@ -79,6 +92,7 @@ export default function ParentHomeworkPage() {
           classNames={classNames}
           subjectNames={subjectNames}
           emptyMessage="Aucun devoir pour cet élève."
+          renderStatus={renderStatus}
         />
       )}
     </div>

@@ -1,5 +1,6 @@
 import homeworksSeed from '@/mock/homeworks.json'
-import { createCrudService, STORAGE_KEYS } from '@/services/api'
+import homeworkSubmissionsSeed from '@/mock/homework-submissions.json'
+import { createCrudService, STORAGE_KEYS, getFromStorage, saveToStorage } from '@/services/api'
 import { studentService } from '@/services/studentService'
 import { notificationService } from '@/services/notificationService'
 
@@ -85,5 +86,76 @@ export const homeworkService = {
       }
     }
     return created
+  },
+
+  getSubmissions(homeworkId) {
+    return getFromStorage(STORAGE_KEYS.HOMEWORK_SUBMISSIONS, homeworkSubmissionsSeed).filter(
+      (s) => s.homeworkId === homeworkId
+    )
+  },
+
+  getSubmissionForStudent(homeworkId, studentId) {
+    return (
+      getFromStorage(STORAGE_KEYS.HOMEWORK_SUBMISSIONS, homeworkSubmissionsSeed).find(
+        (s) => s.homeworkId === homeworkId && s.studentId === studentId
+      ) || null
+    )
+  },
+
+  getSubmissionsByStudent(studentId) {
+    return getFromStorage(STORAGE_KEYS.HOMEWORK_SUBMISSIONS, homeworkSubmissionsSeed)
+      .filter((s) => s.studentId === studentId)
+      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+  },
+
+  getSubmissionCounts(homeworkIds = []) {
+    const submissions = getFromStorage(STORAGE_KEYS.HOMEWORK_SUBMISSIONS, homeworkSubmissionsSeed)
+    const counts = {}
+    for (const id of homeworkIds) {
+      counts[id] = submissions.filter((s) => s.homeworkId === id).length
+    }
+    return counts
+  },
+
+  async submitHomework(homeworkId, studentId, { note, file }) {
+    let fileName = null
+    let fileDataUrl = null
+    if (file) {
+      fileName = file.name
+      fileDataUrl = await readFileAsDataUrl(file)
+    }
+
+    const submissions = getFromStorage(STORAGE_KEYS.HOMEWORK_SUBMISSIONS, homeworkSubmissionsSeed)
+    const existing = submissions.find(
+      (s) => s.homeworkId === homeworkId && s.studentId === studentId
+    )
+    if (existing) throw new Error('Devoir déjà rendu')
+
+    const submission = {
+      id: `hws-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      homeworkId,
+      studentId,
+      note: String(note || '').trim(),
+      fileName,
+      fileDataUrl,
+      createdAt: new Date().toISOString(),
+    }
+    submissions.push(submission)
+    saveToStorage(STORAGE_KEYS.HOMEWORK_SUBMISSIONS, submissions)
+
+    try {
+      const homework = await base.getById(homeworkId)
+      const student = await studentService.getById(studentId)
+      notificationService.add({
+        title: 'Devoir rendu',
+        message: `${student.firstName} ${student.lastName} — ${homework.title || 'Devoir'}`,
+        role: 'teacher',
+        link: '/teacher/devoirs',
+        type: 'homework',
+      })
+    } catch {
+      // ignore notification errors
+    }
+    return submission
   },
 }

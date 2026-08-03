@@ -6,9 +6,11 @@ import { subjectService } from '@/services/subjectService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { StatCard } from '@/components/common/StatCard'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
+import { JustifyAbsenceDialog } from '@/components/common/JustifyAbsenceDialog'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { ABSENCE_STATUS_LABELS } from '@/utils/constants'
+import { ABSENCE_STATUS_LABELS, JUSTIFICATION_STATUSES } from '@/utils/constants'
 import { formatShortDate } from '@/utils/format'
 
 export default function StudentAbsencesPage() {
@@ -16,6 +18,7 @@ export default function StudentAbsencesPage() {
   const [loading, setLoading] = useState(true)
   const [absences, setAbsences] = useState([])
   const [subjects, setSubjects] = useState([])
+  const [justifyTarget, setJustifyTarget] = useState(null)
 
   useEffect(() => {
     async function load() {
@@ -98,9 +101,15 @@ export default function StudentAbsencesPage() {
                       <Badge variant={a.status === 'absent' || a.status === 'absent_journee' ? 'danger' : 'warning'}>
                         {ABSENCE_STATUS_LABELS[a.status] || a.status}
                       </Badge>
-                      <Badge variant={a.justified ? 'secondary' : 'outline'}>
-                        {a.justified ? 'Justifié' : 'Non justifié'}
-                      </Badge>
+                      {a.justified ? (
+                        <Badge variant="success">Justifiée</Badge>
+                      ) : a.justificationStatus === JUSTIFICATION_STATUSES.PENDING ? (
+                        <Badge variant="warning">En attente de validation</Badge>
+                      ) : a.justificationStatus === JUSTIFICATION_STATUSES.REFUSED ? (
+                        <Badge variant="danger">Refusée</Badge>
+                      ) : (
+                        <Badge variant="outline">Non justifiée</Badge>
+                      )}
                     </div>
                     <p className="text-sm font-medium text-slate-900">
                       {subjectMap[a.subjectId] || 'Matière inconnue'}
@@ -122,14 +131,29 @@ export default function StudentAbsencesPage() {
                     )}
                   </div>
                 </div>
-                <p className="text-sm text-muted-foreground sm:text-right">
-                  {formatShortDate(a.date)}
-                </p>
+                <div className="flex items-center gap-2 sm:flex-col sm:items-end">
+                  <p className="text-sm text-muted-foreground sm:text-right">
+                    {formatShortDate(a.date)}
+                  </p>
+                  {!a.justified && a.justificationStatus !== JUSTIFICATION_STATUSES.PENDING && (
+                    <Button size="sm" variant="outline" onClick={() => setJustifyTarget(a)}>
+                      Justifier
+                    </Button>
+                  )}
+                </div>
               </CardContent>
             </Card>
           ))}
         </div>
       )}
+
+      <JustifyAbsenceDialog
+        absence={justifyTarget}
+        onOpenChange={setJustifyTarget}
+        onDone={() =>
+          absenceService.getByStudentId(user.studentId).then((list) => setAbsences(list))
+        }
+      />
     </div>
   )
 }

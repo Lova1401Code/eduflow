@@ -10,6 +10,7 @@ import {
 } from '@/services/api'
 import { classService } from '@/services/classService'
 import { studentService } from '@/services/studentService'
+import { notificationService } from '@/services/notificationService'
 
 function getUsers() {
   return getFromStorage(STORAGE_KEYS.USERS, usersSeed)
@@ -91,6 +92,28 @@ export const messagingService = {
         updatedAt: message.createdAt,
       }
       saveToStorage(STORAGE_KEYS.CONVERSATIONS, conversations)
+    }
+
+    const users = getUsers()
+    const sender = users.find((u) => u.id === senderId)
+    const otherId = (conversations[index]?.participantIds || []).find((id) => id !== senderId)
+    const other = users.find((u) => u.id === otherId)
+    if (other) {
+      const roleLink = {
+        super_admin: '/admin/messages',
+        admin: '/admin/messages',
+        teacher: '/teacher/messages',
+        parent: '/parent/messages',
+        student: '/student/messages',
+      }
+      notificationService.add({
+        title: 'Nouveau message',
+        message: `${sender?.name || "Un membre de l'établissement"} vous a écrit`,
+        role: other.role,
+        studentIds: other.role === 'parent' ? other.studentIds : undefined,
+        link: roleLink[other.role] || '/',
+        type: 'message',
+      })
     }
 
     return message

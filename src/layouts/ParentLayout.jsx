@@ -13,6 +13,7 @@ import {
   User,
   UserRound,
   Users,
+  Wallet,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { notificationService } from '@/services/notificationService'
@@ -36,6 +37,7 @@ const parentLinks = [
   { to: '/parent/notes', label: 'Notes', icon: ClipboardList },
   { to: '/parent/bulletins', label: 'Bulletins', icon: FileText },
   { to: '/parent/devoirs', label: 'Devoirs', icon: BookOpen },
+  { to: '/parent/ecolage', label: 'Écolage', icon: Wallet },
   { to: '/parent/messages', label: 'Messages', icon: MessageSquare },
   { to: '/parent/discipline', label: 'Discipline', icon: ShieldCheck },
   { to: '/parent/absences', label: 'Absences', icon: Users },

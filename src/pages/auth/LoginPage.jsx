@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { GraduationCap, Eye, EyeOff } from 'lucide-react'
+import { GraduationCap, Eye, EyeOff, ShieldCheck, BookOpen, Users, UserRound } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '@/hooks/useAuth'
 import { Button } from '@/components/ui/button'
@@ -10,6 +10,13 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { DASHBOARD_PATHS } from '@/utils/constants'
 
+const DEMO_ACCOUNTS = [
+  { role: 'Admin', email: 'admin@eduflow.com', icon: ShieldCheck },
+  { role: 'Enseignant', email: 'teacher@eduflow.com', icon: BookOpen },
+  { role: 'Parent', email: 'parent@eduflow.com', icon: Users },
+  { role: 'Élève', email: 'student@eduflow.com', icon: UserRound },
+]
+
 export default function LoginPage() {
   const { login, isAuthenticated, user, loading } = useAuth()
   const navigate = useNavigate()
@@ -17,16 +24,18 @@ export default function LoginPage() {
   const [password, setPassword] = useState('123456')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [quickEmail, setQuickEmail] = useState('')
 
   if (isAuthenticated && user) {
     return <Navigate to={DASHBOARD_PATHS[user.role] || '/'} replace />
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
+  const handleSubmit = async (e, overrides = {}) => {
+    if (e?.preventDefault) e.preventDefault()
     setError('')
+    setQuickEmail('')
     try {
-      const result = await login(email, password)
+      const result = await login(overrides.email || email, overrides.password || password)
       toast.success('Connexion réussie')
       navigate(result.redirectTo)
     } catch (err) {
@@ -91,6 +100,30 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 rounded-xl bg-muted/70 p-4 text-xs text-muted-foreground">
+            <p className="mb-2 font-semibold text-foreground">Accès rapide démo</p>
+            <div className="mb-3 grid grid-cols-2 gap-2">
+              {DEMO_ACCOUNTS.map((acc) => {
+                const Icon = acc.icon
+                const busy = loading && quickEmail === acc.email
+                return (
+                  <Button
+                    key={acc.email}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="justify-start gap-2 bg-white"
+                    disabled={loading}
+                    onClick={() => {
+                      setQuickEmail(acc.email)
+                      handleSubmit(null, { email: acc.email, password: '123456' })
+                    }}
+                  >
+                    <Icon className="h-4 w-4 text-primary" />
+                    {busy ? 'Connexion...' : acc.role}
+                  </Button>
+                )
+              })}
+            </div>
             <p className="mb-2 font-semibold text-foreground">Comptes de démonstration</p>
             <p>Admin : admin@eduflow.com</p>
             <p>Enseignant : teacher@eduflow.com</p>

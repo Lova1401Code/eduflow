@@ -16,6 +16,8 @@ export function HomeworkList({
   classNames = {},
   subjectNames = {},
   emptyMessage = 'Aucun devoir pour le moment.',
+  renderStatus = null,
+  renderActions = null,
 }) {
   if (!items.length) {
     return <p className="text-sm text-muted-foreground">{emptyMessage}</p>
@@ -41,6 +43,7 @@ export function HomeworkList({
                     Signal
                   </Badge>
                 )}
+                {renderStatus && renderStatus(hw)}
               </div>
               <p className="text-sm text-muted-foreground">{hw.description}</p>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -55,14 +58,17 @@ export function HomeworkList({
               </div>
             </div>
 
-            {hw.hasFile && hw.fileDataUrl && (
-              <Button asChild variant="outline" size="sm" className="shrink-0 gap-1.5">
-                <a href={hw.fileDataUrl} download={hw.fileName || 'devoir'}>
-                  <Download className="h-3.5 w-3.5" />
-                  Télécharger
-                </a>
-              </Button>
-            )}
+            <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
+              {hw.hasFile && hw.fileDataUrl && (
+                <Button asChild variant="outline" size="sm" className="gap-1.5">
+                  <a href={hw.fileDataUrl} download={hw.fileName || 'devoir'}>
+                    <Download className="h-3.5 w-3.5" />
+                    Télécharger
+                  </a>
+                </Button>
+              )}
+              {renderActions && renderActions(hw)}
+            </div>
           </CardContent>
         </Card>
       ))}

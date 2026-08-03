@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Eye, Pencil, Trash2, CheckCircle2, XCircle, BarChart3 } from 'lucide-react'
+import { Eye, Pencil, Trash2, CheckCircle2, XCircle, BarChart3, Inbox } from 'lucide-react'
 import { toast } from 'sonner'
 import { absenceService } from '@/services/absenceService'
 import { studentService } from '@/services/studentService'
@@ -13,6 +13,7 @@ import { DetailsDialog } from '@/components/common/DetailsDialog'
 import { StatCard } from '@/components/common/StatCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -20,7 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import { useDebounce } from '@/hooks/useDebounce'
 import { usePagination } from '@/hooks/usePagination'
-import { ABSENCE_STATUS_LABELS } from '@/utils/constants'
+import { ABSENCE_STATUS_LABELS, JUSTIFICATION_STATUSES } from '@/utils/constants'
 import { formatShortDate } from '@/utils/format'
 
 const emptyForm = {
@@ -54,24 +55,30 @@ export default function AdminAbsencesPage() {
   const [deleting, setDeleting] = useState(false)
   const [detailTarget, setDetailTarget] = useState(null)
 
+  const [pendingJustifications, setPendingJustifications] = useState([])
+  const [reviewTarget, setReviewTarget] = useState(null)
+  const [reviewing, setReviewing] = useState(false)
+
   const [stats, setStats] = useState(null)
 
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
     setLoading(true)
-    const [a, s, c, sub, t] = await Promise.all([
+    const [a, s, c, sub, t, pending] = await Promise.all([
       absenceService.getAll(),
       studentService.getAll(),
       classService.getAll(),
       subjectService.getAll(),
       teacherService.getAll(),
+      absenceService.getPendingJustifications(),
     ])
     setAbsences(a)
     setStudents(s)
     setClasses(c)
     setSubjects(sub)
     setTeachers(t)
+    setPendingJustifications(pending)
     setLoading(false)
   }, [])
 
@@ -163,6 +170,24 @@ export default function AdminAbsencesPage() {
     }
   }
 
+  const handleReview = async (approved) => {
+    if (!reviewTarget) return
+    setReviewing(true)
+    try {
+      await absenceService.updateJustification(reviewTarget.id, {
+        justified: approved,
+        justification: reviewTarget.justification,
+      })
+      toast.success(approved ? 'Justification approuvée' : 'Justification refusée')
+      setReviewTarget(null)
+      await load()
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setReviewing(false)
+    }
+  }
+
   const statusVariant = {
     absent: 'danger',
     retard: 'warning',
@@ -208,6 +233,10 @@ export default function AdminAbsencesPage() {
           <Badge variant="success">
             <CheckCircle2 className="mr-1 h-3 w-3" /> Oui
           </Badge>
+        ) : row.justificationStatus === JUSTIFICATION_STATUSES.PENDING ? (
+          <Badge variant="warning">
+            <Inbox className="mr-1 h-3 w-3" /> En attente
+          </Badge>
         ) : (
           <Badge variant="outline">
             <XCircle className="mr-1 h-3 w-3" /> Non
@@ -248,8 +277,43 @@ export default function AdminAbsencesPage() {
           <StatCard title="Total absences" value={stats.total} icon={BarChart3} />
           <StatCard title="Absences" value={stats.byStatus.absent || 0} icon={XCircle} />
           <StatCard title="Retards" value={stats.byStatus.retard || 0} icon={BarChart3} />
-          <StatCard title="Non justifiées" value={stats.unjustified} icon={BarChart3} />
+          <StatCard title="Justifications à valider" value={pendingJustifications.length} icon={Inbox} />
         </div>
+      )}
+
+      {pendingJustifications.length > 0 && (
+        <Card className="mb-6 border-amber-200 bg-amber-50/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Inbox className="h-4 w-4 text-amber-600" />
+              Justifications en attente
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {pendingJustifications.map((a) => (
+              <div
+                key={a.id}
+                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-4 py-3 text-sm"
+              >
+                <div className="min-w-0">
+                  <p className="font-medium">{studentMap[a.studentId] || '—'}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {subjectMap[a.subjectId] || '—'} · {formatShortDate(a.date)}
+                    {a.startTime ? ` · ${a.startTime}–${a.endTime}` : ''}
+                  </p>
+                  <p className="mt-1 text-xs italic text-muted-foreground">
+                    {a.justification}
+                  </p>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <Button size="sm" onClick={() => setReviewTarget(a)}>
+                    Examiner
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
       )}
 
       <DataTable
@@ -371,6 +435,52 @@ export default function AdminAbsencesPage() {
               </Button>
             </DialogFooter>
           </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={Boolean(reviewTarget)} onOpenChange={(open) => !open && setReviewTarget(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Examiner la justification</DialogTitle>
+          </DialogHeader>
+          {reviewTarget && (
+            <div className="space-y-4">
+              <div className="rounded-xl bg-muted/50 p-4 text-sm">
+                <p className="font-semibold">
+                  {studentMap[reviewTarget.studentId]}
+                  <span className="font-normal text-muted-foreground">
+                    {' '}· {formatShortDate(reviewTarget.date)}
+                  </span>
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {subjectMap[reviewTarget.subjectId]} ·{' '}
+                  {ABSENCE_STATUS_LABELS[reviewTarget.status] || reviewTarget.status}
+                  {reviewTarget.startTime ? ` · ${reviewTarget.startTime}–${reviewTarget.endTime}` : ''}
+                </p>
+                <p className="mt-3 border-t border-border pt-3 italic">{reviewTarget.justification}</p>
+              </div>
+              <DialogFooter className="gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setReviewTarget(null)}
+                >
+                  Annuler
+                </Button>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  disabled={reviewing}
+                  onClick={() => handleReview(false)}
+                >
+                  <XCircle className="mr-1 h-4 w-4" /> Refuser
+                </Button>
+                <Button type="button" disabled={reviewing} onClick={() => handleReview(true)}>
+                  <CheckCircle2 className="mr-1 h-4 w-4" /> Approuver
+                </Button>
+              </DialogFooter>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 

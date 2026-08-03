@@ -3,10 +3,12 @@ import { useAuth } from '@/hooks/useAuth'
 import { portalService } from '@/services/portalService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
+import { JustifyAbsenceDialog } from '@/components/common/JustifyAbsenceDialog'
 import { ChildSelector } from '@/components/parent/ChildSelector'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { ABSENCE_STATUS_LABELS } from '@/utils/constants'
+import { Button } from '@/components/ui/button'
+import { ABSENCE_STATUS_LABELS, JUSTIFICATION_STATUSES } from '@/utils/constants'
 import { formatShortDate } from '@/utils/format'
 
 const STATUS_LABELS = ABSENCE_STATUS_LABELS
@@ -17,6 +19,7 @@ export default function ParentAbsencesPage() {
   const [children, setChildren] = useState([])
   const [selectedId, setSelectedId] = useState('')
   const [absences, setAbsences] = useState([])
+  const [justifyTarget, setJustifyTarget] = useState(null)
 
   useEffect(() => {
     async function loadChildren() {
@@ -35,15 +38,27 @@ export default function ParentAbsencesPage() {
       return
     }
     let cancelled = false
-    portalService.getChildAbsences(selectedId).then((list) => {
+    const load = () => portalService.getChildAbsences(selectedId).then((list) => {
       if (!cancelled) setAbsences(list)
     })
+    load()
     return () => {
       cancelled = true
     }
   }, [selectedId])
 
   if (loading) return <LoadingSpinner />
+
+  const justificationBadge = (a) => {
+    if (a.justified) return <Badge variant="success">Justifiée</Badge>
+    if (a.justificationStatus === JUSTIFICATION_STATUSES.PENDING) {
+      return <Badge variant="warning">En attente de validation</Badge>
+    }
+    if (a.justificationStatus === JUSTIFICATION_STATUSES.REFUSED) {
+      return <Badge variant="danger">Refusée</Badge>
+    }
+    return <Badge variant="outline">Non justifiée</Badge>
+  }
 
   return (
     <div>
@@ -71,9 +86,7 @@ export default function ParentAbsencesPage() {
                     <Badge variant={a.status === 'absent' ? 'danger' : 'warning'}>
                       {STATUS_LABELS[a.status] || a.status}
                     </Badge>
-                    <Badge variant={a.justified ? 'secondary' : 'outline'}>
-                      {a.justified ? 'Justifié' : 'Non justifié'}
-                    </Badge>
+                    {justificationBadge(a)}
                   </div>
                   {a.subjectName && (
                     <p className="text-sm font-medium">{a.subjectName}</p>
@@ -83,12 +96,29 @@ export default function ParentAbsencesPage() {
                     <p className="text-xs text-muted-foreground">{a.startTime} – {a.endTime}</p>
                   )}
                 </div>
-                <p className="text-sm text-muted-foreground">{formatShortDate(a.date)}</p>
+                <div className="flex items-center gap-2">
+                  <p className="text-sm text-muted-foreground">{formatShortDate(a.date)}</p>
+                  {!a.justified && a.justificationStatus !== JUSTIFICATION_STATUSES.PENDING && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setJustifyTarget(a)}
+                    >
+                      Justifier
+                    </Button>
+                  )}
+                </div>
               </CardContent>
             </Card>
           ))}
         </div>
       )}
+
+      <JustifyAbsenceDialog
+        absence={justifyTarget}
+        onOpenChange={setJustifyTarget}
+        onDone={() => portalService.getChildAbsences(selectedId).then(setAbsences)}
+      />
     </div>
   )
 }

@@ -60,6 +60,7 @@ import ParentGradesPage from '@/pages/parent/ParentGradesPage'
 import ParentBulletinsPage from '@/pages/parent/ParentBulletinsPage'
 import ParentHomeworkPage from '@/pages/parent/ParentHomeworkPage'
 import ParentAbsencesPage from '@/pages/parent/ParentAbsencesPage'
+import ParentPaymentsPage from '@/pages/parent/ParentPaymentsPage'
 
 import StudentDashboard from '@/pages/student/StudentDashboard'
 import StudentGradesPage from '@/pages/student/StudentGradesPage'
@@ -167,6 +168,7 @@ export default function AppRouter() {
         <Route path="bulletins" element={<ParentBulletinsPage />} />
         <Route path="devoirs" element={<ParentHomeworkPage />} />
         <Route path="messages" element={<MessagesPage />} />
+        <Route path="ecolage" element={<ParentPaymentsPage />} />
         <Route path="absences" element={<ParentAbsencesPage />} />
         <Route path="discipline" element={<DisciplinePage />} />
         <Route path="profil" element={<ProfilePage />} />

@@ -1,7 +1,7 @@
 import absencesSeed from '@/mock/absences.json'
 import { createCrudService, STORAGE_KEYS, saveToStorage } from '@/services/api'
 import { notificationService } from '@/services/notificationService'
-import { ABSENCE_STATUS_LABELS } from '@/utils/constants'
+import { ABSENCE_STATUS_LABELS, JUSTIFICATION_STATUSES } from '@/utils/constants'
 
 const base = createCrudService(STORAGE_KEYS.ABSENCES, absencesSeed)
 
@@ -80,7 +80,46 @@ export const absenceService = {
   },
 
   async updateJustification(id, { justified, justification }) {
-    return base.update(id, { justified, justification })
+    const updated = await base.update(id, {
+      justified: Boolean(justified),
+      justification: justification || null,
+      justificationStatus: justified ? JUSTIFICATION_STATUSES.APPROVED : JUSTIFICATION_STATUSES.REFUSED,
+    })
+    const studentId = updated.studentId
+    notificationService.add({
+      title: justified ? 'Absence justifiée' : 'Justification refusée',
+      message: justification || (justified ? 'Votre justification a été acceptée.' : 'Votre justification a été refusée.'),
+      role: 'parent',
+      studentIds: studentId ? [studentId] : undefined,
+      link: '/parent/absences',
+      type: 'absence',
+    })
+    return updated
+  },
+
+  async submitJustification(id, { justification }) {
+    const text = String(justification || '').trim()
+    if (!text) throw new Error('Motif de justification requis')
+    const updated = await base.update(id, {
+      justification: text,
+      justified: false,
+      justificationStatus: JUSTIFICATION_STATUSES.PENDING,
+    })
+    notificationService.add({
+      title: 'Justification à valider',
+      message: `Nouvelle justification d'absence`,
+      role: 'admin',
+      link: '/admin/absences',
+      type: 'absence',
+    })
+    return updated
+  },
+
+  async getPendingJustifications() {
+    const absences = await base.getAll()
+    return absences
+      .filter((a) => a.justificationStatus === JUSTIFICATION_STATUSES.PENDING)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
   },
 
   async getStats(filters = {}) {

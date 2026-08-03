@@ -373,5 +373,37 @@
     "justification": "Certificat médical",
     "note": "",
     "createdAt": "2026-06-18T10:20:00.000Z"
+  },
+  {
+    "id": "abs-026",
+    "studentId": "stu-001",
+    "classId": "cls-001",
+    "subjectId": "subj-001",
+    "teacherId": "tch-001",
+    "date": "2026-06-22",
+    "startTime": "08:00",
+    "endTime": "09:00",
+    "status": "absent",
+    "justified": false,
+    "justification": "Certificat médical déposé chez la surveillante générale",
+    "justificationStatus": "pending",
+    "note": "",
+    "createdAt": "2026-06-22T08:05:00.000Z"
+  },
+  {
+    "id": "abs-027",
+    "studentId": "stu-002",
+    "classId": "cls-002",
+    "subjectId": "subj-003",
+    "teacherId": "tch-002",
+    "date": "2026-06-25",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "status": "retard",
+    "justified": false,
+    "justification": "Embouteillage sur la RN2, bus retardé",
+    "justificationStatus": "pending",
+    "note": "15 min de retard",
+    "createdAt": "2026-06-25T09:15:00.000Z"
   }
 ]

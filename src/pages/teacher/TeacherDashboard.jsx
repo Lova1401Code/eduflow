@@ -4,6 +4,8 @@ import { useAuth } from '@/hooks/useAuth'
 import { classService } from '@/services/classService'
 import { studentService } from '@/services/studentService'
 import { gradeService } from '@/services/gradeService'
+import { academicConfigService } from '@/services/academicConfigService'
+import { getActivePeriod, isInPeriod } from '@/utils/academic'
 import { PageHeader } from '@/components/common/PageHeader'
 import { StatCard } from '@/components/common/StatCard'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
@@ -13,7 +15,7 @@ import { formatShortDate } from '@/utils/format'
 export default function TeacherDashboard() {
   const { user } = useAuth()
   const [loading, setLoading] = useState(true)
-  const [stats, setStats] = useState({ classes: 0, students: 0, gradesThisMonth: 0 })
+  const [stats, setStats] = useState({ classes: 0, students: 0, gradesThisPeriod: 0, periodLabel: '' })
   const [recentGrades, setRecentGrades] = useState([])
 
   useEffect(() => {
@@ -26,17 +28,18 @@ export default function TeacherDashboard() {
       const classes = await classService.getByTeacherId(teacherId)
       const classIds = classes.map((c) => c.id)
       const students = await studentService.getByClassIds(classIds)
-      const grades = await gradeService.getByTeacherId(teacherId)
-      const now = new Date()
-      const gradesThisMonth = grades.filter((g) => {
-        const d = new Date(g.date)
-        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()
-      }).length
+      const [grades, config] = await Promise.all([
+        gradeService.getByTeacherId(teacherId),
+        academicConfigService.getConfig(),
+      ])
+      const period = getActivePeriod(config.periods || [])
+      const gradesThisPeriod = grades.filter((g) => isInPeriod(g.date, period)).length
 
       setStats({
         classes: classes.length,
         students: students.length,
-        gradesThisMonth,
+        gradesThisPeriod,
+        periodLabel: period?.label || '',
       })
       setRecentGrades(
         [...grades]
@@ -60,7 +63,11 @@ export default function TeacherDashboard() {
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <StatCard title="Mes classes" value={stats.classes} icon={School} />
         <StatCard title="Mes élèves" value={stats.students} icon={Users} />
-        <StatCard title="Notes ce mois" value={stats.gradesThisMonth} icon={ClipboardList} />
+        <StatCard
+          title={`Notes — ${stats.periodLabel || 'période'}`}
+          value={stats.gradesThisPeriod}
+          icon={ClipboardList}
+        />
       </div>
 
       <Card>

@@ -52,6 +52,20 @@ export const ABSENCE_STATUS_LABELS = {
   [ABSENCE_STATUSES.ABSENT_JOURNEE]: 'Absence journée',
 }
 
+export const JUSTIFICATION_STATUSES = {
+  NONE: 'none',
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REFUSED: 'refused',
+}
+
+export const JUSTIFICATION_STATUS_LABELS = {
+  [JUSTIFICATION_STATUSES.NONE]: 'Non justifiée',
+  [JUSTIFICATION_STATUSES.PENDING]: 'Justification en attente',
+  [JUSTIFICATION_STATUSES.APPROVED]: 'Justifiée',
+  [JUSTIFICATION_STATUSES.REFUSED]: 'Justification refusée',
+}
+
 export const ADMISSION_STATUSES = {
   PENDING: 'en attente',
   ADMITTED: 'admis',
