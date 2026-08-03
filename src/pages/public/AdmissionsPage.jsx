@@ -5,13 +5,33 @@ import { publicService } from '@/services/publicService'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { formatDate } from '@/utils/format'
 import { CtaEnroll } from '@/components/public/CtaEnroll'
+import { EXAMS } from '@/utils/constants'
+
+const emptyForm = {
+  firstName: '',
+  lastName: '',
+  gender: 'M',
+  birthDate: '',
+  phone: '',
+  email: '',
+  parentName: '',
+  levelRequested: '',
+  exam: EXAMS[0],
+  year: new Date().getFullYear().toString(),
+}
 
 export default function AdmissionsPage() {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [form, setForm] = useState(emptyForm)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
     publicService.getAdmissions().then((d) => {
@@ -24,6 +44,21 @@ export default function AdmissionsPage() {
 
   const handleDownload = () => {
     toast.info('Téléchargement simulé — fiche d\'inscription')
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setSubmitting(true)
+    try {
+      await publicService.submitAdmission(form)
+      toast.success('Demande d\'inscription enregistrée')
+      setSubmitted(true)
+      setForm(emptyForm)
+    } catch {
+      toast.error('Une erreur est survenue')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -106,6 +141,79 @@ export default function AdmissionsPage() {
           </Card>
         </div>
         <p className="mt-8 text-sm text-muted-foreground">{data.contactNote}</p>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 lg:px-8">
+        <Card>
+          <CardHeader>
+            <CardTitle>Demande d&apos;inscription en ligne</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {submitted ? (
+              <div className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-700">
+                Votre demande d&apos;inscription a bien été enregistrée. Elle est en attente de validation par
+                la direction pédagogique — vous serez contacté pour la suite du dossier.
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label>Prénom *</Label>
+                  <Input required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Nom *</Label>
+                  <Input required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Genre</Label>
+                  <Select value={form.gender} onValueChange={(v) => setForm({ ...form, gender: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="M">Garçon</SelectItem>
+                      <SelectItem value="F">Fille</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Date de naissance *</Label>
+                  <Input type="date" required value={form.birthDate} onChange={(e) => setForm({ ...form, birthDate: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Téléphone</Label>
+                  <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Email *</Label>
+                  <Input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                </div>
+                <div className="space-y-2 sm:col-span-2">
+                  <Label>Responsable légal</Label>
+                  <Input value={form.parentName} onChange={(e) => setForm({ ...form, parentName: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Niveau demandé</Label>
+                  <Input placeholder="Ex. CM2, 6ème, 3ème, Terminale..." value={form.levelRequested} onChange={(e) => setForm({ ...form, levelRequested: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Examen visé</Label>
+                  <Select value={form.exam} onValueChange={(v) => setForm({ ...form, exam: v })}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {EXAMS.map((e) => (
+                        <SelectItem key={e} value={e}>{e}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="sm:col-span-2">
+                  <Button type="submit" disabled={submitting}>
+                    {submitting ? 'Envoi...' : 'Envoyer la demande'}
+                  </Button>
+                </div>
+              </form>
+            )}
+          </CardContent>
+        </Card>
       </section>
 
       <CtaEnroll title="Prêt à rejoindre EduFlow ?" subtitle="Contactez le secrétariat pour déposer votre dossier." />

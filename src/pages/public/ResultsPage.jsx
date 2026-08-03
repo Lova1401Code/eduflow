@@ -29,44 +29,70 @@ export default function ResultsPage() {
       <section className="mx-auto max-w-7xl space-y-12 px-4 py-16 sm:px-6 lg:px-8">
         <div>
           <h2 className="mb-6 text-2xl font-bold">Résultats d&apos;examens</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {data.examResults.map((r) => (
-              <Card key={`${r.year}-${r.exam}`} className="border-0 shadow-sm">
-                <CardContent className="p-6">
-                  <Badge variant="secondary">{r.year}</Badge>
-                  <p className="mt-3 font-semibold">{r.exam}</p>
-                  <p className="mt-2 text-3xl font-bold text-primary">{r.rate}</p>
-                  <p className="text-sm text-muted-foreground">{r.mentions}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          {data.examResults.length === 0 ? (
+            <p className="text-muted-foreground">Les résultats d'examens seront publiés prochainement.</p>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {data.examResults.map((r) => (
+                <Card key={`${r.year}-${r.exam}`} className="border-0 shadow-sm">
+                  <CardContent className="p-6">
+                    <Badge variant="secondary">{r.year}</Badge>
+                    <p className="mt-3 font-semibold">{r.exam}</p>
+                    <p className="mt-2 text-3xl font-bold text-primary">{r.rate}</p>
+                    <p className="text-sm text-muted-foreground">{r.mentions}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
-          <h2 className="mb-6 text-2xl font-bold">Quelques admis</h2>
-          <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
-            <table className="w-full text-sm">
-              <thead className="bg-slate-50">
-                <tr>
-                  <th className="px-4 py-3 text-left font-semibold">Élève</th>
-                  <th className="px-4 py-3 text-left font-semibold">Série</th>
-                  <th className="px-4 py-3 text-left font-semibold">Destination</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.admitted.map((a) => (
-                  <tr key={a.name} className="border-t border-border">
-                    <td className="px-4 py-3">{a.name}</td>
-                    <td className="px-4 py-3">
-                      <Badge variant="outline">{a.serie}</Badge>
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground">{a.destination}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <h2 className="mb-6 text-2xl font-bold">Listes des admis</h2>
+          {Object.keys(data.admittedByExam || {}).length === 0 ? (
+            <p className="text-muted-foreground">Les listes d'admission seront publiées prochainement.</p>
+          ) : (
+            <div className="space-y-8">
+              {Object.entries(data.admittedByExam).map(([exam, byYear]) => (
+                <div key={exam}>
+                  <h3 className="mb-4 text-lg font-bold">{exam}</h3>
+                  <div className="space-y-4">
+                    {Object.entries(byYear).map(([year, list]) => (
+                      <div key={year}>
+                        <p className="mb-2 text-sm font-semibold text-muted-foreground">Session {year}</p>
+                        {list.length === 0 ? (
+                          <p className="text-sm text-muted-foreground">Aucun admis publié pour cette session.</p>
+                        ) : (
+                          <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                            <table className="w-full text-sm">
+                              <thead className="bg-slate-50">
+                                <tr>
+                                  <th className="px-4 py-3 text-left font-semibold">Candidat</th>
+                                  <th className="px-4 py-3 text-left font-semibold">Niveau</th>
+                                  <th className="px-4 py-3 text-left font-semibold">Contact</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {list.map((a) => (
+                                  <tr key={a.id} className="border-t border-border">
+                                    <td className="px-4 py-3 font-medium">{a.firstName} {a.lastName}</td>
+                                    <td className="px-4 py-3">
+                                      <Badge variant="outline">{a.levelRequested || '—'}</Badge>
+                                    </td>
+                                    <td className="px-4 py-3 text-muted-foreground">{a.phone || a.email}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
