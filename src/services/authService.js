@@ -25,6 +25,7 @@ export const authService = {
       teacherId: user.teacherId || null,
       studentId: user.studentId || null,
       studentIds: user.studentIds || [],
+      mustChangePassword: Boolean(user.mustChangePassword),
       token: `mock-token-${user.id}`,
     }
     localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session))
@@ -84,7 +85,11 @@ export const authService = {
       throw new Error('Mot de passe actuel incorrect')
     }
     users[index].password = newPassword
+    users[index].mustChangePassword = false
     saveToStorage(STORAGE_KEYS.USERS, users)
+
+    session.mustChangePassword = false
+    localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session))
     return { success: true }
   },
 }

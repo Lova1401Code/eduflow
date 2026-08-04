@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Eye, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Eye, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { studentService } from '@/services/studentService'
 import { classService } from '@/services/classService'
@@ -162,6 +162,16 @@ export default function StudentsPage() {
     }
   }
 
+  const handleRegenerate = async (studentId) => {
+    try {
+      await studentService.regenerateLinkCode(studentId)
+      toast.success('Code de liaison régénéré')
+      await load()
+    } catch (err) {
+      toast.error(err.message)
+    }
+  }
+
   const statusVariant = { actif: 'success', inactif: 'warning', diplômé: 'secondary' }
 
   const columns = [
@@ -179,6 +189,25 @@ export default function StudentsPage() {
     { key: 'lastName', header: 'Nom' },
     { key: 'firstName', header: 'Prénom' },
     { key: 'class', header: 'Classe', render: (row) => classMap[row.classId] || '—' },
+    {
+      key: 'linkCode',
+      header: 'Code de liaison',
+      render: (row) => (
+        <div className="flex items-center gap-1">
+          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
+            {row.linkCode || '—'}
+          </code>
+          <Button
+            size="icon"
+            variant="ghost"
+            title="Régénérer le code"
+            onClick={() => handleRegenerate(row.id)}
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+          </Button>
+        </div>
+      ),
+    },
     { key: 'phone', header: 'Téléphone' },
     { key: 'email', header: 'Email', cellClassName: 'max-w-[180px] truncate' },
     {
@@ -361,6 +390,7 @@ export default function StudentsPage() {
           { label: 'Matricule', value: detailTarget?.matricule },
           { label: 'Genre', value: detailTarget?.gender === 'M' ? 'Garçon' : 'Fille' },
           { label: 'Classe', value: classMap[detailTarget?.classId] },
+          { label: 'Code de liaison', value: detailTarget?.linkCode },
           { label: 'Téléphone', value: detailTarget?.phone },
           { label: 'Email', value: detailTarget?.email },
           { label: 'Statut', value: STUDENT_STATUS_LABELS[detailTarget?.status] || detailTarget?.status },

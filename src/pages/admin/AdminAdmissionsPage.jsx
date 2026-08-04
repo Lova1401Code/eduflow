@@ -24,6 +24,7 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { usePagination } from '@/hooks/usePagination'
 import { ADMISSION_STATUSES, ADMISSION_STATUS_LABELS, EXAMS } from '@/utils/constants'
 import { getInitials } from '@/utils/format'
+import { generateTemporaryPassword } from '@/utils/academic'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 const YEARS = ['2024', '2025', '2026']
@@ -80,6 +81,7 @@ export default function AdminAdmissionsPage() {
   const [convertClassId, setConvertClassId] = useState('')
   const [convertCreateLogin, setConvertCreateLogin] = useState(true)
   const [converting, setConverting] = useState(false)
+  const [convertedResult, setConvertedResult] = useState(null)
 
   const debouncedSearch = useDebounce(search)
 
@@ -213,6 +215,7 @@ export default function AdminAdmissionsPage() {
       })
       if (convertCreateLogin) {
         try {
+          const tempPassword = generateTemporaryPassword()
           await userService.createAccount({
             firstName: convertTarget.firstName,
             lastName: convertTarget.lastName,
@@ -221,7 +224,10 @@ export default function AdminAdmissionsPage() {
             phone: convertTarget.phone || '',
             avatar: student.photo,
             studentId: student.id,
+            password: tempPassword,
+            mustChangePassword: true,
           })
+          setConvertedResult({ name: `${student.firstName} ${student.lastName}`, password: tempPassword })
         } catch (err) {
           toast.error(`Élève créé mais compte non créé : ${err.message}`)
         }
@@ -709,6 +715,29 @@ export default function AdminAdmissionsPage() {
           { label: 'Notes', value: detailTarget?.notes, full: true },
         ]}
       />
+
+      <Dialog open={Boolean(convertedResult)} onOpenChange={(open) => !open && setConvertedResult(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Compte élève créé</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              {convertedResult?.name} peut maintenant se connecter avec les identifiants ci-dessous. Le
+              mot de passe devra être changé à la première connexion.
+            </p>
+            <div className="rounded-xl border border-border p-4 text-sm">
+              <p className="text-muted-foreground">Email</p>
+              <p className="font-semibold">{convertTarget?.email}</p>
+              <p className="mt-2 text-muted-foreground">Mot de passe temporaire</p>
+              <p className="font-mono text-lg font-bold text-primary">{convertedResult?.password}</p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button type="button" onClick={() => setConvertedResult(null)}>Compris</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

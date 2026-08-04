@@ -24,6 +24,7 @@ export const userService = {
     teacherId = null,
     studentId = null,
     studentIds = [],
+    mustChangePassword = false,
   }) {
     await simulateDelay()
     if (!firstName || !lastName || !email || !role) {
@@ -49,6 +50,7 @@ export const userService = {
       teacherId,
       studentId,
       studentIds,
+      mustChangePassword,
     }
     users.push(user)
     saveToStorage(STORAGE_KEYS.USERS, users)

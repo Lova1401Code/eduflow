@@ -136,6 +136,10 @@ export default function LoginPage() {
             <Link to="/" className="text-primary hover:underline">
               Retour au site
             </Link>
+            <span className="mx-2 text-border">·</span>
+            <Link to="/espace/parent/inscription" className="text-primary hover:underline">
+              Créer un compte parent
+            </Link>
           </p>
         </CardContent>
       </Card>

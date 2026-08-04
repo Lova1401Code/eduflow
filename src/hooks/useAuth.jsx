@@ -37,7 +37,9 @@ export function AuthProvider({ children }) {
   const changePassword = useCallback(async (currentPassword, newPassword) => {
     setLoading(true)
     try {
-      return await authService.changePassword(currentPassword, newPassword)
+      const result = await authService.changePassword(currentPassword, newPassword)
+      setUser(authService.getSession())
+      return result
     } finally {
       setLoading(false)
     }

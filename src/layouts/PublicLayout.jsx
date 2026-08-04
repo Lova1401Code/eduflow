@@ -65,6 +65,10 @@ function EspaceNumeriqueMenu({ onNavigate }) {
         <DropdownMenuItem asChild>
           <Link to="/login" onClick={onNavigate}>Portail Élève</Link>
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link to="/espace/parent/inscription" onClick={onNavigate}>Inscription Portail Parent</Link>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

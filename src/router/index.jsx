@@ -21,11 +21,13 @@ import NewsDetailPage from '@/pages/public/NewsDetailPage'
 import GalleryPage from '@/pages/public/GalleryPage'
 import ContactPage from '@/pages/public/ContactPage'
 import ResultsPage from '@/pages/public/ResultsPage'
+import ParentRegisterPage from '@/pages/public/ParentRegisterPage'
 import CalendarPage from '@/pages/public/CalendarPage'
 import StaffPage from '@/pages/public/StaffPage'
 import FaqPage from '@/pages/public/FaqPage'
 import DownloadsPage from '@/pages/public/DownloadsPage'
 import LoginPage from '@/pages/auth/LoginPage'
+import ChangePasswordPage from '@/pages/auth/ChangePasswordPage'
 
 import AdminDashboard from '@/pages/admin/AdminDashboard'
 import StudentsPage from '@/pages/admin/StudentsPage'
@@ -81,6 +83,7 @@ export default function AppRouter() {
         <Route path="enseignements/:slug" element={<LevelDetailPage />} />
         <Route path="vie-scolaire" element={<SchoolLifePage />} />
         <Route path="inscriptions" element={<AdmissionsPage />} />
+        <Route path="espace/parent/inscription" element={<ParentRegisterPage />} />
         <Route path="actualites" element={<NewsPage />} />
         <Route path="actualites/:slug" element={<NewsDetailPage />} />
         <Route path="galerie" element={<GalleryPage />} />
@@ -97,6 +100,14 @@ export default function AppRouter() {
 
       <Route element={<AuthLayout />}>
         <Route path="login" element={<LoginPage />} />
+        <Route
+          path="changer-mot-de-passe"
+          element={
+            <ProtectedRoute>
+              <ChangePasswordPage />
+            </ProtectedRoute>
+          }
+        />
       </Route>
 
       <Route
