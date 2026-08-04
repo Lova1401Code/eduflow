@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   FileCheck2,
   CalendarClock,
+  Mail,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { notificationService } from '@/services/notificationService'
@@ -54,6 +55,7 @@ const adminLinks = [
   { to: '/admin/ecolage', label: 'Écolage', icon: Wallet },
   { to: '/admin/publications', label: 'Publications', icon: Newspaper },
   { to: '/admin/admissions', label: 'Admissions', icon: FileCheck2 },
+  { to: '/admin/communications', label: 'Communications', icon: Mail },
   { to: '/admin/parametres', label: 'Paramètres', icon: Settings },
   { to: '/admin/profil', label: 'Profil', icon: User },
 ]

@@ -1,6 +1,7 @@
 import notificationsSeed from '@/mock/notifications.json'
 import { generateId, getFromStorage, saveToStorage } from '@/services/api'
 import { STORAGE_KEYS } from '@/utils/storage'
+import { deliveryService } from '@/services/deliveryService'
 
 const MAX_NOTIFICATIONS = 50
 
@@ -27,7 +28,7 @@ export const notificationService = {
     return items.filter((n) => !n.read).length
   },
 
-  async add({ title, message, role = 'all', link = '', type = 'info', studentIds }) {
+  async add({ title, message, role = 'all', link = '', type = 'info', studentIds, channels }) {
     const items = getFromStorage(STORAGE_KEYS.NOTIFICATIONS, notificationsSeed)
     items.unshift({
       id: generateId(),
@@ -41,6 +42,21 @@ export const notificationService = {
       createdAt: new Date().toISOString(),
     })
     saveToStorage(STORAGE_KEYS.NOTIFICATIONS, items.slice(0, MAX_NOTIFICATIONS))
+
+    const active = channels || ['inapp', 'email', 'sms']
+    if (role !== 'all' && (active.includes('email') || active.includes('sms'))) {
+      try {
+        await deliveryService.dispatchForNotification({
+          role,
+          studentIds,
+          title,
+          message,
+          channels: active,
+        })
+      } catch {
+        // ignore simulated delivery errors
+      }
+    }
   },
 
   async markAsRead(id) {

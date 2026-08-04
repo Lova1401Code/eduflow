@@ -64,6 +64,7 @@ export const absenceService = {
       role: 'admin',
       link: '/admin/absences',
       type: 'absence',
+      channels: ['inapp'],
     })
     if (studentIds.length) {
       const label = newRecords[0] ? ABSENCE_STATUS_LABELS[newRecords[0].status] || 'absence' : 'absence'

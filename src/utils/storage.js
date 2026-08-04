@@ -21,4 +21,5 @@ export const STORAGE_KEYS = {
   ADMISSION_REQUESTS: 'eduflow_admission_requests',
   EXAM_RESULTS: 'eduflow_exam_results',
   NOTIFICATIONS: 'eduflow_notifications',
+  OUTBOX: 'eduflow_outbox',
 }
