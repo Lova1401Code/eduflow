@@ -30,6 +30,12 @@ const METHOD_LABELS = {
   chèque: 'Chèque',
 }
 
+const TYPE_LABELS = {
+  ecolage: 'Écolage',
+  inscription: 'Inscription',
+  dossier: 'Dossier',
+}
+
 const emptyForm = {
   studentId: '',
   classId: '',
@@ -62,7 +68,9 @@ export default function PaymentsPage() {
   const [receiptTarget, setReceiptTarget] = useState(null)
   const [stats, setStats] = useState(null)
   const [schoolName, setSchoolName] = useState('')
+  const [tuition, setTuition] = useState({})
   const [balance, setBalance] = useState(null)
+  const [generating, setGenerating] = useState(false)
 
   const debouncedSearch = useDebounce(search)
 
@@ -78,6 +86,7 @@ export default function PaymentsPage() {
     setStudents(s)
     setClasses(c)
     setPeriods(config.periods || [])
+    setTuition(config.tuition || {})
     setSchoolName(config.schoolName || '')
     setLoading(false)
   }, [])
@@ -156,10 +165,12 @@ export default function PaymentsPage() {
 
   const handlePeriodChange = (periodId) => {
     const period = periods.find((p) => p.id === periodId)
+    const expected = tuition[periodId]
     setForm((f) => ({
       ...f,
       periodId,
       periodLabel: period?.label || '',
+      amount: f.amount === '' ? (expected != null ? String(expected) : '') : f.amount,
     }))
   }
 
@@ -202,6 +213,27 @@ export default function PaymentsPage() {
     }
   }
 
+  const handleGenerate = async () => {
+    if (!detailTarget) return
+    setGenerating(true)
+    try {
+      const created = await paymentService.createExpectedPayments({
+        studentId: detailTarget.studentId,
+        classId: detailTarget.classId,
+      })
+      toast.success(
+        created.length
+          ? `${created.length} échéance(s) attendue(s) créée(s)`
+          : 'Aucune nouvelle échéance à créer'
+      )
+      await load()
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setGenerating(false)
+    }
+  }
+
   const formatAmount = (value) =>
     new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(value) + ' Ar'
 
@@ -218,6 +250,11 @@ export default function PaymentsPage() {
     },
     { key: 'class', header: 'Classe', render: (row) => classMap[row.classId] || '—' },
     { key: 'periodLabel', header: 'Période' },
+    {
+      key: 'type',
+      header: 'Nature',
+      render: (row) => <Badge variant="outline">{TYPE_LABELS[row.type || 'ecolage']}</Badge>,
+    },
     {
       key: 'amount',
       header: 'Montant',
@@ -339,6 +376,11 @@ export default function PaymentsPage() {
             <div className="space-y-2">
               <Label>Montant (Ar)</Label>
               <Input type="number" min="0" required value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
+              {form.periodId && tuition[form.periodId] && (
+                <p className="text-xs text-muted-foreground">
+                  Échéance attendue : {formatAmount(tuition[form.periodId])}
+                </p>
+              )}
             </div>
             <div className="space-y-2">
               <Label>Méthode de paiement</Label>
@@ -394,6 +436,10 @@ export default function PaymentsPage() {
           { label: 'Élève', value: detailTarget ? studentMap[detailTarget.studentId] : '' },
           { label: 'Classe', value: detailTarget ? classMap[detailTarget.classId] : '' },
           { label: 'Période', value: detailTarget?.periodLabel },
+          {
+            label: 'Nature',
+            value: detailTarget ? TYPE_LABELS[detailTarget.type || 'ecolage'] : '',
+          },
           { label: 'Montant', value: detailTarget ? formatAmount(detailTarget.amount) : '' },
           { label: 'Méthode', value: detailTarget ? METHOD_LABELS[detailTarget.method] || detailTarget.method : '' },
           {
@@ -404,23 +450,37 @@ export default function PaymentsPage() {
           { label: 'Note', value: detailTarget?.note, full: true },
         ]}
         footer={
-          balance && detailTarget ? (
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
-              <p className="mb-1 font-semibold">Solde — {studentMap[detailTarget.studentId]}</p>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Dû (périodes écoulées)</span>
-                <span>{formatAmount(balance.expected)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Encaissé</span>
-                <span className="text-emerald-600">{formatAmount(balance.paid)}</span>
-              </div>
-              <div className="mt-1 flex justify-between border-t border-slate-200 pt-1 font-semibold">
-                <span>{balance.balance > 0 ? 'Reste dû' : 'Solde'}</span>
-                <span className={balance.balance > 0 ? 'text-destructive' : 'text-emerald-600'}>
-                  {formatAmount(balance.balance)}
-                </span>
-              </div>
+          detailTarget ? (
+            <div className="space-y-3">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleGenerate}
+                disabled={generating}
+              >
+                <Plus className="mr-1 h-4 w-4" />
+                {generating ? 'Génération...' : 'Générer les échéances attendues'}
+              </Button>
+              {balance && detailTarget && (
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
+                  <p className="mb-1 font-semibold">Solde — {studentMap[detailTarget.studentId]}</p>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Dû (frais + périodes écoulées)</span>
+                    <span>{formatAmount(balance.expected)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Encaissé</span>
+                    <span className="text-emerald-600">{formatAmount(balance.paid)}</span>
+                  </div>
+                  <div className="mt-1 flex justify-between border-t border-slate-200 pt-1 font-semibold">
+                    <span>{balance.balance > 0 ? 'Reste dû' : 'Solde'}</span>
+                    <span className={balance.balance > 0 ? 'text-destructive' : 'text-emerald-600'}>
+                      {formatAmount(balance.balance)}
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           ) : null
         }

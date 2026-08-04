@@ -6,6 +6,7 @@ import { examResultService } from '@/services/examResultService'
 import { studentService } from '@/services/studentService'
 import { classService } from '@/services/classService'
 import { userService } from '@/services/userService'
+import { paymentService } from '@/services/paymentService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
@@ -212,6 +213,10 @@ export default function AdminAdmissionsPage() {
         address: '',
         matricule,
         enrolledAt: new Date().toISOString().slice(0, 10),
+      })
+      await paymentService.createExpectedPayments({
+        studentId: student.id,
+        classId: convertClassId,
       })
       if (convertCreateLogin) {
         try {

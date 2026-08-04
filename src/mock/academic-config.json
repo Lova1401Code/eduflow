@@ -6,6 +6,10 @@
     "S1": 450000,
     "S2": 450000
   },
+  "fees": {
+    "dossier": 50000,
+    "inscription": 200000
+  },
   "mentions": [
     { "min": 16, "label": "Très Bien" },
     { "min": 14, "label": "Bien" },

@@ -12,6 +12,8 @@ export const academicConfigService = {
     await simulateDelay(400)
     const sanitized = {
       ...config,
+      tuition: (config.tuition && Object.keys(config.tuition).length ? config.tuition : undefined),
+      fees: (config.fees && Object.keys(config.fees).length ? config.fees : undefined),
       periods: (config.periods || []).map((p, i) => ({
         id: p.id || `P${i + 1}`,
         label: p.label,
