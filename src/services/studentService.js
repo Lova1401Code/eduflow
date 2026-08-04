@@ -1,6 +1,7 @@
 import studentsSeed from '@/mock/students.json'
 import { createCrudService, STORAGE_KEYS, getFromStorage, saveToStorage } from '@/services/api'
 import { notificationService } from '@/services/notificationService'
+import { userService } from '@/services/userService'
 import { generateLinkCode } from '@/utils/academic'
 
 const base = createCrudService(STORAGE_KEYS.STUDENTS, studentsSeed)
@@ -16,6 +17,7 @@ export const studentService = {
       role: 'admin',
       link: '/admin/eleves',
       type: 'student',
+      channels: ['inapp'],
     })
     return created
   },
@@ -62,5 +64,34 @@ export const studentService = {
     students[index] = { ...students[index], linkCode: generateLinkCode() }
     saveToStorage(STORAGE_KEYS.STUDENTS, students)
     return students[index]
+  },
+
+  async registerStudent({ email, password, linkCode }) {
+    const normalizedEmail = String(email || '').trim().toLowerCase()
+    if (!normalizedEmail) throw new Error('Email requis')
+    if (String(password || '').length < 6) {
+      throw new Error('Le mot de passe doit contenir au moins 6 caractères')
+    }
+
+    const student = await this.getByLinkCode(linkCode)
+    if (!student) throw new Error('Code de liaison invalide')
+    if (String(student.email || '').trim().toLowerCase() !== normalizedEmail) {
+      throw new Error("L'email ne correspond pas au dossier de l'élève")
+    }
+
+    const existing = await userService.findByEmail(normalizedEmail)
+    if (existing) throw new Error('Un compte existe déjà avec cet email')
+
+    return userService.createAccount({
+      firstName: student.firstName,
+      lastName: student.lastName,
+      email: normalizedEmail,
+      password,
+      role: 'student',
+      phone: student.phone || '',
+      avatar: student.photo,
+      studentId: student.id,
+      mustChangePassword: false,
+    })
   },
 }

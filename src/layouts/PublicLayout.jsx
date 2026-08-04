@@ -69,6 +69,9 @@ function EspaceNumeriqueMenu({ onNavigate }) {
         <DropdownMenuItem asChild>
           <Link to="/espace/parent/inscription" onClick={onNavigate}>Inscription Portail Parent</Link>
         </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link to="/espace/eleve/inscription" onClick={onNavigate}>Activation Compte Élève</Link>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

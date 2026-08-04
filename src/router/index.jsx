@@ -22,6 +22,7 @@ import GalleryPage from '@/pages/public/GalleryPage'
 import ContactPage from '@/pages/public/ContactPage'
 import ResultsPage from '@/pages/public/ResultsPage'
 import ParentRegisterPage from '@/pages/public/ParentRegisterPage'
+import StudentRegisterPage from '@/pages/public/StudentRegisterPage'
 import CalendarPage from '@/pages/public/CalendarPage'
 import StaffPage from '@/pages/public/StaffPage'
 import FaqPage from '@/pages/public/FaqPage'
@@ -40,6 +41,7 @@ import ParentsPage from '@/pages/admin/ParentsPage'
 import AssignmentsPage from '@/pages/admin/AssignmentsPage'
 import PaymentsPage from '@/pages/admin/PaymentsPage'
 import AdminNewsPage from '@/pages/admin/AdminNewsPage'
+import CommunicationsPage from '@/pages/admin/CommunicationsPage'
 import AdminDisciplinePage from '@/pages/admin/AdminDisciplinePage'
 import AdminAdmissionsPage from '@/pages/admin/AdminAdmissionsPage'
 import AdminTimetablePage from '@/pages/admin/AdminTimetablePage'
@@ -84,6 +86,7 @@ export default function AppRouter() {
         <Route path="vie-scolaire" element={<SchoolLifePage />} />
         <Route path="inscriptions" element={<AdmissionsPage />} />
         <Route path="espace/parent/inscription" element={<ParentRegisterPage />} />
+        <Route path="espace/eleve/inscription" element={<StudentRegisterPage />} />
         <Route path="actualites" element={<NewsPage />} />
         <Route path="actualites/:slug" element={<NewsDetailPage />} />
         <Route path="galerie" element={<GalleryPage />} />
@@ -133,6 +136,7 @@ export default function AppRouter() {
         <Route path="ecolage" element={<PaymentsPage />} />
         <Route path="publications" element={<AdminNewsPage />} />
         <Route path="admissions" element={<AdminAdmissionsPage />} />
+        <Route path="communications" element={<CommunicationsPage />} />
         <Route path="emploi-du-temps" element={<AdminTimetablePage />} />
         <Route path="discipline" element={<AdminDisciplinePage />} />
         <Route path="parametres" element={<SettingsPage />} />

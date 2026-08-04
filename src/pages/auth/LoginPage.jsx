@@ -140,6 +140,10 @@ export default function LoginPage() {
             <Link to="/espace/parent/inscription" className="text-primary hover:underline">
               Créer un compte parent
             </Link>
+            <span className="mx-2 text-border">·</span>
+            <Link to="/espace/eleve/inscription" className="text-primary hover:underline">
+              Compte élève
+            </Link>
           </p>
         </CardContent>
       </Card>
