@@ -5,6 +5,24 @@ import { ABSENCE_STATUS_LABELS, JUSTIFICATION_STATUSES } from '@/utils/constants
 
 const base = createCrudService(STORAGE_KEYS.ABSENCES, absencesSeed)
 
+export const MAX_ATTACHMENT_BYTES = 1024 * 1024 // 1 Mo (limite localStorage)
+
+const ATTACHMENT_TYPES = ['application/pdf', 'image/png', 'image/jpeg']
+
+/**
+ * Valide une pièce jointe de justification (certificat médical…).
+ */
+export function validateAttachment(file) {
+  if (!file) return { valid: false, reason: 'Aucun fichier sélectionné' }
+  if (!ATTACHMENT_TYPES.includes(file.type)) {
+    return { valid: false, reason: 'Format non supporté (PDF, PNG ou JPG uniquement)' }
+  }
+  if (file.size > MAX_ATTACHMENT_BYTES) {
+    return { valid: false, reason: 'Fichier trop volumineux (1 Mo maximum)' }
+  }
+  return { valid: true }
+}
+
 export const absenceService = {
   ...base,
 
@@ -98,17 +116,18 @@ export const absenceService = {
     return updated
   },
 
-  async submitJustification(id, { justification }) {
+  async submitJustification(id, { justification, attachment, attachmentName }) {
     const text = String(justification || '').trim()
     if (!text) throw new Error('Motif de justification requis')
     const updated = await base.update(id, {
       justification: text,
-      justified: false,
       justificationStatus: JUSTIFICATION_STATUSES.PENDING,
+      attachment: attachment || null,
+      attachmentName: attachmentName || null,
     })
     notificationService.add({
       title: 'Justification à valider',
-      message: `Nouvelle justification d'absence`,
+      message: updated.attachment ? 'Nouvelle justification d\'absence avec pièce jointe' : 'Nouvelle justification d\'absence',
       role: 'admin',
       link: '/admin/absences',
       type: 'absence',

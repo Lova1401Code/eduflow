@@ -1,0 +1,51 @@
+PROCHAINES ETAPES - Fonctionnalités à faire (non encore implémentées)
+Projet : EduFlow (React, démo localStorage)
+=====================================================================
+
+--- Point suivant prioritaire ---
+[x] OUBLI / REINITIALISATION DE MOT DE PASSE
+    - Lien « Mot de passe oublié » sur la page de connexion
+    - Saisie de l'email -> génération d'un code de réinitialisation (simulé)
+    - Page de réinitialisation (nouveau mot de passe)
+    - Journaliser l'envoi du code dans le journal des communications (email/SMS simulé)
+
+--- Authentification & sécurité ---
+[x] Mot de passe stocké en clair dans localStorage -> hash simulé (ex. simple digest)
+[x] Token de session factice "mock-token" -> vraie session avec expiration
+[x] Déconnexion automatique après inactivité (session timeout + compte à rebours)
+[x] Distinguer réellement les rôles super_admin vs admin (permissions spécifiques)
+
+--- Paiements / écolage ---
+[x] Moyen de paiement réel (mock mobile money, référence de transaction, validation)
+[x] Réconciliation automatique des paiements
+[x] Reçu d'écolage : impression PDF réelle (au lieu d'un simple aperçu)
+[x] Relances de paiement automatiques (email/SMS pour les soldes en retard)
+
+--- Inscriptions / admissions ---
+[x] Confirmation d'inscription par email/SMS après validation admin
+[x] Masquer téléphone/email des candidats dans les listes publiques d'admis (RGPD)
+[x] Générer une fiche d'inscription téléchargeable réelle (PDF) au lieu du bouton simulé
+
+--- Absences ---
+[x] Pièce jointe pour la justification d'absence (certificat médical) - upload + validation
+
+--- Notes / bulletins ---
+[x] Flux continu des notes sur l'année (rattachement automatique à la période scolaire)
+[x] Contrôle des moyennes avec coefficients par matière
+
+--- Temps réel / communication ---
+[ ] Messagerie en temps réel (WebSocket / polling) au lieu du rafraîchissement manuel
+[ ] Notifications push / email-SMS réels (aujourd'hui : uniquement simulés dans le journal)
+
+--- Données / persistance ---
+[ ] Persistance serveur + API (refactoring majeur : remplacer localStorage par un backend)
+[ ] Synchronisation multi-utilisateurs (aujourd'hui : données locales par navigateur)
+[ ] Limite de stockage localStorage (~5 Mo) : fichiers envoyés en base64 risquent de saturer
+
+=====================================================================
+Déjà fait (rappels) :
+  ✅ Inscription en ligne des parents (code de liaison)
+  ✅ Activation de compte en ligne pour les élèves admis
+  ✅ Mot de passe temporaire + changement forcé à la 1re connexion
+  ✅ Lien frais d'inscription <-> écolage (génération auto des échéances attendues)
+  ✅ Notifications email/SMS simulées avec journal des communications admin

@@ -1,7 +1,9 @@
 import gradesSeed from '@/mock/grades.json'
-import { createCrudService, STORAGE_KEYS } from '@/services/api'
+import { createCrudService, STORAGE_KEYS, saveToStorage } from '@/services/api'
 import { notificationService } from '@/services/notificationService'
+import { academicConfigService } from '@/services/academicConfigService'
 import { GRADE_TYPE_LABELS } from '@/utils/constants'
+import { getActivePeriod } from '@/utils/academic'
 
 const base = createCrudService(STORAGE_KEYS.GRADES, gradesSeed)
 
@@ -9,6 +11,30 @@ const gradeTypeLabel = (type) => GRADE_TYPE_LABELS[type] || 'Note'
 
 export const gradeService = {
   ...base,
+
+  /**
+   * Flux continu sur l'année : toutes les notes sont conservées et rattachées
+   * à une période scolaire. Backfill de periodId pour les anciennes notes
+   * d'après leur date.
+   */
+  async getAll() {
+    const grades = await base.getAll()
+    const config = await academicConfigService.getConfig()
+    const periods = config.periods || []
+    if (!periods.length) return grades
+    let changed = false
+    for (const g of grades) {
+      if (!g.periodId && g.date) {
+        const period = getActivePeriod(periods, g.date)
+        if (period) {
+          g.periodId = period.id
+          changed = true
+        }
+      }
+    }
+    if (changed) saveToStorage(STORAGE_KEYS.GRADES, grades)
+    return grades
+  },
 
   async create(payload) {
     const created = await base.create(payload)

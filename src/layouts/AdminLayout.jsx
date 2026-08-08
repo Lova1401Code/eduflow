@@ -39,6 +39,8 @@ import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { cn } from '@/utils/cn'
 import { getInitials, timeAgo } from '@/utils/format'
 import { ROLE_LABELS } from '@/utils/constants'
+import { SessionCountdown } from '@/components/common/SessionCountdown'
+import { isSuperAdmin } from '@/utils/permissions'
 
 const adminLinks = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -56,9 +58,15 @@ const adminLinks = [
   { to: '/admin/publications', label: 'Publications', icon: Newspaper },
   { to: '/admin/admissions', label: 'Admissions', icon: FileCheck2 },
   { to: '/admin/communications', label: 'Communications', icon: Mail },
-  { to: '/admin/parametres', label: 'Paramètres', icon: Settings },
+  { to: '/admin/comptes', label: 'Comptes & rôles', icon: ShieldCheck, superOnly: true },
+  { to: '/admin/parametres', label: 'Paramètres', icon: Settings, superOnly: true },
   { to: '/admin/profil', label: 'Profil', icon: User },
 ]
+
+function getAdminLinks(user) {
+  const superOnly = isSuperAdmin(user?.role)
+  return adminLinks.filter((l) => !l.superOnly || superOnly)
+}
 
 function SidebarNav({ links, onNavigate }) {
   return (
@@ -132,17 +140,19 @@ export function AdminLayout() {
     </Link>
   )
 
+  const links = getAdminLinks(user)
+
   return (
     <div className="min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-white lg:block">
         {brand}
-        <SidebarNav links={adminLinks} />
+        <SidebarNav links={links} />
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent className="p-0">
           {brand}
-          <SidebarNav links={adminLinks} onNavigate={() => setMobileOpen(false)} />
+          <SidebarNav links={links} onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
       </Sheet>
 
@@ -224,6 +234,7 @@ export function AdminLayout() {
           <Outlet />
         </main>
       </div>
+      <SessionCountdown />
     </div>
   )
 }

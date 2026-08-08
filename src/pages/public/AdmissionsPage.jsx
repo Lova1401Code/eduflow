@@ -12,6 +12,7 @@ import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { formatDate } from '@/utils/format'
 import { CtaEnroll } from '@/components/public/CtaEnroll'
 import { EXAMS } from '@/utils/constants'
+import { printDocument } from '@/utils/print'
 
 const emptyForm = {
   firstName: '',
@@ -43,7 +44,45 @@ export default function AdmissionsPage() {
   if (loading || !data) return <LoadingSpinner className="min-h-[50vh]" />
 
   const handleDownload = () => {
-    toast.info('Téléchargement simulé — fiche d\'inscription')
+    const fees = (data.fees || [])
+      .map((f) => `<tr><th>${f.label}</th><td>${f.amount}</td></tr>`)
+      .join('')
+    const docs = (data.documents || [])
+      .map((d) => `<li>${d}</li>`)
+      .join('')
+
+    const html = `
+      <div class="print-header">
+        <p class="republic">République de Madagascar</p>
+        <p class="school">École Privée EduFlow</p>
+        <p class="doc-type">Fiche d'inscription — ${data.title}</p>
+      </div>
+      <p class="meta">Renseignez ce formulaire et remettez-le au secrétariat avec les documents requis.</p>
+      <table>
+        <tr><th>Nom</th><td>……………………………………</td></tr>
+        <tr><th>Prénom</th><td>……………………………………</td></tr>
+        <tr><th>Date de naissance</th><td>……………………………………</td></tr>
+        <tr><th>Lieu de naissance</th><td>……………………………………</td></tr>
+        <tr><th>Sexe</th><td>☐ Garçon &nbsp;&nbsp; ☐ Fille</td></tr>
+        <tr><th>Niveau demandé</th><td>……………………………………</td></tr>
+        <tr><th>Examen visé</th><td>${EXAMS.join(' / ')}</td></tr>
+        <tr><th>Établissement d'origine</th><td>……………………………………</td></tr>
+        <tr><th>Responsable légal</th><td>……………………………………</td></tr>
+        <tr><th>Téléphone</th><td>……………………………………</td></tr>
+        <tr><th>Email</th><td>……………………………………</td></tr>
+      </table>
+      <h3 style="margin-top:20px;font-size:14px;font-weight:700">Documents à fournir</h3>
+      <ul>${docs}</ul>
+      <h3 style="margin-top:20px;font-size:14px;font-weight:700">Frais</h3>
+      <table>${fees}</table>
+      <div class="signatures">
+        <div class="signature"><div class="signature-line">Signature du responsable légal</div></div>
+        <div class="signature"><div class="signature-line">Visa du secrétariat</div></div>
+      </div>
+      <p class="footer-note">${data.contactNote}</p>
+    `
+    const printed = printDocument('Fiche d\'inscription EduFlow', html)
+    if (!printed) toast.error('Fenêtre d’impression bloquée par le navigateur')
   }
 
   const handleSubmit = async (e) => {

@@ -32,6 +32,7 @@ import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { cn } from '@/utils/cn'
 import { getInitials, timeAgo } from '@/utils/format'
 import { ROLE_LABELS } from '@/utils/constants'
+import { SessionCountdown } from '@/components/common/SessionCountdown'
 
 const studentLinks = [
   { to: '/student/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -209,6 +210,7 @@ export function StudentLayout() {
           <Outlet />
         </main>
       </div>
+      <SessionCountdown />
     </div>
   )
 }

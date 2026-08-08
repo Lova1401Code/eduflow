@@ -3,6 +3,7 @@ import admissionRequestsSeed from '@/mock/admission-requests.json'
 import { ADMISSION_STATUSES, ADMISSION_STATUS_LABELS } from '@/utils/constants'
 import { STORAGE_KEYS } from '@/utils/storage'
 import { notificationService } from '@/services/notificationService'
+import { deliveryService } from '@/services/deliveryService'
 
 const base = createCrudService(STORAGE_KEYS.ADMISSION_REQUESTS, admissionRequestsSeed)
 
@@ -44,6 +45,32 @@ export const admissionService = {
       link: '/admin/admissions',
       type: 'admission',
     })
+
+    const request = requests[index]
+    if (status === ADMISSION_STATUSES.ADMITTED) {
+      const subject = 'Inscription confirmée — École Privée EduFlow'
+      const body =
+        `Bonjour ${request.firstName} ${request.lastName},\n\n` +
+        `Félicitations ! Votre candidature (${request.exam} ${request.year}) a été acceptée.\n` +
+        `Pour finaliser votre inscription, présentez-vous au secrétariat avec les documents requis.\n\n` +
+        `École Privée EduFlow`
+      if (request.email) {
+        await deliveryService.send({ channel: 'email', to: request.email, subject, body })
+      }
+      if (request.phone) {
+        await deliveryService.send({ channel: 'sms', to: request.phone, subject: '', body })
+      }
+    } else if (status === ADMISSION_STATUSES.REFUSED) {
+      const subject = 'Réponse à votre candidature — EduFlow'
+      const body =
+        `Bonjour ${request.firstName} ${request.lastName},\n\n` +
+        `Nous vous remercions de l'intérêt porté à notre établissement. ` +
+        `Après examen, votre candidature n'a pas été retenue pour cette session.\n\nÉcole Privée EduFlow`
+      if (request.email) {
+        await deliveryService.send({ channel: 'email', to: request.email, subject, body })
+      }
+    }
+
     return requests[index]
   },
 

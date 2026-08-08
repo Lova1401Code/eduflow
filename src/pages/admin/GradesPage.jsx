@@ -5,6 +5,7 @@ import { gradeService } from '@/services/gradeService'
 import { studentService } from '@/services/studentService'
 import { classService } from '@/services/classService'
 import { subjectService } from '@/services/subjectService'
+import { academicConfigService } from '@/services/academicConfigService'
 import { PageHeader } from '@/components/common/PageHeader'
 import { DataTable } from '@/components/common/DataTable'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
@@ -21,6 +22,7 @@ import { usePagination } from '@/hooks/usePagination'
 import { GRADE_TYPES, GRADE_TYPE_LABELS } from '@/utils/constants'
 import { formatScore, formatShortDate } from '@/utils/format'
 import { getStudentAverages } from '@/utils/grades'
+import { getActivePeriod } from '@/utils/academic'
 
 const emptyForm = {
   studentId: '',
@@ -30,6 +32,7 @@ const emptyForm = {
   type: 'devoir',
   score: '',
   coefficient: 1,
+  periodId: '',
   date: new Date().toISOString().slice(0, 10),
 }
 
@@ -38,11 +41,13 @@ export default function GradesPage({ teacherFilter = null }) {
   const [students, setStudents] = useState([])
   const [classes, setClasses] = useState([])
   const [subjects, setSubjects] = useState([])
+  const [periods, setPeriods] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [classFilter, setClassFilter] = useState('all')
   const [subjectFilter, setSubjectFilter] = useState('all')
   const [typeFilter, setTypeFilter] = useState('all')
+  const [periodFilter, setPeriodFilter] = useState('all')
   const [selectedStudentId, setSelectedStudentId] = useState('')
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editing, setEditing] = useState(null)
@@ -62,15 +67,17 @@ export default function GradesPage({ teacherFilter = null }) {
     } else {
       gradesData = await gradeService.getAll()
     }
-    const [s, c, sub] = await Promise.all([
+    const [s, c, sub, config] = await Promise.all([
       studentService.getAll(),
       classService.getAll(),
       subjectService.getAll(),
+      academicConfigService.getConfig(),
     ])
 
     let filteredStudents = s
     let filteredClasses = c
     let filteredSubjects = sub
+    setPeriods(config.periods || [])
 
     if (teacherFilter?.classIds?.length) {
       filteredClasses = c.filter((cl) => teacherFilter.classIds.includes(cl.id))
@@ -95,6 +102,10 @@ export default function GradesPage({ teacherFilter = null }) {
   )
   const classMap = useMemo(() => Object.fromEntries(classes.map((c) => [c.id, c.name])), [classes])
   const subjectMap = useMemo(() => Object.fromEntries(subjects.map((s) => [s.id, s.name])), [subjects])
+  const periodMap = useMemo(
+    () => Object.fromEntries(periods.map((p) => [p.id, p.label])),
+    [periods]
+  )
 
   const filtered = useMemo(() => {
     const q = debouncedSearch.toLowerCase()
@@ -104,13 +115,14 @@ export default function GradesPage({ teacherFilter = null }) {
       const matchClass = classFilter === 'all' || g.classId === classFilter
       const matchSubject = subjectFilter === 'all' || g.subjectId === subjectFilter
       const matchType = typeFilter === 'all' || g.type === typeFilter
-      return matchSearch && matchClass && matchSubject && matchType
+      const matchPeriod = periodFilter === 'all' || g.periodId === periodFilter
+      return matchSearch && matchClass && matchSubject && matchType && matchPeriod
     })
-  }, [grades, debouncedSearch, classFilter, subjectFilter, typeFilter, studentMap])
+  }, [grades, debouncedSearch, classFilter, subjectFilter, typeFilter, periodFilter, studentMap])
 
   const { page, setPage, totalPages, paginatedItems, total } = usePagination(filtered)
 
-  useEffect(() => { setPage(1) }, [debouncedSearch, classFilter, subjectFilter, typeFilter, setPage])
+  useEffect(() => { setPage(1) }, [debouncedSearch, classFilter, subjectFilter, typeFilter, periodFilter, setPage])
 
   const studentsInClass = useMemo(
     () => (form.classId ? students.filter((s) => s.classId === form.classId) : students),
@@ -130,6 +142,7 @@ export default function GradesPage({ teacherFilter = null }) {
       subjectId: subjects[0]?.id || '',
       teacherId: teacherFilter?.teacherId || '',
       studentId: '',
+      periodId: getActivePeriod(periods)?.id || '',
     })
     setDialogOpen(true)
   }
@@ -144,6 +157,7 @@ export default function GradesPage({ teacherFilter = null }) {
       type: item.type,
       score: item.score,
       coefficient: item.coefficient,
+      periodId: item.periodId || '',
       date: item.date,
     })
     setDialogOpen(true)
@@ -153,8 +167,12 @@ export default function GradesPage({ teacherFilter = null }) {
     e.preventDefault()
     setSaving(true)
     try {
+      const periodId =
+        form.periodId ||
+        (form.date ? getActivePeriod(periods, form.date)?.id || '' : '')
       const payload = {
         ...form,
+        periodId,
         score: Number(form.score),
         coefficient: Number(form.coefficient),
         teacherId: form.teacherId || teacherFilter?.teacherId || 'tch-001',
@@ -207,6 +225,7 @@ export default function GradesPage({ teacherFilter = null }) {
     },
     { key: 'score', header: 'Note', render: (row) => `${formatScore(row.score)} / 20` },
     { key: 'coefficient', header: 'Coef.' },
+    { key: 'period', header: 'Période', render: (row) => periodMap[row.periodId] || '—' },
     { key: 'date', header: 'Date', render: (row) => formatShortDate(row.date) },
     {
       key: 'actions',
@@ -264,6 +283,15 @@ export default function GradesPage({ teacherFilter = null }) {
                     <SelectItem value="all">Types</SelectItem>
                     {Object.entries(GRADE_TYPE_LABELS).map(([k, v]) => (
                       <SelectItem key={k} value={k}>{v}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select value={periodFilter} onValueChange={setPeriodFilter}>
+                  <SelectTrigger className="w-[150px]"><SelectValue placeholder="Période" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Toutes périodes</SelectItem>
+                    {periods.map((p) => (
+                      <SelectItem key={p.id} value={p.id}>{p.label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -366,6 +394,17 @@ export default function GradesPage({ teacherFilter = null }) {
               <Label>Coefficient</Label>
               <Input type="number" min="1" max="5" required value={form.coefficient} onChange={(e) => setForm({ ...form, coefficient: e.target.value })} />
             </div>
+            <div className="space-y-2">
+              <Label>Période</Label>
+              <Select value={form.periodId} onValueChange={(v) => setForm({ ...form, periodId: v })}>
+                <SelectTrigger><SelectValue placeholder="Période" /></SelectTrigger>
+                <SelectContent>
+                  {periods.map((p) => (
+                    <SelectItem key={p.id} value={p.id}>{p.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div className="space-y-2 sm:col-span-2">
               <Label>Date</Label>
               <Input type="date" required value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
@@ -397,6 +436,7 @@ export default function GradesPage({ teacherFilter = null }) {
           { label: 'Type', value: detailTarget ? GRADE_TYPE_LABELS[detailTarget.type] : '' },
           { label: 'Note', value: detailTarget ? `${formatScore(detailTarget.score)} / 20` : '' },
           { label: 'Coefficient', value: detailTarget?.coefficient },
+          { label: 'Période', value: detailTarget ? periodMap[detailTarget.periodId] || '—' : '' },
           { label: 'Date', value: detailTarget ? formatShortDate(detailTarget.date) : '' },
         ]}
       />

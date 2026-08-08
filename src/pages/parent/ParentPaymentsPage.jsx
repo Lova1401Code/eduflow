@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Receipt, Wallet, AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { Receipt, Wallet, AlertTriangle, CheckCircle2, Smartphone } from 'lucide-react'
+import { toast } from 'sonner'
 import { useAuth } from '@/hooks/useAuth'
 import { portalService } from '@/services/portalService'
 import { paymentService, getEffectiveStatus } from '@/services/paymentService'
@@ -12,7 +13,12 @@ import { ChildSelector } from '@/components/parent/ChildSelector'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { formatShortDate } from '@/utils/format'
+import { MOBILE_MONEY_OPERATOR_LABELS } from '@/utils/constants'
 
 const METHOD_LABELS = {
   espèces: 'Espèces',
@@ -33,6 +39,9 @@ export default function ParentPaymentsPage() {
   const [balance, setBalance] = useState(null)
   const [config, setConfig] = useState(null)
   const [receiptTarget, setReceiptTarget] = useState(null)
+  const [payTarget, setPayTarget] = useState(null)
+  const [payForm, setPayForm] = useState({ operator: '', phone: '', transactionRef: '' })
+  const [paying, setPaying] = useState(false)
 
   useEffect(() => {
     async function loadChildren() {
@@ -75,6 +84,44 @@ export default function ParentPaymentsPage() {
     for (const [id, amount] of Object.entries(config?.tuition || {})) map[id] = amount
     return map
   }, [config])
+
+  const openPay = (period, amount) => {
+    setPayTarget({ ...period, amount })
+    setPayForm({ operator: 'mtn', phone: '', transactionRef: '' })
+  }
+
+  const handlePay = async (e) => {
+    e.preventDefault()
+    if (!payTarget) return
+    setPaying(true)
+    try {
+      await paymentService.initiatePayment({
+        studentId: selectedId,
+        classId: children.find((c) => c.id === selectedId)?.classId || '',
+        periodId: payTarget.id,
+        periodLabel: payTarget.label,
+        amount: payTarget.amount,
+        method: 'mobile_money',
+        operator: payForm.operator,
+        phone: payForm.phone,
+        transactionRef: payForm.transactionRef,
+        status: 'en_attente',
+        note: 'Paiement en ligne (mobile money)',
+      })
+      toast.success('Paiement initié — en attente de validation par l’administration')
+      setPayTarget(null)
+      const [list, bal] = await Promise.all([
+        paymentService.getByStudentId(selectedId),
+        paymentService.getStudentBalance(selectedId),
+      ])
+      setPayments(list)
+      setBalance(bal)
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setPaying(false)
+    }
+  }
 
   if (loading) return <LoadingSpinner />
 
@@ -142,6 +189,16 @@ export default function ParentPaymentsPage() {
                           Payé : {formatAmount(paid)}{pending > 0 ? ` · En attente : ${formatAmount(pending)}` : ''}
                         </p>
                         {overdue && <Badge variant="danger">En retard</Badge>}
+                        {pending === 0 && paid < amount && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="mt-1 gap-1"
+                            onClick={() => openPay(period, amount - paid)}
+                          >
+                            <Smartphone className="h-3.5 w-3.5" /> Payer
+                          </Button>
+                        )}
                       </div>
                     </div>
                   )
@@ -199,6 +256,58 @@ export default function ParentPaymentsPage() {
         schoolName={config?.schoolName || ''}
         studentName={studentName}
       />
+
+      <Dialog open={Boolean(payTarget)} onOpenChange={(o) => !o && setPayTarget(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Smartphone className="h-5 w-5 text-primary" /> Payer {payTarget?.label}
+            </DialogTitle>
+            <DialogDescription>
+              Payez {formatAmount(payTarget?.amount)} par Mobile Money. Le paiement sera
+              confirmé par l&apos;administration après validation de la transaction.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handlePay} className="space-y-4">
+            <div className="space-y-2">
+              <Label>Opérateur</Label>
+              <Select value={payForm.operator} onValueChange={(v) => setPayForm({ ...payForm, operator: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {Object.entries(MOBILE_MONEY_OPERATOR_LABELS).map(([id, label]) => (
+                    <SelectItem key={id} value={id}>{label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Numéro de téléphone</Label>
+              <Input
+                required
+                value={payForm.phone}
+                onChange={(e) => setPayForm({ ...payForm, phone: e.target.value })}
+                placeholder="+261 34 ..."
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Référence de transaction (reçue par SMS)</Label>
+              <Input
+                required
+                value={payForm.transactionRef}
+                onChange={(e) => setPayForm({ ...payForm, transactionRef: e.target.value })}
+                placeholder="ex : MM8F3K2J9Q"
+              />
+              <p className="text-xs text-muted-foreground">
+                Format : 8 à 16 caractères alphanumériques.
+              </p>
+            </div>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setPayTarget(null)}>Annuler</Button>
+              <Button type="submit" disabled={paying}>{paying ? 'Validation...' : 'Confirmer le paiement'}</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CreditCard, Eye, Pencil, Plus, Receipt, Trash2, Wallet, AlertTriangle } from 'lucide-react'
+import { CreditCard, Eye, Pencil, Plus, Receipt, Trash2, Wallet, AlertTriangle, RefreshCw, BellRing } from 'lucide-react'
 import { toast } from 'sonner'
 import { paymentService, getEffectiveStatus } from '@/services/paymentService'
 import { studentService } from '@/services/studentService'
@@ -21,6 +21,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useDebounce } from '@/hooks/useDebounce'
 import { usePagination } from '@/hooks/usePagination'
 import { formatShortDate } from '@/utils/format'
+import { MOBILE_MONEY_OPERATOR_LABELS } from '@/utils/constants'
 
 const METHODS = ['espèces', 'mobile_money', 'virement', 'chèque']
 const METHOD_LABELS = {
@@ -45,6 +46,9 @@ const emptyForm = {
   method: 'espèces',
   status: 'payé',
   date: new Date().toISOString().slice(0, 10),
+  operator: '',
+  phone: '',
+  transactionRef: '',
   note: '',
 }
 
@@ -71,16 +75,20 @@ export default function PaymentsPage() {
   const [tuition, setTuition] = useState({})
   const [balance, setBalance] = useState(null)
   const [generating, setGenerating] = useState(false)
+  const [pendingCount, setPendingCount] = useState(0)
+  const [reconciling, setReconciling] = useState(false)
+  const [reminding, setReminding] = useState(false)
 
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
     setLoading(true)
-    const [p, s, c, config] = await Promise.all([
+    const [p, s, c, config, pending] = await Promise.all([
       paymentService.getAll(),
       studentService.getAll(),
       classService.getAll(),
       academicConfigService.getConfig(),
+      paymentService.getPendingReconciliation(),
     ])
     setPayments(p)
     setStudents(s)
@@ -88,6 +96,7 @@ export default function PaymentsPage() {
     setPeriods(config.periods || [])
     setTuition(config.tuition || {})
     setSchoolName(config.schoolName || '')
+    setPendingCount(pending.length)
     setLoading(false)
   }, [])
 
@@ -138,6 +147,9 @@ export default function PaymentsPage() {
       method: item.method,
       status: item.status,
       date: item.date,
+      operator: item.operator || '',
+      phone: item.phone || '',
+      transactionRef: item.transactionRef || '',
       note: item.note || '',
     })
     setDialogOpen(true)
@@ -234,6 +246,39 @@ export default function PaymentsPage() {
     }
   }
 
+  const handleReconcile = async () => {
+    setReconciling(true)
+    try {
+      const result = await paymentService.reconcileAll()
+      toast.success(
+        result.reconciled
+          ? `${result.reconciled} paiement(s) réconcilié(s)`
+          : 'Aucun paiement à réconcilier'
+      )
+      await load()
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setReconciling(false)
+    }
+  }
+
+  const handleRemind = async () => {
+    setReminding(true)
+    try {
+      const result = await paymentService.sendOverdueReminders()
+      toast.success(
+        result.messages
+          ? `${result.messages} relance(s) envoyée(s)`
+          : 'Aucune échéance en retard'
+      )
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setReminding(false)
+    }
+  }
+
   const formatAmount = (value) =>
     new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(value) + ' Ar'
 
@@ -293,7 +338,19 @@ export default function PaymentsPage() {
       <PageHeader
         title="Écolage"
         description="Encaissements des frais de scolarité par semestre"
-        actions={<Button onClick={openCreate}><Plus className="h-4 w-4" /> Ajouter un paiement</Button>}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={handleRemind} disabled={reminding}>
+              <BellRing className="h-4 w-4" />
+              {reminding ? 'Envoi...' : 'Relances auto'}
+            </Button>
+            <Button variant="outline" onClick={handleReconcile} disabled={reconciling}>
+              <RefreshCw className="h-4 w-4" />
+              {reconciling ? 'Réconciliation...' : `Réconcilier (${pendingCount})`}
+            </Button>
+            <Button onClick={openCreate}><Plus className="h-4 w-4" /> Ajouter un paiement</Button>
+          </div>
+        }
       />
 
       {stats && (
@@ -393,6 +450,37 @@ export default function PaymentsPage() {
                 </SelectContent>
               </Select>
             </div>
+            {form.method === 'mobile_money' && (
+              <>
+                <div className="space-y-2">
+                  <Label>Opérateur Mobile Money</Label>
+                  <Select value={form.operator} onValueChange={(v) => setForm({ ...form, operator: v })}>
+                    <SelectTrigger><SelectValue placeholder="Opérateur" /></SelectTrigger>
+                    <SelectContent>
+                      {Object.entries(MOBILE_MONEY_OPERATOR_LABELS).map(([id, label]) => (
+                        <SelectItem key={id} value={id}>{label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Numéro de téléphone</Label>
+                  <Input
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    placeholder="+261 34 ..."
+                  />
+                </div>
+                <div className="space-y-2 sm:col-span-2">
+                  <Label>Référence de transaction</Label>
+                  <Input
+                    value={form.transactionRef}
+                    onChange={(e) => setForm({ ...form, transactionRef: e.target.value })}
+                    placeholder="8 à 16 caractères alphanumériques"
+                  />
+                </div>
+              </>
+            )}
             <div className="space-y-2">
               <Label>Statut</Label>
               <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
@@ -442,6 +530,18 @@ export default function PaymentsPage() {
           },
           { label: 'Montant', value: detailTarget ? formatAmount(detailTarget.amount) : '' },
           { label: 'Méthode', value: detailTarget ? METHOD_LABELS[detailTarget.method] || detailTarget.method : '' },
+          {
+            label: 'Transaction',
+            value: detailTarget?.transactionRef
+              ? `${MOBILE_MONEY_OPERATOR_LABELS[detailTarget.operator] || detailTarget.operator} — ${detailTarget.transactionRef}${detailTarget.phone ? ` (${detailTarget.phone})` : ''}`
+              : '—',
+          },
+          {
+            label: 'Réconcilié',
+            value: detailTarget?.reconciled
+              ? `Oui${detailTarget.reconciledAt ? ` · ${new Date(detailTarget.reconciledAt).toLocaleString('fr-FR')}` : ''}`
+              : 'Non',
+          },
           {
             label: 'Statut',
             value: detailTarget ? (detailTarget.status === 'payé' ? 'Payé' : 'En attente') : '',

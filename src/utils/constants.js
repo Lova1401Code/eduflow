@@ -80,6 +80,18 @@ export const ADMISSION_STATUS_LABELS = {
 
 export const EXAMS = ['CEPE', 'BEPC', 'Baccalauréat']
 
+export const MOBILE_MONEY_OPERATORS = {
+  MTN: { id: 'mtn', label: 'MTN Mobile Money' },
+  ORANGE: { id: 'orange', label: 'Orange Money' },
+  AIRTEL: { id: 'airtel', label: 'Airtel Money' },
+}
+
+export const MOBILE_MONEY_OPERATOR_LABELS = {
+  mtn: 'MTN Mobile Money',
+  orange: 'Orange Money',
+  airtel: 'Airtel Money',
+}
+
 export const PAGE_SIZE = 10
 
 export const DASHBOARD_PATHS = {

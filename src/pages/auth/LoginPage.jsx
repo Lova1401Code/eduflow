@@ -94,10 +94,21 @@ export default function LoginPage() {
 
             {error && <p className="text-sm text-destructive">{error}</p>}
 
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Connexion...' : 'Se connecter'}
-            </Button>
+            <div className="flex items-center justify-between">
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? 'Connexion...' : 'Se connecter'}
+              </Button>
+            </div>
           </form>
+
+          <div className="mt-2 text-center">
+            <Link
+              to="/mot-de-passe-oublie"
+              className="text-sm text-primary hover:underline"
+            >
+              Mot de passe oublié ?
+            </Link>
+          </div>
 
           <div className="mt-6 rounded-xl bg-muted/70 p-4 text-xs text-muted-foreground">
             <p className="mb-2 font-semibold text-foreground">Accès rapide démo</p>

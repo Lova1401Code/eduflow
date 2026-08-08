@@ -29,6 +29,8 @@ import FaqPage from '@/pages/public/FaqPage'
 import DownloadsPage from '@/pages/public/DownloadsPage'
 import LoginPage from '@/pages/auth/LoginPage'
 import ChangePasswordPage from '@/pages/auth/ChangePasswordPage'
+import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage'
+import ResetPasswordPage from '@/pages/auth/ResetPasswordPage'
 
 import AdminDashboard from '@/pages/admin/AdminDashboard'
 import StudentsPage from '@/pages/admin/StudentsPage'
@@ -46,6 +48,7 @@ import AdminDisciplinePage from '@/pages/admin/AdminDisciplinePage'
 import AdminAdmissionsPage from '@/pages/admin/AdminAdmissionsPage'
 import AdminTimetablePage from '@/pages/admin/AdminTimetablePage'
 import SettingsPage from '@/pages/admin/SettingsPage'
+import AdminUsersPage from '@/pages/admin/AdminUsersPage'
 import ProfilePage from '@/pages/shared/ProfilePage'
 import MessagesPage from '@/pages/shared/MessagesPage'
 import DisciplinePage from '@/pages/shared/DisciplinePage'
@@ -103,6 +106,8 @@ export default function AppRouter() {
 
       <Route element={<AuthLayout />}>
         <Route path="login" element={<LoginPage />} />
+        <Route path="mot-de-passe-oublie" element={<ForgotPasswordPage />} />
+        <Route path="reinitialiser-mot-de-passe" element={<ResetPasswordPage />} />
         <Route
           path="changer-mot-de-passe"
           element={
@@ -139,7 +144,22 @@ export default function AppRouter() {
         <Route path="communications" element={<CommunicationsPage />} />
         <Route path="emploi-du-temps" element={<AdminTimetablePage />} />
         <Route path="discipline" element={<AdminDisciplinePage />} />
-        <Route path="parametres" element={<SettingsPage />} />
+        <Route
+          path="parametres"
+          element={
+            <RoleGuard allowedRoles={[ROLES.SUPER_ADMIN]}>
+              <SettingsPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="comptes"
+          element={
+            <RoleGuard allowedRoles={[ROLES.SUPER_ADMIN]}>
+              <AdminUsersPage />
+            </RoleGuard>
+          }
+        />
         <Route path="profil" element={<ProfilePage />} />
       </Route>
 

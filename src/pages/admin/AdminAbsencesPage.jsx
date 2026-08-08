@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Eye, Pencil, Trash2, CheckCircle2, XCircle, BarChart3, Inbox } from 'lucide-react'
+import { Eye, Pencil, Trash2, CheckCircle2, XCircle, BarChart3, Inbox, Paperclip } from 'lucide-react'
 import { toast } from 'sonner'
 import { absenceService } from '@/services/absenceService'
 import { studentService } from '@/services/studentService'
@@ -23,6 +23,7 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { usePagination } from '@/hooks/usePagination'
 import { ABSENCE_STATUS_LABELS, JUSTIFICATION_STATUSES } from '@/utils/constants'
 import { formatShortDate } from '@/utils/format'
+import { AttachmentView } from '@/components/common/AttachmentView'
 
 const emptyForm = {
   status: 'absent',
@@ -304,6 +305,11 @@ export default function AdminAbsencesPage() {
                   <p className="mt-1 text-xs italic text-muted-foreground">
                     {a.justification}
                   </p>
+                  {a.attachment && (
+                    <p className="mt-1 flex items-center gap-1 text-xs text-primary">
+                      <Paperclip className="h-3 w-3" /> Pièce jointe disponible
+                    </p>
+                  )}
                 </div>
                 <div className="flex shrink-0 gap-2">
                   <Button size="sm" onClick={() => setReviewTarget(a)}>
@@ -458,6 +464,14 @@ export default function AdminAbsencesPage() {
                   {reviewTarget.startTime ? ` · ${reviewTarget.startTime}–${reviewTarget.endTime}` : ''}
                 </p>
                 <p className="mt-3 border-t border-border pt-3 italic">{reviewTarget.justification}</p>
+                {reviewTarget.attachment && (
+                  <div className="mt-3 border-t border-border pt-3">
+                    <AttachmentView
+                      attachment={reviewTarget.attachment}
+                      name={reviewTarget.attachmentName}
+                    />
+                  </div>
+                )}
               </div>
               <DialogFooter className="gap-2">
                 <Button
