@@ -20,15 +20,22 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/utils/cn'
 
-const navLinks = [
+const directLinks = [
   { to: '/', label: 'Accueil' },
-  { to: '/a-propos', label: 'À propos' },
-  { to: '/enseignements', label: 'Nos enseignements' },
-  { to: '/vie-scolaire', label: 'Vie scolaire' },
   { to: '/actualites', label: 'Actualités' },
-  { to: '/galerie', label: 'Galerie' },
-  { to: '/inscriptions', label: 'Inscriptions' },
   { to: '/contact', label: 'Contact' },
+]
+
+const schoolLinks = [
+  { to: '/a-propos', label: 'À propos' },
+  { to: '/vie-scolaire', label: 'Vie scolaire' },
+  { to: '/personnel', label: 'Personnel' },
+  { to: '/galerie', label: 'Galerie' },
+]
+
+const teachingsLinks = [
+  { to: '/enseignements', label: 'Nos enseignements' },
+  { to: '/inscriptions', label: 'Inscriptions' },
 ]
 
 const parentLinks = [
@@ -36,8 +43,51 @@ const parentLinks = [
   { to: '/resultats', label: 'Résultats' },
   { to: '/faq', label: 'FAQ' },
   { to: '/telechargements', label: 'Téléchargements' },
-  { to: '/personnel', label: 'Personnel' },
 ]
+
+const portalLinks = [
+  { to: '/login', label: 'Administration' },
+  { to: '/login', label: 'Portail Enseignant' },
+  { to: '/login', label: 'Portail Parent' },
+  { to: '/login', label: 'Portail Élève' },
+]
+
+const portalRegistrationLinks = [
+  { to: '/espace/parent/inscription', label: 'Inscription Portail Parent' },
+  { to: '/espace/eleve/inscription', label: 'Activation Compte Élève' },
+]
+
+function NavLinkStyles({ isActive }) {
+  return cn(
+    'whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors',
+    isActive
+      ? 'bg-accent text-accent-foreground'
+      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+  )
+}
+
+function NavDropdown({ label, links }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          {label}
+          <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="center" className="w-52">
+        {links.map((link) => (
+          <DropdownMenuItem asChild key={link.to}>
+            <Link to={link.to}>{link.label}</Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
 
 function EspaceNumeriqueMenu({ onNavigate }) {
   return (
@@ -53,25 +103,17 @@ function EspaceNumeriqueMenu({ onNavigate }) {
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel>Accès portails</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link to="/login" onClick={onNavigate}>Administration</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/login" onClick={onNavigate}>Portail Enseignant</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/login" onClick={onNavigate}>Portail Parent</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/login" onClick={onNavigate}>Portail Élève</Link>
-        </DropdownMenuItem>
+        {portalLinks.map((link) => (
+          <DropdownMenuItem asChild key={link.label}>
+            <Link to={link.to} onClick={onNavigate}>{link.label}</Link>
+          </DropdownMenuItem>
+        ))}
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link to="/espace/parent/inscription" onClick={onNavigate}>Inscription Portail Parent</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/espace/eleve/inscription" onClick={onNavigate}>Activation Compte Élève</Link>
-        </DropdownMenuItem>
+        {portalRegistrationLinks.map((link) => (
+          <DropdownMenuItem asChild key={link.label}>
+            <Link to={link.to} onClick={onNavigate}>{link.label}</Link>
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -96,24 +138,20 @@ export function PublicLayout() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-0.5 xl:flex">
-            {navLinks.map((link) => (
+          <nav className="hidden items-center gap-0.5 lg:flex">
+            {directLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 end={link.to === '/'}
-                className={({ isActive }) =>
-                  cn(
-                    'whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-accent text-accent-foreground'
-                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                  )
-                }
+                className={({ isActive }) => NavLinkStyles({ isActive })}
               >
                 {link.label}
               </NavLink>
             ))}
+            <NavDropdown label="L'école" links={schoolLinks} />
+            <NavDropdown label="Enseignements" links={teachingsLinks} />
+            <NavDropdown label="Espace parents" links={parentLinks} />
           </nav>
 
           <div className="flex items-center gap-2">
@@ -123,7 +161,7 @@ export function PublicLayout() {
             <Button asChild size="sm" className="hidden md:inline-flex">
               <Link to="/inscriptions">S&apos;inscrire</Link>
             </Button>
-            <Button variant="ghost" size="icon" className="xl:hidden" onClick={() => setOpen(!open)}>
+            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)}>
               {open ? <X /> : <Menu />}
             </Button>
           </div>
@@ -135,10 +173,10 @@ export function PublicLayout() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-border xl:hidden"
+              className="overflow-hidden border-t border-border lg:hidden"
             >
               <div className="space-y-1 px-4 py-3">
-                {navLinks.map((link) => (
+                {directLinks.map((link) => (
                   <NavLink
                     key={link.to}
                     to={link.to}
@@ -154,8 +192,43 @@ export function PublicLayout() {
                     {link.label}
                   </NavLink>
                 ))}
+
                 <div className="border-t border-border pt-2">
-                  <p className="px-3 py-1 text-xs font-semibold uppercase text-muted-foreground">Parents</p>
+                  <p className="px-3 py-1 text-xs font-semibold uppercase text-muted-foreground">
+                    L&apos;école
+                  </p>
+                  {schoolLinks.map((link) => (
+                    <NavLink
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm text-muted-foreground"
+                    >
+                      {link.label}
+                    </NavLink>
+                  ))}
+                </div>
+
+                <div className="border-t border-border pt-2">
+                  <p className="px-3 py-1 text-xs font-semibold uppercase text-muted-foreground">
+                    Enseignements
+                  </p>
+                  {teachingsLinks.map((link) => (
+                    <NavLink
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm text-muted-foreground"
+                    >
+                      {link.label}
+                    </NavLink>
+                  ))}
+                </div>
+
+                <div className="border-t border-border pt-2">
+                  <p className="px-3 py-1 text-xs font-semibold uppercase text-muted-foreground">
+                    Espace parents
+                  </p>
                   {parentLinks.map((link) => (
                     <NavLink
                       key={link.to}
@@ -167,9 +240,33 @@ export function PublicLayout() {
                     </NavLink>
                   ))}
                 </div>
-                <div className="flex flex-col gap-2 pt-2 sm:hidden">
-                  <EspaceNumeriqueMenu onNavigate={() => setOpen(false)} />
+
+                <div className="border-t border-border pt-2">
+                  <p className="px-3 py-1 text-xs font-semibold uppercase text-muted-foreground">
+                    Espace numérique
+                  </p>
+                  {portalLinks.map((link) => (
+                    <Link
+                      key={link.label}
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm text-muted-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                  {portalRegistrationLinks.map((link) => (
+                    <Link
+                      key={link.label}
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm text-muted-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
                 </div>
+
                 <Button asChild className="mt-2 w-full">
                   <Link to="/inscriptions" onClick={() => setOpen(false)}>
                     S&apos;inscrire
@@ -211,7 +308,21 @@ export function PublicLayout() {
           <div>
             <h4 className="mb-3 font-semibold text-white">Navigation</h4>
             <ul className="space-y-2 text-sm">
-              {navLinks.slice(0, 6).map((l) => (
+              {directLinks.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="hover:text-white">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              {schoolLinks.slice(0, 3).map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="hover:text-white">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              {teachingsLinks.slice(0, 1).map((l) => (
                 <li key={l.to}>
                   <Link to={l.to} className="hover:text-white">
                     {l.label}
@@ -230,6 +341,11 @@ export function PublicLayout() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/personnel" className="hover:text-white">
+                  Personnel
+                </Link>
+              </li>
               <li>
                 <Link to="/inscriptions" className="hover:text-white">
                   Inscriptions
