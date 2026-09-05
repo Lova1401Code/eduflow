@@ -1,78 +1,195 @@
-import { STORAGE_KEYS } from '@/utils/storage'
+// HTTP client for the NestJS backend.
+// Replaces the localStorage-based mock with real API calls.
 
-export const simulateDelay = (ms = 400) =>
-  new Promise((resolve) => setTimeout(resolve, ms))
+export const STORAGE_KEYS = {
+  SESSION: 'eduflow_session',
+  STUDENTS: 'eduflow_students',
+  TEACHERS: 'eduflow_teachers',
+  CLASSES: 'eduflow_classes',
+  SUBJECTS: 'eduflow_subjects',
+  GRADES: 'eduflow_grades',
+  USERS: 'eduflow_users',
+  NEWS: 'eduflow_news',
+  ABSENCES: 'eduflow_absences',
+  TIMETABLE: 'eduflow_timetable',
+  HOMEWORKS: 'eduflow_homeworks',
+  HOMEWORK_SUBMISSIONS: 'eduflow_homework_submissions',
+  CONVERSATIONS: 'eduflow_conversations',
+  MESSAGES: 'eduflow_messages',
+  PARENTS: 'eduflow_parents',
+  PAYMENTS: 'eduflow_payments',
+  ASSIGNMENTS: 'eduflow_assignments',
+  ACADEMIC_CONFIG: 'eduflow_academic_config',
+  DISCIPLINES: 'eduflow_disciplines',
+  ADMISSION_REQUESTS: 'eduflow_admission_requests',
+  EXAM_RESULTS: 'eduflow_exam_results',
+  NOTIFICATIONS: 'eduflow_notifications',
+  OUTBOX: 'eduflow_outbox',
+  RESET_TOKENS: 'eduflow_reset_tokens',
+}
+
+import { fetchWithTimeout } from './fetchWithTimeout.js';
+
+let serverStatusCallbacks = null;
+
+export function configureServerStatusCallbacks(callbacks) {
+  serverStatusCallbacks = callbacks;
+}
+
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4001/api'
+
+// Map storage keys to API resource paths
+const KEY_TO_ENDPOINT = {
+  [STORAGE_KEYS.STUDENTS]: '/students',
+  [STORAGE_KEYS.TEACHERS]: '/teachers',
+  [STORAGE_KEYS.CLASSES]: '/classes',
+  [STORAGE_KEYS.SUBJECTS]: '/subjects',
+  [STORAGE_KEYS.GRADES]: '/grades',
+  [STORAGE_KEYS.USERS]: '/users',
+  [STORAGE_KEYS.NEWS]: '/news',
+  [STORAGE_KEYS.ABSENCES]: '/absences',
+  [STORAGE_KEYS.HOMEWORKS]: '/homeworks',
+  [STORAGE_KEYS.PARENTS]: '/parents',
+  [STORAGE_KEYS.PAYMENTS]: '/payments',
+  [STORAGE_KEYS.ASSIGNMENTS]: '/assignments',
+  [STORAGE_KEYS.DISCIPLINES]: '/disciplines',
+  [STORAGE_KEYS.ADMISSION_REQUESTS]: '/admission-requests',
+  [STORAGE_KEYS.EXAM_RESULTS]: '/exam-results',
+  [STORAGE_KEYS.NOTIFICATIONS]: '/notifications',
+  [STORAGE_KEYS.TIMETABLE]: '/timetable',
+}
+
+export function getToken() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.SESSION)
+    if (!raw) return null
+    const session = JSON.parse(raw)
+    return session.token || null
+  } catch {
+    return null
+  }
+}
+
+export function getSession() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.SESSION)
+    if (!raw) return null
+    return JSON.parse(raw)
+  } catch {
+    return null
+  }
+}
+
+export function clearSession() {
+  localStorage.removeItem(STORAGE_KEYS.SESSION)
+}
+
+async function request(method, path, { params, body } = {}) {
+  const url = new URL(`${BASE_URL}${path}`)
+  if (params) {
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== undefined && value !== null && value !== '') {
+        url.searchParams.set(key, String(value))
+      }
+    }
+  }
+
+  const token = getToken()
+  const headers = { 'Content-Type': 'application/json' }
+  if (token) headers.Authorization = `Bearer ${token}`
+
+  if (serverStatusCallbacks) serverStatusCallbacks.onRequestStart();
+
+  try {
+    const response = await fetchWithTimeout(
+      url.toString(),
+      {
+        method,
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+      },
+      {
+        onWarn: () => serverStatusCallbacks?.onWarn(),
+        onRetry: (attempt, max) => serverStatusCallbacks?.onRetry(attempt, max),
+      },
+    );
+
+    if (response.status === 401) {
+      clearSession();
+    }
+
+    const text = await response.text();
+    const data = text ? JSON.parse(text) : null;
+
+    if (!response.ok) {
+      const msg = data?.message || 'Erreur inconnue';
+      throw new Error(msg);
+    }
+
+    return data;
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      if (serverStatusCallbacks) serverStatusCallbacks.onError();
+      throw new Error('Le serveur ne repond pas. Veuillez reessayer dans un instant.');
+    }
+    throw err;
+  } finally {
+    if (serverStatusCallbacks) serverStatusCallbacks.onRequestEnd();
+  }
+}
+
+export const httpClient = {
+  get: (path, params) => request('GET', path, { params }),
+  post: (path, body) => request('POST', path, { body }),
+  patch: (path, body) => request('PATCH', path, { body }),
+  put: (path, body) => request('PUT', path, { body }),
+  del: (path) => request('DELETE', path),
+}
+
+// No-op delay (real network latency replaces simulated delay)
+export const simulateDelay = () => Promise.resolve()
 
 export const generateId = () => crypto.randomUUID()
 
-export function getFromStorage(key, seedData) {
-  try {
-    const raw = localStorage.getItem(key)
-    if (raw) return JSON.parse(raw)
-  } catch {
-    // ignore parse errors
+// Storage functions kept for backward compat but now no-op (backend persists)
+export function getFromStorage() {
+  return null
+}
+
+export function saveToStorage() {
+  // no-op — backend persists
+}
+
+// Create a CRUD service backed by HTTP API
+export function createCrudService(storageKey) {
+  const endpoint = KEY_TO_ENDPOINT[storageKey]
+  if (!endpoint) {
+    throw new Error(`No endpoint mapping for storage key: ${storageKey}`)
   }
-  const data = structuredClone(seedData)
-  localStorage.setItem(key, JSON.stringify(data))
-  return data
-}
 
-export function saveToStorage(key, data) {
-  localStorage.setItem(key, JSON.stringify(data))
-}
-
-export function createCrudService(storageKey, seedData) {
   return {
     async getAll() {
-      await simulateDelay()
-      return getFromStorage(storageKey, seedData)
+      const data = await httpClient.get(endpoint)
+      // Backend returns { items, total } for paginated endpoints,
+      // or array for non-paginated
+      if (Array.isArray(data)) return data
+      return data.items || []
     },
 
     async getById(id) {
-      await simulateDelay(250)
-      const items = getFromStorage(storageKey, seedData)
-      const item = items.find((i) => i.id === id)
-      if (!item) throw new Error('Élément introuvable')
-      return item
+      return httpClient.get(`${endpoint}/${id}`)
     },
 
     async create(payload) {
-      await simulateDelay(500)
-      const items = getFromStorage(storageKey, seedData)
-      const item = {
-        id: generateId(),
-        createdAt: new Date().toISOString(),
-        ...payload,
-      }
-      items.unshift(item)
-      saveToStorage(storageKey, items)
-      return item
+      return httpClient.post(endpoint, payload)
     },
 
     async update(id, payload) {
-      await simulateDelay(500)
-      const items = getFromStorage(storageKey, seedData)
-      const index = items.findIndex((i) => i.id === id)
-      if (index === -1) throw new Error('Élément introuvable')
-      items[index] = {
-        ...items[index],
-        ...payload,
-        id,
-        updatedAt: new Date().toISOString(),
-      }
-      saveToStorage(storageKey, items)
-      return items[index]
+      return httpClient.patch(`${endpoint}/${id}`, payload)
     },
 
     async remove(id) {
-      await simulateDelay(400)
-      const items = getFromStorage(storageKey, seedData)
-      const filtered = items.filter((i) => i.id !== id)
-      if (filtered.length === items.length) throw new Error('Élément introuvable')
-      saveToStorage(storageKey, filtered)
-      return { success: true }
+      return httpClient.del(`${endpoint}/${id}`)
     },
   }
 }
-
-export { STORAGE_KEYS }
