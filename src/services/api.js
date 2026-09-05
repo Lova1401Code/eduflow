@@ -170,8 +170,7 @@ export function createCrudService(storageKey) {
   return {
     async getAll() {
       const data = await httpClient.get(endpoint)
-      // Backend returns { items, total } for paginated endpoints,
-      // or array for non-paginated
+      if (data == null) return []
       if (Array.isArray(data)) return data
       return data.items || []
     },

@@ -55,6 +55,8 @@ export default function AdminTimetablePage() {
       setSubjects(s)
       setSelectedClassId(c[0]?.id || '')
       setLoading(false)
+    }).catch(() => {
+      setLoading(false)
     })
     return () => {
       active = false
@@ -155,9 +157,9 @@ export default function AdminTimetablePage() {
         }
       />
 
-      <div className="mb-6 flex flex-wrap items-center gap-3">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Select value={selectedClassId} onValueChange={setSelectedClassId}>
-          <SelectTrigger className="w-[220px]">
+          <SelectTrigger className="w-full sm:w-[220px]">
             <SelectValue placeholder="Classe" />
           </SelectTrigger>
           <SelectContent>

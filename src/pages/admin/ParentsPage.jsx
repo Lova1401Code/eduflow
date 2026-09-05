@@ -49,11 +49,16 @@ export default function ParentsPage() {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [p, s] = await Promise.all([parentService.getAll(), studentService.getAll()])
-    setParents(p)
-    setStudents(s)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const [p, s] = await Promise.all([parentService.getAll(), studentService.getAll()])
+      setParents(p)
+      setStudents(s)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => { load() }, [load])

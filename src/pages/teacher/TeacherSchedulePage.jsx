@@ -19,13 +19,18 @@ export default function TeacherSchedulePage() {
 
   useEffect(() => {
     async function load() {
-      if (!user?.teacherId) {
+      try {
+        if (!user?.teacherId) {
+          setLoading(false)
+          return
+        }
+        const data = await timetableService.getByTeacherId(user.teacherId)
+        setSlots(data.slots || [])
         setLoading(false)
-        return
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
       }
-      const data = await timetableService.getByTeacherId(user.teacherId)
-      setSlots(data.slots || [])
-      setLoading(false)
     }
     load()
   }, [user])

@@ -87,16 +87,21 @@ export default function AdminAdmissionsPage() {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [r, res, c] = await Promise.all([
-      admissionService.getAll(),
-      examResultService.getAll(),
-      classService.getAll(),
-    ])
-    setRequests(r)
-    setResults(res)
-    setClasses(c)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const [r, res, c] = await Promise.all([
+        admissionService.getAll(),
+        examResultService.getAll(),
+        classService.getAll(),
+      ])
+      setRequests(r)
+      setResults(res)
+      setClasses(c)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => {
@@ -473,9 +478,9 @@ export default function AdminAdmissionsPage() {
             emptyTitle="Aucune candidature"
             emptyDescription="Ajoutez une candidature ou attendez les demandes du formulaire public."
             filters={
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="w-[150px]">
+                  <SelectTrigger className="w-full sm:w-[150px]">
                     <SelectValue placeholder="Statut" />
                   </SelectTrigger>
                   <SelectContent>
@@ -486,7 +491,7 @@ export default function AdminAdmissionsPage() {
                   </SelectContent>
                 </Select>
                 <Select value={examFilter} onValueChange={setExamFilter}>
-                  <SelectTrigger className="w-[150px]">
+                  <SelectTrigger className="w-full sm:w-[150px]">
                     <SelectValue placeholder="Examen" />
                   </SelectTrigger>
                   <SelectContent>

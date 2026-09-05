@@ -60,38 +60,43 @@ export default function GradesPage({ teacherFilter = null }) {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    let gradesData
-    if (teacherFilter?.teacherId) {
-      gradesData = await gradeService.getByTeacherId(teacherFilter.teacherId)
-    } else {
-      gradesData = await gradeService.getAll()
-    }
-    const [s, c, sub, config] = await Promise.all([
-      studentService.getAll(),
-      classService.getAll(),
-      subjectService.getAll(),
-      academicConfigService.getConfig(),
-    ])
+    try {
+      setLoading(true)
+      let gradesData
+      if (teacherFilter?.teacherId) {
+        gradesData = await gradeService.getByTeacherId(teacherFilter.teacherId)
+      } else {
+        gradesData = await gradeService.getAll()
+      }
+      const [s, c, sub, config] = await Promise.all([
+        studentService.getAll(),
+        classService.getAll(),
+        subjectService.getAll(),
+        academicConfigService.getConfig(),
+      ])
 
-    let filteredStudents = s
-    let filteredClasses = c
-    let filteredSubjects = sub
-    setPeriods(config.periods || [])
+      let filteredStudents = s
+      let filteredClasses = c
+      let filteredSubjects = sub
+      setPeriods(config.periods || [])
 
-    if (teacherFilter?.classIds?.length) {
-      filteredClasses = c.filter((cl) => teacherFilter.classIds.includes(cl.id))
-      filteredStudents = s.filter((st) => teacherFilter.classIds.includes(st.classId))
-    }
-    if (teacherFilter?.subjectIds?.length) {
-      filteredSubjects = sub.filter((su) => teacherFilter.subjectIds.includes(su.id))
-    }
+      if (teacherFilter?.classIds?.length) {
+        filteredClasses = c.filter((cl) => teacherFilter.classIds.includes(cl.id))
+        filteredStudents = s.filter((st) => teacherFilter.classIds.includes(st.classId))
+      }
+      if (teacherFilter?.subjectIds?.length) {
+        filteredSubjects = sub.filter((su) => teacherFilter.subjectIds.includes(su.id))
+      }
 
-    setGrades(gradesData)
-    setStudents(filteredStudents)
-    setClasses(filteredClasses)
-    setSubjects(filteredSubjects)
-    setLoading(false)
+      setGrades(gradesData)
+      setStudents(filteredStudents)
+      setClasses(filteredClasses)
+      setSubjects(filteredSubjects)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [teacherFilter])
 
   useEffect(() => { load() }, [load])
@@ -262,23 +267,23 @@ export default function GradesPage({ teacherFilter = null }) {
             onPageChange={setPage}
             total={total}
             filters={
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <Select value={classFilter} onValueChange={setClassFilter}>
-                  <SelectTrigger className="w-[130px]"><SelectValue placeholder="Classe" /></SelectTrigger>
+                  <SelectTrigger className="w-full sm:w-[130px]"><SelectValue placeholder="Classe" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Classes</SelectItem>
                     {classes.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
                   </SelectContent>
                 </Select>
                 <Select value={subjectFilter} onValueChange={setSubjectFilter}>
-                  <SelectTrigger className="w-[140px]"><SelectValue placeholder="Matière" /></SelectTrigger>
+                  <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Matière" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Matières</SelectItem>
                     {subjects.map((s) => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}
                   </SelectContent>
                 </Select>
                 <Select value={typeFilter} onValueChange={setTypeFilter}>
-                  <SelectTrigger className="w-[140px]"><SelectValue placeholder="Type" /></SelectTrigger>
+                  <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Type" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Types</SelectItem>
                     {Object.entries(GRADE_TYPE_LABELS).map(([k, v]) => (
@@ -287,7 +292,7 @@ export default function GradesPage({ teacherFilter = null }) {
                   </SelectContent>
                 </Select>
                 <Select value={periodFilter} onValueChange={setPeriodFilter}>
-                  <SelectTrigger className="w-[150px]"><SelectValue placeholder="Période" /></SelectTrigger>
+                  <SelectTrigger className="w-full sm:w-[150px]"><SelectValue placeholder="Période" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Toutes périodes</SelectItem>
                     {periods.map((p) => (

@@ -23,11 +23,16 @@ export default function ParentAbsencesPage() {
 
   useEffect(() => {
     async function loadChildren() {
-      const ids = user?.studentIds || []
-      const list = await portalService.getChildren(ids)
-      setChildren(list)
-      setSelectedId(list[0]?.id || '')
-      setLoading(false)
+      try {
+        const ids = user?.studentIds || []
+        const list = await portalService.getChildren(ids)
+        setChildren(list)
+        setSelectedId(list[0]?.id || '')
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     loadChildren()
   }, [user])

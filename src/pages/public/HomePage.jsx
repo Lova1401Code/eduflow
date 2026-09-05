@@ -48,7 +48,20 @@ export default function HomePage() {
       publicService.getTestimonials(),
       publicService.getGallery(),
     ]).then(([school, director, whyChoose, levels, stats, infrastructures, news, events, testimonials, gallery]) => {
-      setData({ school, director, whyChoose, levels, stats, infrastructures, news, events, testimonials, gallery })
+      setData({
+        school,
+        director,
+        whyChoose: whyChoose || [],
+        levels: levels || [],
+        stats,
+        infrastructures: infrastructures || [],
+        news: news || [],
+        events: events || [],
+        testimonials: testimonials || [],
+        gallery: gallery || [],
+      })
+      setLoading(false)
+    }).catch(() => {
       setLoading(false)
     })
   }, [])

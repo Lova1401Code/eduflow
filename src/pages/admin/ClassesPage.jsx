@@ -29,11 +29,16 @@ export default function ClassesPage() {
   const [detailTarget, setDetailTarget] = useState(null)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [c, t] = await Promise.all([classService.getAll(), teacherService.getAll()])
-    setClasses(c)
-    setTeachers(t)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const [c, t] = await Promise.all([classService.getAll(), teacherService.getAll()])
+      setClasses(c)
+      setTeachers(t)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => { load() }, [load])

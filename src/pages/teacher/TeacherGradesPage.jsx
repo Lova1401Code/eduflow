@@ -13,22 +13,27 @@ export default function TeacherGradesPage() {
 
   useEffect(() => {
     async function load() {
-      const teacherId = user?.teacherId
-      if (!teacherId) {
+      try {
+        const teacherId = user?.teacherId
+        if (!teacherId) {
+          setLoading(false)
+          return
+        }
+        const [classes, teacher, assignedSubjects] = await Promise.all([
+          classService.getByTeacherId(teacherId),
+          teacherService.getById(teacherId),
+          assignmentService.getSubjectIdsByTeacher(teacherId),
+        ])
+        setFilter({
+          teacherId,
+          classIds: classes.map((c) => c.id),
+          subjectIds: [...new Set([...(teacher.subjectIds || []), ...assignedSubjects])],
+        })
         setLoading(false)
-        return
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
       }
-      const [classes, teacher, assignedSubjects] = await Promise.all([
-        classService.getByTeacherId(teacherId),
-        teacherService.getById(teacherId),
-        assignmentService.getSubjectIdsByTeacher(teacherId),
-      ])
-      setFilter({
-        teacherId,
-        classIds: classes.map((c) => c.id),
-        subjectIds: [...new Set([...(teacher.subjectIds || []), ...assignedSubjects])],
-      })
-      setLoading(false)
     }
     load()
   }, [user])

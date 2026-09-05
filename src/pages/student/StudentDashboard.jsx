@@ -15,9 +15,14 @@ export default function StudentDashboard() {
 
   useEffect(() => {
     async function load() {
-      const data = await portalService.getStudentContext(user?.studentId)
-      setCtx(data)
-      setLoading(false)
+      try {
+        const data = await portalService.getStudentContext(user?.studentId)
+        setCtx(data)
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     load()
   }, [user])

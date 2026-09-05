@@ -54,22 +54,27 @@ export default function TeachersPage() {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [t, s, c, allAssignments] = await Promise.all([
-      teacherService.getAll(),
-      subjectService.getAll(),
-      classService.getAll(),
-      assignmentService.getAll(),
-    ])
-    setTeachers(t)
-    setSubjects(s)
-    setClasses(c)
-    const map = {}
-    for (const a of allAssignments) {
-      ;(map[a.teacherId] ||= []).push(a)
+    try {
+      setLoading(true)
+      const [t, s, c, allAssignments] = await Promise.all([
+        teacherService.getAll(),
+        subjectService.getAll(),
+        classService.getAll(),
+        assignmentService.getAll(),
+      ])
+      setTeachers(t)
+      setSubjects(s)
+      setClasses(c)
+      const map = {}
+      for (const a of allAssignments) {
+        ;(map[a.teacherId] ||= []).push(a)
+      }
+      setAssignmentsByTeacher(map)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
     }
-    setAssignmentsByTeacher(map)
-    setLoading(false)
   }, [])
 
   useEffect(() => { load() }, [load])

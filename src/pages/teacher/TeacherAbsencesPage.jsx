@@ -43,17 +43,22 @@ export default function TeacherAbsencesPage() {
   const [attendance, setAttendance] = useState({})
 
   const loadInitial = useCallback(async () => {
-    if (!user?.teacherId) {
+    try {
+      if (!user?.teacherId) {
+        setLoading(false)
+        return
+      }
+      const [myClasses, timetable] = await Promise.all([
+        classService.getByTeacherId(user.teacherId),
+        timetableService.getByTeacherId(user.teacherId),
+      ])
+      setClasses(myClasses)
+      setAllSlots(timetable.slots || [])
       setLoading(false)
-      return
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
     }
-    const [myClasses, timetable] = await Promise.all([
-      classService.getByTeacherId(user.teacherId),
-      timetableService.getByTeacherId(user.teacherId),
-    ])
-    setClasses(myClasses)
-    setAllSlots(timetable.slots || [])
-    setLoading(false)
   }, [user])
 
   useEffect(() => { loadInitial() }, [loadInitial])

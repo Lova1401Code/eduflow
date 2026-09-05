@@ -20,7 +20,9 @@ export default function ContactPage() {
   useEffect(() => {
     Promise.all([publicService.getSchool(), publicService.getFaq()]).then(([s, f]) => {
       setSchool(s)
-      setFaq(f.slice(0, 5))
+      setFaq((f || []).slice(0, 5))
+      setLoading(false)
+    }).catch(() => {
       setLoading(false)
     })
   }, [])

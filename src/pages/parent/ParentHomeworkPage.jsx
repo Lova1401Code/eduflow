@@ -54,6 +54,8 @@ export default function ParentHomeworkPage() {
       setClassNames({ [klass.id]: klass.name })
       setSubmissions(Object.fromEntries(subList.map((s) => [s.homeworkId, s])))
       setLoadingList(false)
+    }).catch(() => {
+      setLoadingList(false)
     })
     return () => {
       cancelled = true

@@ -22,16 +22,21 @@ export default function ParentBulletinsPage() {
 
   useEffect(() => {
     async function load() {
-      const [kids, config] = await Promise.all([
-        portalService.getChildren(user?.studentIds || []),
-        bulletinService.getConfig(),
-      ])
-      setChildren(kids)
-      setSelectedId(kids[0]?.id || '')
-      setPeriods(config.periods || [])
-      setPeriodMode(config.periodMode)
-      setPeriodId(config.periods?.[0]?.id || '')
-      setLoading(false)
+      try {
+        const [kids, config] = await Promise.all([
+          portalService.getChildren(user?.studentIds || []),
+          bulletinService.getConfig(),
+        ])
+        setChildren(kids)
+        setSelectedId(kids[0]?.id || '')
+        setPeriods(config.periods || [])
+        setPeriodMode(config.periodMode)
+        setPeriodId(config.periods?.[0]?.id || '')
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     load()
   }, [user])

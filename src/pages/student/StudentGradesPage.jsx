@@ -19,9 +19,14 @@ export default function StudentGradesPage() {
         setLoading(false)
         return
       }
-      const list = await portalService.getChildGrades(user.studentId)
-      setGrades(list)
-      setLoading(false)
+      try {
+        const list = await portalService.getChildGrades(user.studentId)
+        setGrades(list)
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     load()
   }, [user])

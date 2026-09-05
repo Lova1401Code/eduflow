@@ -34,10 +34,15 @@ export default function AdminUsersPage() {
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', role: ROLES.ADMIN, password: '' })
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const items = await userService.getAll()
-    setUsers(items)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const items = await userService.getAll()
+      setUsers(items)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => { load() }, [load])
@@ -152,7 +157,7 @@ export default function AdminUsersPage() {
                             value={u.role}
                             onValueChange={(v) => handleRoleChange(u.id, v)}
                           >
-                            <SelectTrigger className="h-7 w-[120px] text-xs">
+                            <SelectTrigger className="h-7 w-full sm:w-[120px] text-xs">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>

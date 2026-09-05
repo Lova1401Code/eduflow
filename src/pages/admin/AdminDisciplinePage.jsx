@@ -207,7 +207,7 @@ export default function AdminDisciplinePage() {
         total={total}
         filters={
           <Select value={targetFilter} onValueChange={setTargetFilter}>
-            <SelectTrigger className="w-[200px]">
+            <SelectTrigger className="w-full sm:w-[200px]">
               <SelectValue placeholder="Destinataires" />
             </SelectTrigger>
             <SelectContent>

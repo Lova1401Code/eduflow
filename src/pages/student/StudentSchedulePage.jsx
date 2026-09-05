@@ -23,9 +23,14 @@ export default function StudentSchedulePage() {
         setLoading(false)
         return
       }
-      const data = await portalService.getStudentSchedule(user.studentId)
-      setSchedule(data)
-      setLoading(false)
+      try {
+        const data = await portalService.getStudentSchedule(user.studentId)
+        setSchedule(data)
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     load()
   }, [user])

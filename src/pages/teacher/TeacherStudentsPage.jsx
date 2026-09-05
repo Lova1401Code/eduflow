@@ -22,17 +22,22 @@ export default function TeacherStudentsPage() {
 
   useEffect(() => {
     async function load() {
-      const teacherId = user?.teacherId
-      if (!teacherId) {
+      try {
+        const teacherId = user?.teacherId
+        if (!teacherId) {
+          setLoading(false)
+          return
+        }
+        const myClasses = await classService.getByTeacherId(teacherId)
+        const classIds = myClasses.map((c) => c.id)
+        const myStudents = await studentService.getByClassIds(classIds)
+        setClasses(myClasses)
+        setStudents(myStudents)
         setLoading(false)
-        return
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
       }
-      const myClasses = await classService.getByTeacherId(teacherId)
-      const classIds = myClasses.map((c) => c.id)
-      const myStudents = await studentService.getByClassIds(classIds)
-      setClasses(myClasses)
-      setStudents(myStudents)
-      setLoading(false)
     }
     load()
   }, [user])

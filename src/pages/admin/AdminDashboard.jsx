@@ -106,7 +106,9 @@ export default function AdminDashboard() {
         })
         setLoading(false)
       }
-    )
+    ).catch(() => {
+      setLoading(false)
+    })
   }, [])
 
   if (loading) return <LoadingSpinner />

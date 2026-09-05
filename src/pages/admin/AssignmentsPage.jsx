@@ -36,18 +36,23 @@ export default function AssignmentsPage() {
   const [deleting, setDeleting] = useState(false)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [a, t, c, s] = await Promise.all([
-      assignmentService.getAll(),
-      teacherService.getAll(),
-      classService.getAll(),
-      subjectService.getAll(),
-    ])
-    setAssignments(a)
-    setTeachers(t)
-    setClasses(c)
-    setSubjects(s)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const [a, t, c, s] = await Promise.all([
+        assignmentService.getAll(),
+        teacherService.getAll(),
+        classService.getAll(),
+        subjectService.getAll(),
+      ])
+      setAssignments(a)
+      setTeachers(t)
+      setClasses(c)
+      setSubjects(s)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => { load() }, [load])
@@ -193,9 +198,9 @@ export default function AssignmentsPage() {
         onPageChange={setPage}
         total={total}
         filters={
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <Select value={teacherFilter} onValueChange={setTeacherFilter}>
-              <SelectTrigger className="w-[180px]"><SelectValue placeholder="Enseignant" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[180px]"><SelectValue placeholder="Enseignant" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Tous les enseignants</SelectItem>
                 {teachers.map((t) => (
@@ -204,7 +209,7 @@ export default function AssignmentsPage() {
               </SelectContent>
             </Select>
             <Select value={classFilter} onValueChange={setClassFilter}>
-              <SelectTrigger className="w-[150px]"><SelectValue placeholder="Classe" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[150px]"><SelectValue placeholder="Classe" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Toutes les classes</SelectItem>
                 {classes.map((c) => (

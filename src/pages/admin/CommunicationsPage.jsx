@@ -25,11 +25,16 @@ export default function CommunicationsPage() {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [list, s] = await Promise.all([deliveryService.getAll(), deliveryService.getStats()])
-    setItems(list)
-    setStats(s)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const [list, s] = await Promise.all([deliveryService.getAll(), deliveryService.getStats()])
+      setItems(list)
+      setStats(s)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => { load() }, [load])
@@ -103,7 +108,7 @@ export default function CommunicationsPage() {
         total={total}
         filters={
           <Select value={channelFilter} onValueChange={setChannelFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <SelectValue placeholder="Canal" />
             </SelectTrigger>
             <SelectContent>

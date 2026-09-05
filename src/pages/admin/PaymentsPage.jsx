@@ -82,22 +82,27 @@ export default function PaymentsPage() {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [p, s, c, config, pending] = await Promise.all([
-      paymentService.getAll(),
-      studentService.getAll(),
-      classService.getAll(),
-      academicConfigService.getConfig(),
-      paymentService.getPendingReconciliation(),
-    ])
-    setPayments(p)
-    setStudents(s)
-    setClasses(c)
-    setPeriods(config.periods || [])
-    setTuition(config.tuition || {})
-    setSchoolName(config.schoolName || '')
-    setPendingCount(pending.length)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const [p, s, c, config, pending] = await Promise.all([
+        paymentService.getAll(),
+        studentService.getAll(),
+        classService.getAll(),
+        academicConfigService.getConfig(),
+        paymentService.getPendingReconciliation(),
+      ])
+      setPayments(p)
+      setStudents(s)
+      setClasses(c)
+      setPeriods(config.periods || [])
+      setTuition(config.tuition || {})
+      setSchoolName(config.schoolName || '')
+      setPendingCount(pending.length)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => { load() }, [load])
@@ -374,23 +379,23 @@ export default function PaymentsPage() {
         onPageChange={setPage}
         total={total}
         filters={
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <Select value={classFilter} onValueChange={setClassFilter}>
-              <SelectTrigger className="w-[140px]"><SelectValue placeholder="Classe" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Classe" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Toutes classes</SelectItem>
                 {classes.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
               </SelectContent>
             </Select>
             <Select value={periodFilter} onValueChange={setPeriodFilter}>
-              <SelectTrigger className="w-[160px]"><SelectValue placeholder="Période" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[160px]"><SelectValue placeholder="Période" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Toutes périodes</SelectItem>
                 {periods.map((p) => <SelectItem key={p.id} value={p.id}>{p.label}</SelectItem>)}
               </SelectContent>
             </Select>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[140px]"><SelectValue placeholder="Statut" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Statut" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Tous statuts</SelectItem>
                 <SelectItem value="payé">Payé</SelectItem>

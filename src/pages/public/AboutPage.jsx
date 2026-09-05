@@ -20,7 +20,17 @@ export default function AboutPage() {
       publicService.getInfrastructures(),
       publicService.getSchool(),
     ]).then(([about, team, administration, orgChart, partners, infrastructures, school]) => {
-      setData({ about, team, administration, orgChart, partners, infrastructures, school })
+      setData({
+        about,
+        team: team || [],
+        administration: administration || [],
+        orgChart: orgChart || [],
+        partners: partners || [],
+        infrastructures: infrastructures || [],
+        school,
+      })
+      setLoading(false)
+    }).catch(() => {
       setLoading(false)
     })
   }, [])

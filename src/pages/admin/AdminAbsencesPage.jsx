@@ -65,22 +65,27 @@ export default function AdminAbsencesPage() {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [a, s, c, sub, t, pending] = await Promise.all([
-      absenceService.getAll(),
-      studentService.getAll(),
-      classService.getAll(),
-      subjectService.getAll(),
-      teacherService.getAll(),
-      absenceService.getPendingJustifications(),
-    ])
-    setAbsences(a)
-    setStudents(s)
-    setClasses(c)
-    setSubjects(sub)
-    setTeachers(t)
-    setPendingJustifications(pending)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const [a, s, c, sub, t, pending] = await Promise.all([
+        absenceService.getAll(),
+        studentService.getAll(),
+        classService.getAll(),
+        subjectService.getAll(),
+        teacherService.getAll(),
+        absenceService.getPendingJustifications(),
+      ])
+      setAbsences(a)
+      setStudents(s)
+      setClasses(c)
+      setSubjects(sub)
+      setTeachers(t)
+      setPendingJustifications(pending)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => { load() }, [load])
@@ -334,23 +339,23 @@ export default function AdminAbsencesPage() {
         onPageChange={setPage}
         total={total}
         filters={
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <Select value={classFilter} onValueChange={setClassFilter}>
-              <SelectTrigger className="w-[130px]"><SelectValue placeholder="Classe" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[130px]"><SelectValue placeholder="Classe" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Classes</SelectItem>
                 {classes.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
               </SelectContent>
             </Select>
             <Select value={subjectFilter} onValueChange={setSubjectFilter}>
-              <SelectTrigger className="w-[140px]"><SelectValue placeholder="Matière" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Matière" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Matières</SelectItem>
                 {subjects.map((s) => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}
               </SelectContent>
             </Select>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[140px]"><SelectValue placeholder="Statut" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Statut" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Statuts</SelectItem>
                 {Object.entries(ABSENCE_STATUS_LABELS).map(([k, v]) => (
@@ -359,7 +364,7 @@ export default function AdminAbsencesPage() {
               </SelectContent>
             </Select>
             <Select value={justifiedFilter} onValueChange={setJustifiedFilter}>
-              <SelectTrigger className="w-[140px]"><SelectValue placeholder="Justifié" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Justifié" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Justification</SelectItem>
                 <SelectItem value="yes">Justifié</SelectItem>
@@ -370,14 +375,14 @@ export default function AdminAbsencesPage() {
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="w-[150px]"
+              className="w-full sm:w-[150px]"
               placeholder="Date début"
             />
             <Input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="w-[150px]"
+              className="w-full sm:w-[150px]"
               placeholder="Date fin"
             />
           </div>

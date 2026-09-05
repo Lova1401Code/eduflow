@@ -32,32 +32,37 @@ export default function TeacherHomeworkPage() {
   const [viewSubmissions, setViewSubmissions] = useState([])
 
   const load = useCallback(async () => {
-    const teacherId = user?.teacherId
-    if (!teacherId) {
+    try {
+      const teacherId = user?.teacherId
+      if (!teacherId) {
+        setLoading(false)
+        return
+      }
+      setLoading(true)
+      const [cls, teacher, allSubjects, list, assignedSubjects, students] = await Promise.all([
+        classService.getByTeacherId(teacherId),
+        teacherService.getById(teacherId),
+        subjectService.getAll(),
+        homeworkService.getByTeacherId(teacherId),
+        assignmentService.getSubjectIdsByTeacher(teacherId),
+        studentService.getAll(),
+      ])
+      const allowedIds = new Set([...(teacher.subjectIds || []), ...assignedSubjects])
+      const allowedSubjects = allSubjects.filter((s) => allowedIds.has(s.id))
+      setClasses(cls)
+      setSubjects(allowedSubjects)
+      setHomeworks(list)
+      setClassNames(Object.fromEntries(cls.map((c) => [c.id, c.name])))
+      setSubjectNames(Object.fromEntries(allSubjects.map((s) => [s.id, s.name])))
+      setStudentNames(
+        Object.fromEntries(students.map((s) => [s.id, `${s.firstName} ${s.lastName}`]))
+      )
+      setSubmissionCounts(homeworkService.getSubmissionCounts(list.map((h) => h.id)))
       setLoading(false)
-      return
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
     }
-    setLoading(true)
-    const [cls, teacher, allSubjects, list, assignedSubjects, students] = await Promise.all([
-      classService.getByTeacherId(teacherId),
-      teacherService.getById(teacherId),
-      subjectService.getAll(),
-      homeworkService.getByTeacherId(teacherId),
-      assignmentService.getSubjectIdsByTeacher(teacherId),
-      studentService.getAll(),
-    ])
-    const allowedIds = new Set([...(teacher.subjectIds || []), ...assignedSubjects])
-    const allowedSubjects = allSubjects.filter((s) => allowedIds.has(s.id))
-    setClasses(cls)
-    setSubjects(allowedSubjects)
-    setHomeworks(list)
-    setClassNames(Object.fromEntries(cls.map((c) => [c.id, c.name])))
-    setSubjectNames(Object.fromEntries(allSubjects.map((s) => [s.id, s.name])))
-    setStudentNames(
-      Object.fromEntries(students.map((s) => [s.id, `${s.firstName} ${s.lastName}`]))
-    )
-    setSubmissionCounts(homeworkService.getSubmissionCounts(list.map((h) => h.id)))
-    setLoading(false)
   }, [user])
 
   useEffect(() => {

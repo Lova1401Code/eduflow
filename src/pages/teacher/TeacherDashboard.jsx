@@ -20,33 +20,38 @@ export default function TeacherDashboard() {
 
   useEffect(() => {
     async function load() {
-      const teacherId = user?.teacherId
-      if (!teacherId) {
-        setLoading(false)
-        return
-      }
-      const classes = await classService.getByTeacherId(teacherId)
-      const classIds = classes.map((c) => c.id)
-      const students = await studentService.getByClassIds(classIds)
-      const [grades, config] = await Promise.all([
-        gradeService.getByTeacherId(teacherId),
-        academicConfigService.getConfig(),
-      ])
-      const period = getActivePeriod(config.periods || [])
-      const gradesThisPeriod = grades.filter((g) => isInPeriod(g.date, period)).length
+      try {
+        const teacherId = user?.teacherId
+        if (!teacherId) {
+          setLoading(false)
+          return
+        }
+        const classes = await classService.getByTeacherId(teacherId)
+        const classIds = classes.map((c) => c.id)
+        const students = await studentService.getByClassIds(classIds)
+        const [grades, config] = await Promise.all([
+          gradeService.getByTeacherId(teacherId),
+          academicConfigService.getConfig(),
+        ])
+        const period = getActivePeriod(config.periods || [])
+        const gradesThisPeriod = grades.filter((g) => isInPeriod(g.date, period)).length
 
-      setStats({
-        classes: classes.length,
-        students: students.length,
-        gradesThisPeriod,
-        periodLabel: period?.label || '',
-      })
-      setRecentGrades(
-        [...grades]
-          .sort((a, b) => new Date(b.date) - new Date(a.date))
-          .slice(0, 5)
-      )
-      setLoading(false)
+        setStats({
+          classes: classes.length,
+          students: students.length,
+          gradesThisPeriod,
+          periodLabel: period?.label || '',
+        })
+        setRecentGrades(
+          [...grades]
+            .sort((a, b) => new Date(b.date) - new Date(a.date))
+            .slice(0, 5)
+        )
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     load()
   }, [user])

@@ -13,8 +13,10 @@ export default function StaffPage() {
 
   useEffect(() => {
     Promise.all([publicService.getAdministration(), publicService.getTeam()]).then(([a, t]) => {
-      setAdmin(a)
-      setTeachers(t)
+      setAdmin(a || [])
+      setTeachers(t || [])
+      setLoading(false)
+    }).catch(() => {
       setLoading(false)
     })
   }, [])

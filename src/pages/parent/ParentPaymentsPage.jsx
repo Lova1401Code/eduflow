@@ -46,14 +46,19 @@ export default function ParentPaymentsPage() {
   useEffect(() => {
     async function loadChildren() {
       const ids = user?.studentIds || []
-      const [list, cfg] = await Promise.all([
-        portalService.getChildren(ids),
-        academicConfigService.getConfig(),
-      ])
-      setChildren(list)
-      setConfig(cfg)
-      setSelectedId(list[0]?.id || '')
-      setLoading(false)
+      try {
+        const [list, cfg] = await Promise.all([
+          portalService.getChildren(ids),
+          academicConfigService.getConfig(),
+        ])
+        setChildren(list)
+        setConfig(cfg)
+        setSelectedId(list[0]?.id || '')
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     loadChildren()
   }, [user])
@@ -73,7 +78,7 @@ export default function ParentPaymentsPage() {
         setPayments(list)
         setBalance(bal)
       }
-    })
+    }).catch(() => {})
     return () => {
       cancelled = true
     }

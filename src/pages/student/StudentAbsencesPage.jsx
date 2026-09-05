@@ -26,13 +26,18 @@ export default function StudentAbsencesPage() {
         setLoading(false)
         return
       }
-      const [abs, subs] = await Promise.all([
-        absenceService.getByStudentId(user.studentId),
-        subjectService.getAll(),
-      ])
-      setAbsences(abs)
-      setSubjects(subs)
-      setLoading(false)
+      try {
+        const [abs, subs] = await Promise.all([
+          absenceService.getByStudentId(user.studentId),
+          subjectService.getAll(),
+        ])
+        setAbsences(abs)
+        setSubjects(subs)
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     load()
   }, [user])

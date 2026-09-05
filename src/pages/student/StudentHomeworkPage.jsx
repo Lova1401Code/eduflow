@@ -28,18 +28,23 @@ export default function StudentHomeworkPage() {
       setLoading(false)
       return
     }
-    const student = await studentService.getById(studentId)
-    const [list, klass, subjects, subList] = await Promise.all([
-      homeworkService.getByClassId(student.classId),
-      classService.getById(student.classId),
-      subjectService.getAll(),
-      homeworkService.getSubmissionsByStudent(studentId),
-    ])
-    setHomeworks(list)
-    setClassNames({ [klass.id]: klass.name })
-    setSubjectNames(Object.fromEntries(subjects.map((s) => [s.id, s.name])))
-    setSubmissions(Object.fromEntries(subList.map((s) => [s.homeworkId, s])))
-    setLoading(false)
+    try {
+      const student = await studentService.getById(studentId)
+      const [list, klass, subjects, subList] = await Promise.all([
+        homeworkService.getByClassId(student.classId),
+        classService.getById(student.classId),
+        subjectService.getAll(),
+        homeworkService.getSubmissionsByStudent(studentId),
+      ])
+      setHomeworks(list)
+      setClassNames({ [klass.id]: klass.name })
+      setSubjectNames(Object.fromEntries(subjects.map((s) => [s.id, s.name])))
+      setSubmissions(Object.fromEntries(subList.map((s) => [s.homeworkId, s])))
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [studentId])
 
   useEffect(() => {

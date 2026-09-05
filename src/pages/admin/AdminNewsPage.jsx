@@ -56,9 +56,14 @@ export default function AdminNewsPage() {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    setNews(await newsService.getAll())
-    setLoading(false)
+    try {
+      setLoading(true)
+      setNews(await newsService.getAll())
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => { load() }, [load])
@@ -195,7 +200,7 @@ export default function AdminNewsPage() {
         total={total}
         filters={
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="Catégorie" />
             </SelectTrigger>
             <SelectContent>

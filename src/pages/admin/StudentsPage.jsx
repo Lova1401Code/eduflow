@@ -53,11 +53,16 @@ export default function StudentsPage() {
   const debouncedSearch = useDebounce(search)
 
   const load = useCallback(async () => {
-    setLoading(true)
-    const [s, c] = await Promise.all([studentService.getAll(), classService.getAll()])
-    setStudents(s)
-    setClasses(c)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const [s, c] = await Promise.all([studentService.getAll(), classService.getAll()])
+      setStudents(s)
+      setClasses(c)
+      setLoading(false)
+    } catch (e) {
+      console.error('load error:', e)
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => {
@@ -262,9 +267,9 @@ export default function StudentsPage() {
         onPageChange={setPage}
         total={total}
         filters={
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <Select value={classFilter} onValueChange={setClassFilter}>
-              <SelectTrigger className="w-[140px]">
+              <SelectTrigger className="w-full sm:w-[140px]">
                 <SelectValue placeholder="Classe" />
               </SelectTrigger>
               <SelectContent>
@@ -275,7 +280,7 @@ export default function StudentsPage() {
               </SelectContent>
             </Select>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[140px]">
+              <SelectTrigger className="w-full sm:w-[140px]">
                 <SelectValue placeholder="Statut" />
               </SelectTrigger>
               <SelectContent>

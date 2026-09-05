@@ -15,10 +15,15 @@ export default function ParentDashboard() {
 
   useEffect(() => {
     async function load() {
-      const ids = user?.studentIds || []
-      const result = await portalService.getParentDashboard(ids)
-      setData(result)
-      setLoading(false)
+      try {
+        const ids = user?.studentIds || []
+        const result = await portalService.getParentDashboard(ids)
+        setData(result)
+        setLoading(false)
+      } catch (e) {
+        console.error('load error:', e)
+        setLoading(false)
+      }
     }
     load()
   }, [user])
