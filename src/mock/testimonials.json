@@ -5,7 +5,7 @@
     "role": "Parent d'élève",
     "type": "parent",
     "content": "L'école accompagne vraiment mon fils. Les enseignants sont à l'écoute et la communication avec les parents est excellente.",
-    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80"
+    "avatar": "/images/avatar-student-2.jpg"
   },
   {
     "id": "tst-002",
@@ -13,7 +13,7 @@
     "role": "Élève — Terminale C",
     "type": "eleve",
     "content": "Les cours sont stimulants et les professeurs nous préparent sérieusement au bac. Je me sens prêt pour mes études.",
-    "avatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80"
+    "avatar": "/images/avatar-student-1.jpg"
   },
   {
     "id": "tst-003",
@@ -21,6 +21,6 @@
     "role": "Ancienne élève — Médecine",
     "type": "ancien",
     "content": "Grâce à EduFlow, j'ai obtenu mon bac avec mention et intégré la faculté de médecine. Une école qui marque pour la vie.",
-    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+    "avatar": "/images/avatar-student-3.jpg"
   }
 ]

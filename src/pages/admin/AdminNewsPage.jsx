@@ -28,7 +28,7 @@ const CATEGORIES = [
 ]
 
 const DEFAULT_IMAGE =
-  'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80'
+  '/images/hero-campus.jpg'
 
 const emptyForm = {
   title: '',

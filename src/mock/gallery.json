@@ -4,91 +4,91 @@
     "title": "Cour de récréation",
     "category": "vie-scolaire",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-1.jpg"
   },
   {
     "id": "gal-002",
     "title": "Travail en classe",
     "category": "vie-scolaire",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-classroom.jpg"
   },
   {
     "id": "gal-003",
     "title": "Match de basket",
     "category": "sport",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-sport.jpg"
   },
   {
     "id": "gal-004",
     "title": "Athlétisme",
     "category": "sport",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1517649763962-0c623066027b?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-sport.jpg"
   },
   {
     "id": "gal-005",
     "title": "Remise des diplômes",
     "category": "ceremonies",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/news-3.jpg"
   },
   {
     "id": "gal-006",
     "title": "Cérémonie de rentrée",
     "category": "ceremonies",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/about-hero.jpg"
   },
   {
     "id": "gal-007",
     "title": "Sortie au Parc Tsarasaotra",
     "category": "excursions",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-1.jpg"
   },
   {
     "id": "gal-008",
     "title": "Visite musée",
     "category": "excursions",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-2.jpg"
   },
   {
     "id": "gal-009",
     "title": "Club robotique",
     "category": "clubs",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-computer.jpg"
   },
   {
     "id": "gal-010",
     "title": "Club théâtre",
     "category": "clubs",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-3.jpg"
   },
   {
     "id": "gal-011",
     "title": "Diplômés 2025",
     "category": "remise-des-diplomes",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-5.jpg"
   },
   {
     "id": "gal-012",
     "title": "Semaine culturelle malgache",
     "category": "journees-culturelles",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-3.jpg"
   },
   {
     "id": "gal-013",
     "title": "Présentation du campus (vidéo)",
     "category": "vie-scolaire",
     "type": "video",
-    "image": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/hero-campus.jpg",
     "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
@@ -96,7 +96,7 @@
     "title": "Journée sportive (vidéo)",
     "category": "sport",
     "type": "video",
-    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-sport.jpg",
     "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
@@ -104,6 +104,6 @@
     "title": "Laboratoire de sciences",
     "category": "vie-scolaire",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/level-college.jpg"
   }
 ]

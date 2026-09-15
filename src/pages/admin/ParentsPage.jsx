@@ -26,7 +26,7 @@ const emptyForm = {
   gender: 'F',
   email: '',
   phone: '',
-  photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
+  photo: '/images/avatar-parent-1.jpg',
   address: '',
   occupation: '',
   studentIds: [],

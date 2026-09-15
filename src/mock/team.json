@@ -4,7 +4,7 @@
     "name": "Jean Rakoto",
     "role": "Enseignant de Mathématiques",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "bio": "15 ans d'expérience au lycée, passionné par l'accompagnement des séries C et D."
   },
   {
@@ -12,7 +12,7 @@
     "name": "Sophie Martin",
     "role": "Enseignante de Français",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Spécialiste de littérature et d'expression écrite au collège et lycée."
   },
   {
@@ -20,7 +20,7 @@
     "name": "Andry Razafy",
     "role": "Enseignant de SVT",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "bio": "Responsable du laboratoire de sciences et des projets écologiques."
   },
   {
@@ -28,7 +28,7 @@
     "name": "Claire Moreau",
     "role": "Enseignante d'Anglais",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Prépare les élèves aux certifications linguistiques internationales."
   },
   {
@@ -36,7 +36,7 @@
     "name": "Hery Dupont",
     "role": "Enseignant d'Histoire-Géo",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "bio": "Passionné par l'histoire de Madagascar et l'éducation civique."
   },
   {
@@ -44,7 +44,7 @@
     "name": "Nomena Ravelo",
     "role": "Enseignante Primaire",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Spécialisée dans l'apprentissage de la lecture au CP et CE1."
   }
 ]

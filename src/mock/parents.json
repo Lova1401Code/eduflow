@@ -6,7 +6,7 @@
     "gender": "F",
     "phone": "+261 34 15 953 11",
     "email": "parent@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "address": "10 Rue de l'Indépendance, Antananarivo",
     "occupation": "Commerçante",
     "studentIds": [
@@ -21,7 +21,7 @@
     "gender": "M",
     "phone": "+261 34 57 745 06",
     "email": "hasina.razafy@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "address": "11 Rue de l'Indépendance, Toamasina",
     "occupation": "Ingénieur",
     "studentIds": [
@@ -36,7 +36,7 @@
     "gender": "F",
     "phone": "+261 34 16 458 68",
     "email": "mialy.martin@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "address": "12 Rue de l'Indépendance, Fianarantsoa",
     "occupation": "Enseignante",
     "studentIds": [
@@ -50,7 +50,7 @@
     "gender": "M",
     "phone": "+261 34 27 257 14",
     "email": "tojo.andriana@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "address": "13 Rue de l'Indépendance, Antsirabe",
     "occupation": "Médecin",
     "studentIds": [
@@ -65,7 +65,7 @@
     "gender": "F",
     "phone": "+261 34 19 122 92",
     "email": "fanja.ravelo@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "address": "14 Rue de l'Indépendance, Mahajanga",
     "occupation": "Avocate",
     "studentIds": [

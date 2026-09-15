@@ -10,7 +10,7 @@
       "subj-001",
       "subj-002"
     ],
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2010-01-15"
   },
@@ -25,7 +25,7 @@
       "subj-002",
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2011-02-15"
   },
@@ -39,7 +39,7 @@
     "subjectIds": [
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2012-03-15"
   },
@@ -54,7 +54,7 @@
       "subj-004",
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2013-04-15"
   },
@@ -68,7 +68,7 @@
     "subjectIds": [
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2014-05-15"
   },
@@ -83,7 +83,7 @@
       "subj-006",
       "subj-001"
     ],
-    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2015-06-15"
   },
@@ -97,7 +97,7 @@
     "subjectIds": [
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2016-07-15"
   },
@@ -112,7 +112,7 @@
       "subj-008",
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2017-08-15"
   },
@@ -126,7 +126,7 @@
     "subjectIds": [
       "subj-001"
     ],
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2018-09-15"
   },
@@ -141,7 +141,7 @@
       "subj-002",
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2010-01-15"
   },
@@ -155,7 +155,7 @@
     "subjectIds": [
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2011-02-15"
   },
@@ -170,7 +170,7 @@
       "subj-004",
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2012-03-15"
   },
@@ -184,7 +184,7 @@
     "subjectIds": [
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2013-04-15"
   },
@@ -199,7 +199,7 @@
       "subj-006",
       "subj-001"
     ],
-    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2014-05-15"
   },
@@ -213,7 +213,7 @@
     "subjectIds": [
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2015-06-15"
   },
@@ -228,7 +228,7 @@
       "subj-008",
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2016-07-15"
   },
@@ -242,7 +242,7 @@
     "subjectIds": [
       "subj-001"
     ],
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2017-08-15"
   },
@@ -257,7 +257,7 @@
       "subj-002",
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2018-09-15"
   },
@@ -271,7 +271,7 @@
     "subjectIds": [
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2010-01-15"
   },
@@ -286,7 +286,7 @@
       "subj-004",
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2011-02-15"
   }

@@ -3,36 +3,36 @@
     "id": "infra-001",
     "name": "Bibliothèque",
     "description": "Plus de 8 000 ouvrages, espaces de lecture et accès numérique.",
-    "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-library.jpg"
   },
   {
     "id": "infra-002",
     "name": "Laboratoire",
     "description": "Laboratoires de sciences équipés pour les travaux pratiques.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/level-college.jpg"
   },
   {
     "id": "infra-003",
     "name": "Salle informatique",
     "description": "40 postes modernisés pour l'initiation au numérique.",
-    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-computer.jpg"
   },
   {
     "id": "infra-004",
     "name": "Terrain de sport",
     "description": "Terrain multisports et espaces pour l'éducation physique.",
-    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-sport.jpg"
   },
   {
     "id": "infra-005",
     "name": "Salle de classe",
     "description": "Salles lumineuses, climatisées et adaptées au travail en groupe.",
-    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-classroom.jpg"
   },
   {
     "id": "infra-006",
     "name": "Cantine",
     "description": "Restauration équilibrée préparée sur place chaque jour.",
-    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-canteen.jpg"
   }
 ]

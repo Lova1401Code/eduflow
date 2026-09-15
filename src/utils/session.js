@@ -1,12 +1,5 @@
-import { STORAGE_KEYS } from '@/utils/storage'
-
-export const SESSION_DURATION_MS = 30 * 60 * 1000 // 30 minutes ±
-
-export const IDLE_TIMEOUT_MS = 3 * 60 * 1000 // déconnexion auto après inactivité
-
-export function issueToken(userId) {
-  return `${userId}-${crypto.randomUUID()}`
-}
+export const SESSION_DURATION_MS = 30 * 60 * 1000 // 30 minutes (UX timer)
+export const IDLE_TIMEOUT_MS = 3 * 60 * 1000 // auto-logout after inactivity
 
 export function sessionExpiresIn(session) {
   if (!session?.expiresAt) return 0
@@ -20,5 +13,5 @@ export function isSessionExpired(session) {
 }
 
 export function clearSession() {
-  localStorage.removeItem(STORAGE_KEYS.SESSION)
+  localStorage.removeItem('eduflow_session')
 }

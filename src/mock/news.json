@@ -7,7 +7,7 @@
     "content": "L'École Privée EduFlow ouvre ses portes pour une nouvelle année riche en apprentissages.\n\nPrimaires, collégiens et lycéens ont été accueillis par l'équipe pédagogique dans un campus prêt à les accompagner vers la réussite.\n\nNous souhaitons à chaque famille une excellente année scolaire.",
     "category": "Actualités",
     "date": "2026-09-07",
-    "image": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/hero-campus.jpg",
     "author": "Direction"
   },
   {
@@ -18,7 +18,7 @@
     "content": "98 % de réussite pour nos terminales, un record pour l'établissement.\n\nToutes les séries (A, C, D, L, OSE) ont affiché d'excellents résultats, avec une forte proportion de mentions.\n\nFélicitations à nos élèves et à leurs enseignants.",
     "category": "Résultats",
     "date": "2025-07-20",
-    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/about-hero.jpg",
     "author": "Proviseur"
   },
   {
@@ -29,7 +29,7 @@
     "content": "Nos élèves brillent au concours national de mathématiques.\n\nTrois lycéens de la série C ont remporté des médailles d'or, confirmant la qualité de notre enseignement scientifique.",
     "category": "Concours",
     "date": "2026-03-15",
-    "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/serie-c.jpg",
     "author": "Département Sciences"
   },
   {
@@ -40,7 +40,7 @@
     "content": "Venez découvrir nos cycles, laboratoires et équipes pédagogiques.\n\nVisites guidées, ateliers et entretiens avec la direction seront organisés toute la journée.",
     "category": "Événements",
     "date": "2026-03-01",
-    "image": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/about-hero.jpg",
     "author": "Communication"
   },
   {
@@ -51,7 +51,7 @@
     "content": "Publication officielle des dates de vacances pour l'année 2026–2027.\n\nLes familles sont invitées à consulter le calendrier scolaire disponible en téléchargement.",
     "category": "Communiqués",
     "date": "2026-08-20",
-    "image": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/news-2.jpg",
     "author": "Secrétariat"
   },
   {
@@ -62,7 +62,7 @@
     "content": "Les classes de CM2 et 6ème ont découvert la biodiversité locale.\n\nCette sortie s'inscrit dans notre programme d'éducation à l'environnement.",
     "category": "Sorties pédagogiques",
     "date": "2026-04-12",
-    "image": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/gallery-1.jpg",
     "author": "Vie scolaire"
   },
   {
@@ -73,7 +73,7 @@
     "content": "Danses, chants et expositions pour célébrer notre patrimoine.\n\nToute la communauté éducative a participé à cette semaine festive.",
     "category": "Événements",
     "date": "2026-05-10",
-    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/gallery-3.jpg",
     "author": "Clubs culturels"
   },
   {
@@ -84,7 +84,7 @@
     "content": "40 postes équipés pour renforcer l'enseignement numérique.\n\nTous les cycles bénéficieront de sessions d'initiation adaptées.",
     "category": "Actualités",
     "date": "2026-02-18",
-    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-computer.jpg",
     "author": "Direction"
   },
   {
@@ -95,7 +95,7 @@
     "content": "L'équipe EduFlow remporte la finale régionale.\n\nBravo à nos sportifs et à leurs coachs pour cette belle performance.",
     "category": "Événements",
     "date": "2026-06-05",
-    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-sport.jpg",
     "author": "EPS"
   },
   {
@@ -106,7 +106,7 @@
     "content": "Les familles peuvent dès à présent constituer leur dossier d'admission.\n\nConsultez la page Inscriptions pour les conditions, documents et calendrier.",
     "category": "Communiqués",
     "date": "2026-03-01",
-    "image": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/gallery-2.jpg",
     "author": "Secrétariat"
   },
   {
@@ -117,7 +117,7 @@
     "content": "Une cérémonie émouvante pour célébrer la réussite de nos élèves.\n\nParents, enseignants et anciens élèves étaient réunis pour cet événement marquant.",
     "category": "Événements",
     "date": "2025-07-25",
-    "image": "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/news-3.jpg",
     "author": "Communication"
   },
   {
@@ -128,7 +128,7 @@
     "content": "Nos collégiens confirment l'excellence du cycle collège.\n\nFélicitations aux élèves de 3ème et à leurs professeurs.",
     "category": "Résultats",
     "date": "2025-07-15",
-    "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-classroom.jpg",
     "author": "Censeur"
   }
 ]

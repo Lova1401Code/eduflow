@@ -7,7 +7,7 @@ export function AuthLayout() {
       <div className="mx-auto flex min-h-screen max-w-6xl flex-col lg:flex-row">
         <div className="relative hidden flex-1 overflow-hidden lg:flex">
           <img
-            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80"
+            src="/images/auth-bg.jpg"
             alt="Campus EduFlow"
             className="absolute inset-0 h-full w-full object-cover"
           />

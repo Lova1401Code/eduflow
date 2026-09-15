@@ -11,7 +11,7 @@
   "hours": "Lun — Ven : 7h30 — 17h00",
   "hoursSaturday": "Sam : 8h00 — 12h00 (accueil administratif)",
   "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.5!2d47.5079!3d-18.8792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDUyJzQ1LjEiUyA0N8KwMzAnMjguNCJF!5e0!3m2!1sfr!2smg!4v1700000000000",
-  "heroImage": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=80",
+  "heroImage": "/images/hero-campus.jpg",
   "social": {
     "facebook": "https://facebook.com",
     "instagram": "https://instagram.com",

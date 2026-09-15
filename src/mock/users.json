@@ -7,7 +7,7 @@
     "firstName": "Marie",
     "lastName": "Andriana",
     "name": "Marie Andriana",
-    "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-teacher-3.jpg",
     "phone": "+261 34 11 222 33",
     "teacherId": null
   },
@@ -19,7 +19,7 @@
     "firstName": "Jean",
     "lastName": "Rakoto",
     "name": "Jean Rakoto",
-    "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-teacher-4.jpg",
     "phone": "+261 34 22 333 44",
     "teacherId": "tch-001"
   },
@@ -31,7 +31,7 @@
     "firstName": "Admin",
     "lastName": "EduFlow",
     "name": "Admin EduFlow",
-    "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-teacher-1.jpg",
     "phone": "+261 34 00 111 22",
     "teacherId": null
   },
@@ -43,7 +43,7 @@
     "firstName": "Soa",
     "lastName": "Rakoto",
     "name": "Soa Rakoto",
-    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-parent-1.jpg",
     "phone": "+261 34 55 666 77",
     "teacherId": null,
     "studentIds": ["stu-001", "stu-002"]
@@ -56,7 +56,7 @@
     "firstName": "Hery",
     "lastName": "Rakoto",
     "name": "Hery Rakoto",
-    "avatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-student-1.jpg",
     "phone": "+261 34 67 131 69",
     "teacherId": null,
     "studentId": "stu-001"

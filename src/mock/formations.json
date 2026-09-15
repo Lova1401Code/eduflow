@@ -5,7 +5,7 @@
     "description": "Développement web, bases de données et réseaux. Préparez-vous aux métiers du numérique.",
     "duration": "3 ans",
     "level": "Bac+3",
-    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/infra-computer.jpg",
     "icon": "Code"
   },
   {
@@ -14,7 +14,7 @@
     "description": "Management, ressources humaines et pilotage de projets d'entreprise.",
     "duration": "2 ans",
     "level": "Bac+2",
-    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/serie-ose.jpg",
     "icon": "Briefcase"
   },
   {
@@ -23,7 +23,7 @@
     "description": "Marketing digital, communication et stratégies commerciales.",
     "duration": "2 ans",
     "level": "Bac+2",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/news-1.jpg",
     "icon": "Megaphone"
   },
   {
@@ -32,7 +32,7 @@
     "description": "Comptabilité générale, fiscalité et contrôle de gestion.",
     "duration": "2 ans",
     "level": "Bac+2",
-    "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/news-2.jpg",
     "icon": "Calculator"
   },
   {
@@ -41,7 +41,7 @@
     "description": "Anglais, français professionnel et initiation au malgache académique.",
     "duration": "1 an",
     "level": "Certification",
-    "image": "https://images.unsplash.com/photo-1456513080800-b6bbe0bb4ed1?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/serie-a.jpg",
     "icon": "Languages"
   }
 ]

@@ -84,7 +84,7 @@ export function clearSession() {
   localStorage.removeItem(STORAGE_KEYS.SESSION)
 }
 
-async function request(method, path, { params, body } = {}) {
+async function request(method, path, { params, body, silent = false } = {}) {
   const url = new URL(`${BASE_URL}${path}`)
   if (params) {
     for (const [key, value] of Object.entries(params)) {
@@ -98,7 +98,7 @@ async function request(method, path, { params, body } = {}) {
   const headers = { 'Content-Type': 'application/json' }
   if (token) headers.Authorization = `Bearer ${token}`
 
-  if (serverStatusCallbacks) serverStatusCallbacks.onRequestStart();
+  if (serverStatusCallbacks && !silent) serverStatusCallbacks.onRequestStart();
 
   try {
     const response = await fetchWithTimeout(
@@ -109,8 +109,8 @@ async function request(method, path, { params, body } = {}) {
         body: body !== undefined ? JSON.stringify(body) : undefined,
       },
       {
-        onWarn: () => serverStatusCallbacks?.onWarn(),
-        onRetry: (attempt, max) => serverStatusCallbacks?.onRetry(attempt, max),
+        onWarn: silent ? undefined : () => serverStatusCallbacks?.onWarn(),
+        onRetry: silent ? undefined : (attempt, max) => serverStatusCallbacks?.onRetry(attempt, max),
       },
     );
 
@@ -129,21 +129,21 @@ async function request(method, path, { params, body } = {}) {
     return data;
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
-      if (serverStatusCallbacks) serverStatusCallbacks.onError();
+      if (serverStatusCallbacks && !silent) serverStatusCallbacks.onError();
       throw new Error('Le serveur ne repond pas. Veuillez reessayer dans un instant.');
     }
     throw err;
   } finally {
-    if (serverStatusCallbacks) serverStatusCallbacks.onRequestEnd();
+    if (serverStatusCallbacks && !silent) serverStatusCallbacks.onRequestEnd();
   }
 }
 
 export const httpClient = {
-  get: (path, params) => request('GET', path, { params }),
-  post: (path, body) => request('POST', path, { body }),
-  patch: (path, body) => request('PATCH', path, { body }),
-  put: (path, body) => request('PUT', path, { body }),
-  del: (path) => request('DELETE', path),
+  get: (path, params, options) => request('GET', path, { params, ...options }),
+  post: (path, body, options) => request('POST', path, { body, ...options }),
+  patch: (path, body, options) => request('PATCH', path, { body, ...options }),
+  put: (path, body, options) => request('PUT', path, { body, ...options }),
+  del: (path, options) => request('DELETE', path, { ...options }),
 }
 
 // No-op delay (real network latency replaces simulated delay)

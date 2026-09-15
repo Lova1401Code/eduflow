@@ -44,7 +44,7 @@ export default function AboutPage() {
     <div>
       <section className="relative overflow-hidden py-20">
         <img
-          src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80"
+          src="/images/about-hero.jpg"
           alt="École"
           className="absolute inset-0 h-full w-full object-cover"
         />

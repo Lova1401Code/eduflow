@@ -30,7 +30,7 @@ const emptyForm = {
   phone: '',
   subjectIds: [],
   assignments: [],
-  photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80',
+  photo: '/images/avatar-teacher-1.jpg',
   bio: '',
 }
 
