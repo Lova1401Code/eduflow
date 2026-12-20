@@ -1,33 +1,33 @@
 export const CALENDAR_TYPES = {
   rentree: {
     label: 'Rentrée',
-    chip: 'bg-sky-100 text-sky-800',
-    swatch: 'bg-sky-400',
-    cellTint: 'bg-sky-50/80',
+    chip: 'bg-sky text-lagoon',
+    swatch: 'bg-lagoon',
+    cellTint: 'bg-sky/70',
   },
   vacances: {
     label: 'Vacances',
-    chip: 'bg-teal-100 text-teal-800',
-    swatch: 'bg-teal-500',
-    cellTint: 'bg-teal-50/90',
+    chip: 'bg-mint text-lagoon',
+    swatch: 'bg-lagoon-light',
+    cellTint: 'bg-mint/80',
   },
   examens: {
     label: 'Examens',
-    chip: 'bg-amber-100 text-amber-900',
-    swatch: 'bg-amber-400',
-    cellTint: 'bg-amber-50/80',
+    chip: 'bg-butter text-sun-dark',
+    swatch: 'bg-sun',
+    cellTint: 'bg-butter/70',
   },
   reunion: {
     label: 'Réunion',
-    chip: 'bg-slate-200 text-slate-800',
-    swatch: 'bg-slate-400',
+    chip: 'bg-lavender text-royal',
+    swatch: 'bg-royal',
     cellTint: null,
   },
   ferie: {
     label: 'Férié',
-    chip: 'bg-rose-100 text-rose-800',
-    swatch: 'bg-rose-400',
-    cellTint: 'bg-rose-50/90',
+    chip: 'bg-rose text-sun-dark',
+    swatch: 'bg-sun-dark',
+    cellTint: 'bg-rose/80',
   },
 }
 
@@ -37,8 +37,8 @@ export function getCalendarType(type) {
   return (
     CALENDAR_TYPES[type] || {
       label: type,
-      chip: 'bg-slate-100 text-slate-700',
-      swatch: 'bg-slate-400',
+      chip: 'bg-cream-deep text-ink',
+      swatch: 'bg-ink-soft',
       cellTint: null,
     }
   )

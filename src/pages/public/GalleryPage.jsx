@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Play } from 'lucide-react'
 import { publicService } from '@/services/publicService'
-import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Lightbox } from '@/components/common/Lightbox'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
+import { PageHero } from '@/components/public/PageHero'
+import { FilterPills } from '@/components/public/FilterPills'
 import { cn } from '@/utils/cn'
 
 const categories = [
@@ -18,6 +19,9 @@ const categories = [
   { id: 'remise-des-diplomes', label: 'Remise des diplômes' },
   { id: 'journees-culturelles', label: 'Journées culturelles' },
 ]
+
+const pastels = ['bg-peach', 'bg-mint', 'bg-lavender', 'bg-sky', 'bg-butter', 'bg-rose']
+const filterItems = categories.map((cat) => ({ value: cat.id, label: cat.label }))
 
 export default function GalleryPage() {
   const [items, setItems] = useState([])
@@ -41,7 +45,7 @@ export default function GalleryPage() {
 
   const imagesOnly = useMemo(() => filtered.filter((i) => i.type !== 'video'), [filtered])
 
-  if (loading) return <LoadingSpinner className="min-h-[50vh]" />
+  if (loading) return <LoadingSpinner className="min-h-[50vh] bg-cream" />
 
   const openItem = (item) => {
     if (item.type === 'video') {
@@ -55,56 +59,50 @@ export default function GalleryPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-slate-900 to-indigo-900 py-16 text-white">
+      <PageHero
+        eyebrow="Album"
+        title="Galerie"
+        description="Photos et vidéos de la vie du campus : c'est ici que l'école prend vie."
+      />
+
+      <section className="bg-white pb-20 pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold">Galerie</h1>
-          <p className="mt-3 text-indigo-100">Photos et vidéos de la vie du campus</p>
-        </div>
-      </section>
+          <FilterPills items={filterItems} value={filter} onChange={setFilter} className="mb-10" />
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <Button
-              key={cat.id}
-              size="sm"
-              variant={filter === cat.id ? 'default' : 'outline'}
-              onClick={() => setFilter(cat.id)}
-            >
-              {cat.label}
-            </Button>
-          ))}
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item, i) => (
-            <motion.button
-              key={item.id}
-              type="button"
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.03 }}
-              className={cn('group relative overflow-hidden rounded-xl text-left shadow-sm')}
-              onClick={() => openItem(item)}
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="h-56 w-full object-cover transition group-hover:scale-105"
-              />
-              {item.type === 'video' && (
-                <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-primary">
-                    <Play className="h-6 w-6 fill-current" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((item, i) => (
+              <motion.button
+                key={item.id}
+                type="button"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * 0.03 }}
+                className={cn(
+                  'group relative overflow-hidden p-2.5 text-left shadow-md transition-transform duration-300 hover:-translate-y-1',
+                  pastels[i % pastels.length]
+                )}
+                onClick={() => openItem(item)}
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="h-56 w-full rounded-[1.6rem] object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
+                {item.type === 'video' && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-sun shadow-lg">
+                      <Play className="h-6 w-6 fill-current" />
+                    </div>
                   </div>
+                )}
+                <div className="pointer-events-none absolute bottom-4 left-4 right-4 opacity-0 transition group-hover:opacity-100">
+                  <p className="w-fit rounded-full bg-white px-4 py-1.5 text-xs font-bold text-ink shadow-md">
+                    {item.title}
+                  </p>
                 </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition group-hover:opacity-100" />
-              <div className="absolute bottom-0 left-0 p-4 text-white opacity-0 transition group-hover:opacity-100">
-                <p className="font-medium">{item.title}</p>
-              </div>
-            </motion.button>
-          ))}
+              </motion.button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -117,12 +115,12 @@ export default function GalleryPage() {
       />
 
       <Dialog open={Boolean(videoItem)} onOpenChange={(o) => !o && setVideoItem(null)}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="max-w-3xl rounded-[2rem]">
           <DialogHeader>
-            <DialogTitle>{videoItem?.title}</DialogTitle>
+            <DialogTitle className="font-display text-ink">{videoItem?.title}</DialogTitle>
           </DialogHeader>
           {videoItem?.videoUrl && (
-            <div className="aspect-video overflow-hidden rounded-xl">
+            <div className="aspect-video overflow-hidden rounded-[1.5rem]">
               <iframe
                 src={videoItem.videoUrl}
                 title={videoItem.title}

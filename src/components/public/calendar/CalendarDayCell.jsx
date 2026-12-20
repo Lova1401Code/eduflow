@@ -12,15 +12,15 @@ export function CalendarDayCell({ day, events = [] }) {
   return (
     <div
       className={cn(
-        'flex min-h-[4.5rem] flex-col gap-1 border border-slate-200 p-1.5 sm:min-h-[6.5rem] sm:p-2',
-        day.inCurrentMonth ? 'bg-white' : 'bg-slate-50/80',
+        'flex min-h-[4.5rem] flex-col gap-1 border border-cream-deep p-1.5 sm:min-h-[6.5rem] sm:p-2',
+        day.inCurrentMonth ? 'bg-white' : 'bg-cream/70',
         tint && day.inCurrentMonth && tint
       )}
     >
       <span
         className={cn(
           'text-xs font-semibold sm:text-sm',
-          day.inCurrentMonth ? 'text-slate-800' : 'text-slate-400'
+          day.inCurrentMonth ? 'text-ink' : 'text-ink/40'
         )}
       >
         {day.day}
@@ -31,7 +31,7 @@ export function CalendarDayCell({ day, events = [] }) {
           <CalendarEventChip key={`${evt.id}-${day.iso}`} event={evt} />
         ))}
         {overflow > 0 && (
-          <span className="text-[10px] font-medium text-slate-500 sm:text-xs">
+          <span className="text-[10px] font-semibold text-ink-soft sm:text-xs">
             +{overflow}
           </span>
         )}

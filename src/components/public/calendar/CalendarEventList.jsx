@@ -11,10 +11,10 @@ function formatEventRange(event) {
 export function CalendarEventList({ events, selectedEventId, onSelect }) {
   return (
     <aside className="lg:sticky lg:top-24 lg:self-start">
-      <h2 className="mb-4 text-lg font-semibold text-slate-900">
+      <h2 className="mb-4 font-display text-lg font-semibold text-ink">
         Tous les événements
       </h2>
-      <ul className="max-h-[70vh] space-y-2 overflow-y-auto pr-1">
+      <ul className="max-h-[70vh] space-y-3 overflow-y-auto pr-1">
         {events.map((event) => {
           const meta = getCalendarType(event.type)
           const selected = event.id === selectedEventId
@@ -25,35 +25,37 @@ export function CalendarEventList({ events, selectedEventId, onSelect }) {
                 type="button"
                 onClick={() => onSelect(event)}
                 className={cn(
-                  'w-full rounded-xl border px-3 py-3 text-left transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                  'w-full rounded-[1.5rem] px-4 py-3.5 text-left transition-all',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun',
                   selected
-                    ? 'border-slate-900 bg-slate-900 text-white'
-                    : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                    ? 'bg-ink text-white shadow-lg'
+                    : 'bg-white text-ink shadow-sm hover:bg-cream'
                 )}
               >
                 <div className="mb-1.5 flex items-center gap-2">
                   <span
                     className={cn(
-                      'inline-block h-2.5 w-2.5 shrink-0 rounded-sm',
-                      selected ? 'bg-white/80' : meta.swatch
+                      'inline-block h-2.5 w-2.5 shrink-0 rounded-full',
+                      selected ? 'bg-butter' : meta.swatch
                     )}
                     aria-hidden
                   />
                   <span
                     className={cn(
-                      'text-xs font-medium',
-                      selected ? 'text-slate-300' : 'text-slate-500'
+                      'text-xs font-semibold',
+                      selected ? 'text-butter' : 'text-ink-soft'
                     )}
                   >
                     {meta.label}
                   </span>
                 </div>
-                <p className="font-medium leading-snug">{event.title}</p>
+                <p className="font-display text-sm font-semibold leading-snug">
+                  {event.title}
+                </p>
                 <p
                   className={cn(
                     'mt-1 text-xs',
-                    selected ? 'text-slate-300' : 'text-slate-500'
+                    selected ? 'text-white/60' : 'text-ink-soft'
                   )}
                 >
                   {formatEventRange(event)}
@@ -62,7 +64,7 @@ export function CalendarEventList({ events, selectedEventId, onSelect }) {
                   <p
                     className={cn(
                       'mt-1 line-clamp-2 text-xs',
-                      selected ? 'text-slate-400' : 'text-slate-500'
+                      selected ? 'text-white/50' : 'text-ink-soft'
                     )}
                   >
                     {event.description}
