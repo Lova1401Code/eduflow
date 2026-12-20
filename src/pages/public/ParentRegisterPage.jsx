@@ -3,11 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { KeyRound, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import { parentService } from '@/services/parentService'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { PageHero } from '@/components/public/PageHero'
+
+const inputCls = 'h-11 rounded-2xl border-cream-deep bg-white focus-visible:ring-sun'
 
 const emptyForm = {
   firstName: '',
@@ -44,79 +44,77 @@ export default function ParentRegisterPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-indigo-600 to-violet-700 py-16 text-white">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <Badge className="mb-3 bg-white/20 text-white hover:bg-white/20">
-            <Users className="mr-1 h-3.5 w-3.5" /> Espace parents
-          </Badge>
-          <h1 className="text-4xl font-bold">Inscription parent</h1>
-          <p className="mt-3 text-indigo-100">
-            Créez votre compte pour suivre les notes, bulletins, absences et devoirs de votre enfant.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Espace parents"
+        title="Inscription parent"
+        description="Créez votre compte pour suivre les notes, bulletins, absences et devoirs de votre enfant."
+        divider="text-cream"
+      />
 
-      <section className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
-        <Card className="border-0 shadow-sm">
-          <CardHeader>
-            <CardTitle>Créer votre compte</CardTitle>
-            <CardDescription>
+      <section className="bg-cream pb-20 pt-4">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[2.5rem] bg-white p-8 shadow-md ring-1 ring-ink/5">
+            <h2 className="font-display text-2xl font-semibold text-ink">Créer votre compte</h2>
+            <p className="mt-1.5 text-sm text-ink-soft">
               Renseignez le code de liaison fourni par l&apos;établissement (visible sur la fiche élève).
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+            </p>
+            <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label>Prénom *</Label>
-                <Input required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+                <Label className="text-ink">Prénom *</Label>
+                <Input required className={inputCls} value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
               </div>
               <div className="space-y-2">
-                <Label>Nom *</Label>
-                <Input required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+                <Label className="text-ink">Nom *</Label>
+                <Input required className={inputCls} value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
               </div>
               <div className="space-y-2">
-                <Label>Email (identifiant de connexion) *</Label>
-                <Input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                <Label className="text-ink">Email (identifiant de connexion) *</Label>
+                <Input type="email" required className={inputCls} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </div>
               <div className="space-y-2">
-                <Label>Téléphone</Label>
-                <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                <Label className="text-ink">Téléphone</Label>
+                <Input className={inputCls} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
               </div>
               <div className="space-y-2 sm:col-span-2">
-                <Label>Code de liaison de l&apos;enfant *</Label>
+                <Label className="text-ink">Code de liaison de l&apos;enfant *</Label>
                 <div className="relative">
-                  <KeyRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <KeyRound className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-sun" />
                   <Input
                     required
                     placeholder="Ex. EF26-4F7K2Q"
-                    className="pl-9 font-mono uppercase"
+                    className={`pl-10 font-mono uppercase ${inputCls}`}
                     value={form.linkCode}
                     onChange={(e) => setForm({ ...form, linkCode: e.target.value })}
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Mot de passe *</Label>
-                <Input type="password" required minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+                <Label className="text-ink">Mot de passe *</Label>
+                <Input type="password" required minLength={6} className={inputCls} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
               </div>
               <div className="space-y-2">
-                <Label>Confirmer le mot de passe *</Label>
-                <Input type="password" required minLength={6} value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} />
+                <Label className="text-ink">Confirmer le mot de passe *</Label>
+                <Input type="password" required minLength={6} className={inputCls} value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} />
               </div>
               <div className="sm:col-span-2">
-                <Button type="submit" disabled={submitting} className="w-full">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-sun text-sm font-semibold text-white shadow-lg shadow-sun/25 transition-colors hover:bg-sun-dark disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Users className="h-4 w-4" />
                   {submitting ? 'Création...' : 'Créer mon compte'}
-                </Button>
+                </button>
               </div>
-              <p className="text-center text-sm text-muted-foreground sm:col-span-2">
+              <p className="text-center text-sm text-ink-soft sm:col-span-2">
                 Déjà un compte ?{' '}
-                <Link to="/login" className="text-primary hover:underline">
+                <Link to="/login" className="font-semibold text-sun hover:underline">
                   Se connecter
                 </Link>
               </p>
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </section>
     </div>
   )
