@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react'
 import { publicService } from '@/services/publicService'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
+import { PageHero } from '@/components/public/PageHero'
+import { FilterPills } from '@/components/public/FilterPills'
 import { cn } from '@/utils/cn'
+
+const pastels = [
+  { soft: 'bg-peach', role: 'text-sun' },
+  { soft: 'bg-mint', role: 'text-lagoon' },
+  { soft: 'bg-lavender', role: 'text-royal' },
+]
 
 export default function StaffPage() {
   const [admin, setAdmin] = useState([])
@@ -21,13 +27,13 @@ export default function StaffPage() {
     })
   }, [])
 
-  if (loading) return <LoadingSpinner className="min-h-[50vh]" />
+  if (loading) return <LoadingSpinner className="min-h-[50vh] bg-cream" />
 
   const tabs = [
     { id: 'direction', label: 'Direction' },
     { id: 'enseignants', label: 'Enseignants' },
     { id: 'administration', label: 'Administration' },
-  ]
+  ].map((t) => ({ value: t.id, label: t.label }))
 
   const list =
     tab === 'enseignants'
@@ -40,39 +46,42 @@ export default function StaffPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-indigo-600 to-violet-700 py-16 text-white">
+      <PageHero
+        eyebrow="L'équipe"
+        title="Notre personnel"
+        description="Direction, enseignants et administration : une équipe engagée pour la réussite des élèves."
+      />
+
+      <section className="bg-white pb-20 pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold">Personnel</h1>
-          <p className="mt-3 text-indigo-100">Direction, enseignants et administration</p>
-        </div>
-      </section>
+          <FilterPills items={tabs} value={tab} onChange={setTab} className="mb-10" />
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap gap-2">
-          {tabs.map((t) => (
-            <Button
-              key={t.id}
-              size="sm"
-              variant={tab === t.id ? 'default' : 'outline'}
-              onClick={() => setTab(t.id)}
-            >
-              {t.label}
-            </Button>
-          ))}
-        </div>
-
-        <div className={cn('grid gap-6 sm:grid-cols-2 lg:grid-cols-3')}>
-          {list.map((person) => (
-            <Card key={person.id} className="overflow-hidden border-0 shadow-sm">
-              <img src={person.photo} alt={person.name} className="h-48 w-full object-cover" />
-              <CardContent className="p-5">
-                <h2 className="font-semibold">{person.name}</h2>
-                <p className="text-sm text-primary">{person.role}</p>
-                {person.bio && <p className="mt-2 text-xs text-muted-foreground">{person.bio}</p>}
-                {person.email && <p className="mt-2 text-xs text-muted-foreground">{person.email}</p>}
-              </CardContent>
-            </Card>
-          ))}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((person, i) => {
+              const pastel = pastels[i % pastels.length]
+              return (
+                <div
+                  key={person.id}
+                  className={cn(
+                    'group overflow-hidden rounded-[2.25rem] p-3 transition-transform duration-300 hover:-translate-y-1.5',
+                    pastel.soft
+                  )}
+                >
+                  <img
+                    src={person.photo}
+                    alt={person.name}
+                    className="h-48 w-full rounded-[1.75rem] object-cover"
+                  />
+                  <div className="p-3.5">
+                    <h2 className="font-display text-lg font-semibold text-ink">{person.name}</h2>
+                    <p className={cn('text-sm font-semibold', pastel.role)}>{person.role}</p>
+                    {person.bio && <p className="mt-2 text-xs text-ink/70">{person.bio}</p>}
+                    {person.email && <p className="mt-2 text-xs font-medium text-ink/60">{person.email}</p>}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </section>
     </div>

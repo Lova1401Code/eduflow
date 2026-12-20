@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { publicService } from '@/services/publicService'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
+import { PageHero } from '@/components/public/PageHero'
+import { cn } from '@/utils/cn'
+
+const cardPastels = [
+  { soft: 'bg-peach', text: 'text-ink/80' },
+  { soft: 'bg-mint', text: 'text-ink/80' },
+  { soft: 'bg-lavender', text: 'text-ink/80' },
+  { soft: 'bg-sky', text: 'text-ink/80' },
+]
 
 export default function SeriesDetailPage() {
   const { serie } = useParams()
@@ -22,81 +28,87 @@ export default function SeriesDetailPage() {
       .finally(() => setLoading(false))
   }, [serie])
 
-  if (loading) return <LoadingSpinner className="min-h-[50vh]" />
+  if (loading) return <LoadingSpinner className="min-h-[50vh] bg-cream" />
   if (error || !data) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <p className="text-muted-foreground">{error || 'Série introuvable'}</p>
-        <Button asChild className="mt-4" variant="outline">
-          <Link to="/enseignements/lycee">Retour au lycée</Link>
-        </Button>
+      <div className="bg-cream py-20">
+        <div className="mx-auto max-w-md rounded-[2.5rem] bg-white px-8 py-12 text-center shadow-md">
+          <p className="text-ink-soft">{error || 'Série introuvable'}</p>
+          <Link
+            to="/enseignements/lycee"
+            className="mt-6 inline-flex items-center rounded-full bg-sun px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-sun-dark"
+          >
+            Retour au lycée
+          </Link>
+        </div>
       </div>
     )
   }
 
+  const cards = [
+    { label: 'Objectifs', body: data.objectives },
+    { label: 'Profil conseillé', body: data.recommendedProfile },
+  ]
+
   return (
     <div>
-      <section className="relative overflow-hidden py-20">
-        <img src={data.image} alt={data.name} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-slate-950/70" />
-        <div className="relative mx-auto max-w-7xl px-4 text-white sm:px-6 lg:px-8">
-          <Button asChild variant="ghost" className="mb-4 -ml-2 text-white hover:bg-white/10 hover:text-white">
-            <Link to="/enseignements/lycee">
-              <ArrowLeft className="h-4 w-4" /> Lycée
-            </Link>
-          </Button>
-          <Badge className="mb-3 bg-white/20 text-white hover:bg-white/20">{data.code}</Badge>
-          <h1 className="text-4xl font-bold">{data.name}</h1>
-          <p className="mt-2 text-lg text-indigo-100">{data.subtitle}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={`Série ${data.code}`}
+        title={data.name}
+        description={data.subtitle}
+        image={data.image}
+        imageAlt={data.name}
+        backTo="/enseignements/lycee"
+        backLabel="Lycée"
+      />
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <CardTitle>Objectifs</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground leading-relaxed">{data.objectives}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Profil conseillé</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground leading-relaxed">{data.recommendedProfile}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Matières principales</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
+      <section className="bg-white pb-20 pt-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            {cards.map((card, i) => (
+              <div
+                key={card.label}
+                className={cn('rounded-[2.25rem] p-7 shadow-md', cardPastels[i].soft)}
+              >
+                <h2 className="font-display text-xl font-semibold text-ink">{card.label}</h2>
+                <p className="mt-3 leading-relaxed">{card.body}</p>
+              </div>
+            ))}
+            <div className="rounded-[2.25rem] bg-cream p-7 shadow-sm">
+              <h2 className="font-display text-xl font-semibold text-ink">Matières principales</h2>
+              <div className="mt-4 flex flex-wrap gap-2">
                 {data.mainSubjects.map((s) => (
-                  <Badge key={s} variant="secondary">{s}</Badge>
+                  <span
+                    key={s}
+                    className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-ink shadow-sm"
+                  >
+                    {s}
+                  </span>
                 ))}
               </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Débouchés</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="list-inside list-disc space-y-1 text-muted-foreground">
+            </div>
+            <div className="rounded-[2.25rem] bg-cream p-7 shadow-sm">
+              <h2 className="font-display text-xl font-semibold text-ink">Débouchés</h2>
+              <ul className="mt-4 space-y-2">
                 {data.outlets.map((o) => (
-                  <li key={o}>{o}</li>
+                  <li key={o} className="flex items-start gap-2.5 text-ink/80">
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint">
+                      <Check className="h-3 w-3 text-lagoon" />
+                    </span>
+                    {o}
+                  </li>
                 ))}
               </ul>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
+
+          <Link
+            to="/inscriptions"
+            className="mt-10 inline-flex items-center rounded-full bg-sun px-8 py-4 text-base font-semibold text-white shadow-lg shadow-sun/25 transition-colors hover:bg-sun-dark"
+          >
+            S&apos;inscrire en série {data.code}
+          </Link>
         </div>
-        <Button asChild className="mt-8">
-          <Link to="/inscriptions">S&apos;inscrire en série {data.code}</Link>
-        </Button>
       </section>
     </div>
   )

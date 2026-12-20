@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { Download, FileText } from 'lucide-react'
 import { toast } from 'sonner'
 import { publicService } from '@/services/publicService'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
+import { PageHero } from '@/components/public/PageHero'
+import { cn } from '@/utils/cn'
+
+const pastels = ['bg-peach', 'bg-mint', 'bg-lavender', 'bg-sky', 'bg-butter', 'bg-rose']
 
 export default function DownloadsPage() {
   const [docs, setDocs] = useState([])
@@ -18,7 +19,7 @@ export default function DownloadsPage() {
     })
   }, [])
 
-  if (loading) return <LoadingSpinner className="min-h-[50vh]" />
+  if (loading) return <LoadingSpinner className="min-h-[50vh] bg-cream" />
 
   const handleDownload = (doc) => {
     toast.info(`Téléchargement simulé — ${doc.fileName}`)
@@ -26,35 +27,46 @@ export default function DownloadsPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-indigo-600 to-violet-700 py-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold">Téléchargements</h1>
-          <p className="mt-3 text-indigo-100">Documents utiles pour les familles</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Ressources"
+        title="Téléchargements"
+        description="Documents utiles pour les familles : formulaires, règlements et guides pratiques."
+      />
 
-      <section className="mx-auto max-w-4xl space-y-4 px-4 py-12 sm:px-6 lg:px-8">
-        {docs.map((doc) => (
-          <Card key={doc.id} className="border-0 shadow-sm">
-            <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+      <section className="bg-white pb-20 pt-10">
+        <div className="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 lg:px-8">
+          {docs.map((doc, i) => (
+            <div
+              key={doc.id}
+              className={cn(
+                'flex flex-col gap-4 rounded-[2rem] p-5 shadow-md sm:flex-row sm:items-center sm:justify-between',
+                pastels[i % pastels.length]
+              )}
+            >
+              <div className="flex gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-sun shadow-md">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
                   <div className="mb-1 flex flex-wrap items-center gap-2">
-                    <h2 className="font-semibold">{doc.title}</h2>
-                    <Badge variant="secondary">{doc.category}</Badge>
+                    <h2 className="font-display text-base font-semibold text-ink">{doc.title}</h2>
+                    <span className="rounded-full bg-white px-3 py-0.5 text-xs font-bold text-ink-soft shadow-sm">
+                      {doc.category}
+                    </span>
                   </div>
-                  <p className="text-sm text-muted-foreground">{doc.description}</p>
+                  <p className="text-sm text-ink/70">{doc.description}</p>
                 </div>
               </div>
-              <Button variant="outline" className="gap-2" onClick={() => handleDownload(doc)}>
-                <Download className="h-4 w-4" /> Télécharger
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
+              <button
+                type="button"
+                onClick={() => handleDownload(doc)}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition-all hover:shadow-md"
+              >
+                <Download className="h-4 w-4 text-sun" /> Télécharger
+              </button>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   )
