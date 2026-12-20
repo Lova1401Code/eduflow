@@ -111,7 +111,7 @@ export function TeacherLayout() {
 
   const brand = (
     <Link to="/teacher/dashboard" className="flex items-center gap-2 px-4 py-5 font-bold">
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600 text-white">
+      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sun text-white">
         <GraduationCap className="h-5 w-5" />
       </div>
       <div>

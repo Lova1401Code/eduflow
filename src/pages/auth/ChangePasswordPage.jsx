@@ -42,7 +42,7 @@ export default function ChangePasswordPage() {
 
   return (
     <div className="w-full max-w-md">
-      <Card className="border-0 shadow-xl shadow-indigo-100/50">
+      <Card className="border-0 shadow-xl shadow-ink/10">
         <CardHeader>
           <CardTitle className="text-2xl">Mot de passe temporaire</CardTitle>
           <CardDescription>

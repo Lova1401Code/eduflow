@@ -230,9 +230,9 @@ export default function TeacherAbsencesPage() {
       </div>
 
       {selectedSlot && (
-        <Card className="mb-6 border-violet-100 bg-violet-50/50">
+        <Card className="mb-6 border-mint bg-mint/50">
           <CardContent className="flex items-center gap-4 p-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-lagoon text-white">
               <CalendarClock className="h-5 w-5" />
             </div>
             <div>

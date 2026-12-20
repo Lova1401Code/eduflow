@@ -59,8 +59,8 @@ function SidebarNav({ links, onNavigate }) {
             cn(
               'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
               isActive
-                ? 'bg-sky-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-sky-50 hover:text-sky-800'
+                ? 'bg-primary text-white shadow-sm'
+                : 'text-slate-600 hover:bg-accent hover:text-accent-foreground'
             )
           }
         >
@@ -109,7 +109,7 @@ export function StudentLayout() {
 
   const brand = (
     <Link to="/student/dashboard" className="flex items-center gap-2 px-4 py-5 font-bold">
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-600 text-white">
+      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-lagoon text-white">
         <GraduationCap className="h-5 w-5" />
       </div>
       <div>

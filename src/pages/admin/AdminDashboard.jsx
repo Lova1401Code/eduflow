@@ -98,8 +98,8 @@ export default function AdminDashboard() {
         setStats({
           ...dashboardStats,
           gender: [
-            { name: 'Garçons', value: boys, fill: '#4f46e5' },
-            { name: 'Filles', value: girls, fill: '#a78bfa' },
+            { name: 'Garçons', value: boys, fill: '#17414d' },
+            { name: 'Filles', value: girls, fill: '#d3661f' },
           ],
           byLevel,
           recentActivity: activity.map((item) => ({ ...item, time: timeAgo(item.createdAt) })),

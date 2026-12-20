@@ -38,7 +38,7 @@ export default function ResetPasswordPage() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
-      <Card className="border-0 shadow-xl shadow-indigo-100/50">
+      <Card className="border-0 shadow-xl shadow-ink/10">
         <CardHeader>
           <CardTitle className="text-2xl">Réinitialiser le mot de passe</CardTitle>
           <CardDescription>

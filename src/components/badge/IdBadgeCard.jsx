@@ -3,13 +3,13 @@ import { BadgeQr } from './BadgeQr'
 
 const accentStyles = {
   sky: {
-    header: 'bg-sky-600',
-    ring: 'ring-sky-200',
+    header: 'bg-lagoon',
+    ring: 'ring-lagoon/25',
     role: 'Élève',
   },
   violet: {
-    header: 'bg-violet-600',
-    ring: 'ring-violet-200',
+    header: 'bg-sun',
+    ring: 'ring-sun/25',
     role: 'Enseignant',
   },
 }

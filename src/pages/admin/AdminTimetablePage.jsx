@@ -194,11 +194,11 @@ export default function AdminTimetablePage() {
                   byDay[day].map((slot) => (
                     <li
                       key={slot.id}
-                      className="group rounded-lg border border-indigo-100 bg-indigo-50/80 px-2.5 py-2"
+                      className="group rounded-lg border border-lavender bg-lavender/60 px-2.5 py-2"
                     >
                       <div className="flex items-start justify-between gap-1">
                         <div>
-                          <p className="text-[11px] font-medium text-indigo-700">
+                          <p className="text-[11px] font-medium text-royal">
                             {slot.start} – {slot.end}
                           </p>
                           <p className="text-sm font-semibold text-slate-800">{slot.subjectName}</p>

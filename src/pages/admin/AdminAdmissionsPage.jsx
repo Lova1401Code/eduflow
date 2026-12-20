@@ -374,7 +374,7 @@ export default function AdminAdmissionsPage() {
           </Button>
           {row.status === ADMISSION_STATUSES.ADMITTED && !row.studentId && (
             <Button size="icon" variant="ghost" title="Convertir en élève" onClick={() => openConvert(row)}>
-              <UserPlus className="h-4 w-4 text-indigo-600" />
+              <UserPlus className="h-4 w-4 text-sun" />
             </Button>
           )}
           {row.status !== ADMISSION_STATUSES.ADMITTED && (

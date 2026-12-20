@@ -53,7 +53,7 @@ export default function LoginPage() {
         <span className="text-xl font-bold">EduFlow</span>
       </div>
 
-      <Card className="border-0 shadow-xl shadow-indigo-100/50">
+      <Card className="border-0 shadow-xl shadow-ink/10">
         <CardHeader>
           <CardTitle className="text-2xl">Connexion</CardTitle>
           <CardDescription>Accédez à votre espace EduFlow</CardDescription>

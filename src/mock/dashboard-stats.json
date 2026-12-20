@@ -83,12 +83,12 @@
     {
       "name": "Garçons",
       "value": 25,
-      "fill": "#4f46e5"
+      "fill": "#17414d"
     },
     {
       "name": "Filles",
       "value": 25,
-      "fill": "#a78bfa"
+      "fill": "#d3661f"
     }
   ],
   "recentActivity": [

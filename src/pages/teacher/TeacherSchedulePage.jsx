@@ -73,9 +73,9 @@ export default function TeacherSchedulePage() {
                   byDay[day].map((slot) => (
                     <li
                       key={`${slot.id}-${slot.classId}`}
-                      className="rounded-lg border border-violet-100 bg-violet-50/80 px-2.5 py-2"
+                      className="rounded-lg border border-peach bg-peach/60 px-2.5 py-2"
                     >
-                      <p className="text-[11px] font-medium text-violet-700">
+                      <p className="text-[11px] font-medium text-sun-dark">
                         {slot.start} – {slot.end}
                       </p>
                       <p className="text-sm font-semibold text-slate-800">{slot.subjectName}</p>

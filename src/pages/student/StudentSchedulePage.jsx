@@ -73,9 +73,9 @@ export default function StudentSchedulePage() {
                   byDay[day].map((slot) => (
                     <li
                       key={slot.id}
-                      className="rounded-lg border border-sky-100 bg-sky-50/80 px-2.5 py-2"
+                      className="rounded-lg border border-mint bg-mint/60 px-2.5 py-2"
                     >
-                      <p className="text-[11px] font-medium text-sky-700">
+                      <p className="text-[11px] font-medium text-lagoon">
                         {slot.start} – {slot.end}
                       </p>
                       <p className="text-sm font-semibold text-slate-800">{slot.subjectName}</p>

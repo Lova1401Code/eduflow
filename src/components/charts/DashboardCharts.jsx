@@ -29,7 +29,7 @@ export function EnrollmentChart({ data = [] }) {
               <XAxis dataKey="month" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} />
               <Tooltip />
-              <Line type="monotone" dataKey="count" name="Inscriptions" stroke="#4f46e5" strokeWidth={2.5} dot={{ r: 4 }} />
+              <Line type="monotone" dataKey="count" name="Inscriptions" stroke="#17414d" strokeWidth={2.5} dot={{ r: 4 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -52,7 +52,7 @@ export function LevelBarChart({ data = [] }) {
               <XAxis dataKey="level" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} />
               <Tooltip />
-              <Bar dataKey="count" name="Élèves" fill="#6366f1" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="count" name="Élèves" fill="#d3661f" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
