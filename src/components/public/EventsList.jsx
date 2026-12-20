@@ -1,41 +1,52 @@
 import { Link } from 'react-router-dom'
-import { CalendarDays, MapPin } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { ArrowRight, CalendarDays, MapPin } from 'lucide-react'
 import { formatDate } from '@/utils/format'
 
 export function EventsList({ events = [], limit = 4 }) {
   const list = events.slice(0, limit)
   return (
-    <Card className="h-full border-0 shadow-sm">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Événements à venir</CardTitle>
-        <Link to="/calendrier" className="text-sm text-primary hover:underline">
+    <div className="rounded-[2.5rem] bg-white p-6 shadow-md ring-1 ring-ink/5">
+      <div className="mb-5 flex items-center justify-between">
+        <h3 className="font-display text-xl font-semibold text-ink">Événements à venir</h3>
+        <Link
+          to="/calendrier"
+          className="text-sm font-semibold text-sun transition-colors hover:text-sun-dark"
+        >
           Calendrier
         </Link>
-      </CardHeader>
-      <CardContent>
-        <ul className="space-y-4">
-          {list.map((evt) => (
-            <li key={evt.id} className="flex gap-3 border-b border-border pb-4 last:border-0 last:pb-0">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
-                <CalendarDays className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="font-medium">{evt.title}</p>
-                <p className="text-xs text-muted-foreground">
-                  {formatDate(evt.date)}
-                  {evt.time ? ` · ${evt.time}` : ''}
+      </div>
+      <ul className="space-y-4">
+        {list.map((evt) => (
+          <li
+            key={evt.id}
+            className="flex gap-4 rounded-2xl bg-cream p-4"
+          >
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-sun shadow-sm">
+              <CalendarDays className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-semibold text-ink">{evt.title}</p>
+              <p className="mt-0.5 text-xs font-medium text-ink-soft">
+                {formatDate(evt.date)}
+                {evt.time ? ` · ${evt.time}` : ''}
+              </p>
+              {evt.location && (
+                <p className="mt-1 flex items-center gap-1 text-xs text-ink-soft">
+                  <MapPin className="h-3 w-3" /> {evt.location}
                 </p>
-                {evt.location && (
-                  <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                    <MapPin className="h-3 w-3" /> {evt.location}
-                  </p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {list.length > 0 && (
+        <Link
+          to="/calendrier"
+          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-sun"
+        >
+          Voir tout le calendrier <ArrowRight className="h-4 w-4" />
+        </Link>
+      )}
+    </div>
   )
 }

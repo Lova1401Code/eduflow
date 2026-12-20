@@ -1,49 +1,72 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, BookOpen, GraduationCap, School } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { SectionTitle } from '@/components/public/SectionTitle'
+import { cn } from '@/utils/cn'
 
 const icons = { BookOpen, School, GraduationCap }
+const pastels = [
+  { soft: 'bg-peach', icon: 'text-sun' },
+  { soft: 'bg-mint', icon: 'text-lagoon' },
+  { soft: 'bg-lavender', icon: 'text-royal' },
+]
 
 export function LevelCards({ levels = [] }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mb-10 text-center">
-        <h2 className="text-3xl font-bold">Nos niveaux d&apos;enseignement</h2>
-        <p className="mt-2 text-muted-foreground">
-          Du primaire au lycée, un parcours cohérent et ambitieux
-        </p>
-      </div>
-      <div className="grid gap-6 md:grid-cols-3">
-        {levels.map((level, i) => {
-          const Icon = icons[level.icon] || School
-          return (
-            <motion.div
-              key={level.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-            >
-              <Card className="h-full overflow-hidden border-0 shadow-sm transition hover:shadow-md">
-                <img src={level.image} alt={level.name} className="h-44 w-full object-cover" />
-                <CardContent className="p-6">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary">
-                    <Icon className="h-5 w-5" />
+    <section className="bg-white pb-16 pt-4 lg:pb-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionTitle
+          eyebrow="Nos Programmes"
+          title="Nos enseignements"
+          subtitle="Du primaire au lycée, un parcours cohérent et ambitieux pour chaque élève"
+        />
+        <div className="grid gap-6 md:grid-cols-3">
+          {levels.map((level, i) => {
+            const Icon = icons[level.icon] || School
+            const pastel = pastels[i % pastels.length]
+            return (
+              <motion.div
+                key={level.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+              >
+                <div className="group overflow-hidden rounded-[2.5rem] bg-white shadow-md ring-1 ring-ink/5 transition-transform duration-300 hover:-translate-y-1.5">
+                  <div className="relative">
+                    <img
+                      src={level.image}
+                      alt={level.name}
+                      className="h-44 w-full object-cover"
+                    />
+                    <span
+                      className={cn(
+                        'absolute -bottom-6 left-6 flex h-12 w-12 items-center justify-center rounded-2xl border-4 border-white shadow-md',
+                        pastel.soft,
+                        pastel.icon
+                      )}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
                   </div>
-                  <h3 className="text-xl font-bold">{level.name}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{level.summary}</p>
-                  <Button asChild variant="link" className="mt-3 px-0">
-                    <Link to={`/enseignements/${level.slug}`}>
-                      Découvrir <ArrowRight className="h-4 w-4" />
+                  <div className="p-6 pt-9">
+                    <h3 className="font-display text-xl font-semibold text-ink">{level.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{level.summary}</p>
+                    <Link
+                      to={`/enseignements/${level.slug}`}
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sun transition-colors hover:text-sun-dark"
+                    >
+                      Découvrir
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-peach transition-colors group-hover:bg-sun group-hover:text-white">
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
                     </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
-          )
-        })}
+                  </div>
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
